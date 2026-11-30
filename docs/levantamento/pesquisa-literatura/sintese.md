@@ -1,6 +1,6 @@
 # Síntese conceitual e respostas à issue #59
 
-Os IDs A1–A6 remetem às [fichas e referências](artigos.md). **Literatura** identifica uma afirmação dos textos; **interpretação** identifica a leitura comparativa deste levantamento; **proposta** identifica uma escolha sugerida para o projeto, ainda não validada com stakeholders.
+Os IDs A1–A6 remetem às [fichas e referências](README.md#artigos). **Literatura** identifica uma afirmação dos textos; **interpretação** identifica a leitura comparativa deste levantamento; **proposta** identifica uma escolha sugerida para o projeto, ainda não validada com stakeholders.
 
 ## 1. O que é feedback?
 
@@ -8,9 +8,9 @@ Os IDs A1–A6 remetem às [fichas e referências](artigos.md). **Literatura** i
 
 | Recorte | Pergunta respondida | Fontes |
 | --- | --- | --- |
-| Informação | Sobre o que se informa e em relação a qual referência? | [A3 e A1](artigos.md) |
-| Informação orientada ao desenvolvimento | Para que a informação é comunicada? | [A2](artigos.md) |
-| Processo | O que a pessoa faz com a informação e como isso retorna ao trabalho? | [A5, A6 e A4](artigos.md) |
+| Informação | Sobre o que se informa e em relação a qual referência? | [A3 e A1](README.md#artigos) |
+| Informação orientada ao desenvolvimento | Para que a informação é comunicada? | [A2](README.md#artigos) |
+| Processo | O que a pessoa faz com a informação e como isso retorna ao trabalho? | [A5, A6 e A4](README.md#artigos) |
 
 Esses recortes têm critérios diferentes de ocorrência. Uma mensagem pode satisfazer uma definição informacional e ainda não completar o ciclo exigido por uma definição processual. Por isso, não convém apresentar a escolha da equipe como consenso de toda a literatura.
 
@@ -22,33 +22,17 @@ Essa formulação é uma síntese proposta neste levantamento. Não é citação
 
 **Exemplo elaborado para o projeto:** em uma entrega, o colaborador registrou decisões antes da revisão e isso reduziu dúvidas da equipe. Na devolutiva, os envolvidos examinam o registro e combinam manter a prática; numa entrega posterior, verificam se ela continuou útil. Para uma situação de atraso, o mesmo raciocínio pode gerar ajuste de comunicação e posterior revisão. Esses exemplos são ilustrações locais, não resultados dos artigos.
 
-## 2. Como se diferencia de avaliação de desempenho?
+## 2. Por que e em quais circunstâncias ocorre?
 
-**Literatura:** A3 situa o feedback na gestão do desempenho e define o conteúdo da devolutiva por referência a padrões. Isso permite discutir sua relação com a avaliação, mas não estabelece uma separação universal entre os dois conceitos. Ver [A3](artigos.md).
-
-**Limite da fundamentação:** o conjunto de artigos selecionados não fundamenta especificamente uma oposição geral entre feedback formativo e avaliação somativa no contexto organizacional. A distinção operacional abaixo é uma proposta para o domínio, não uma conclusão geral da literatura. Uma fundamentação organizacional mais detalhada dessa diferença permanece pendente.
-
-**Proposta de separação conceitual no projeto:**
-
-| Conceito | Função no domínio proposto |
-| --- | --- |
-| Avaliação de desempenho | Examinar desempenho segundo critérios e produzir um julgamento, que pode ser registrado em níveis ou notas. |
-| Devolutiva | Comunicar e discutir informações produzidas por observação ou avaliação. |
-| Processo de feedback de desenvolvimento | Interpretar essas informações, orientar ações e examinar seus efeitos. |
-
-Uma avaliação pode alimentar o processo; preencher uma nota não comprova que houve discussão, uso ou desenvolvimento. A arquitetura de dados pode separar esses conceitos mesmo quando eles aparecem na mesma reunião. Trata-se de proposta de modelagem, não exigência extraída dos artigos.
-
-## 3. Por que e em quais circunstâncias ocorre?
-
-**Literatura:** desenvolvimento no trabalho é finalidade explícita de A3; A1 organiza metas, situação atual e próximos passos. Ver [fichas A3 e A1](artigos.md).
+**Literatura:** desenvolvimento no trabalho é finalidade explícita de A3; A1 organiza metas, situação atual e próximos passos. Ver [fichas A3 e A1](README.md#artigos).
 
 **Interpretação para o projeto:** o evento pode nascer de uma dificuldade, de um comportamento útil a preservar ou de uma necessidade de desenvolvimento. A ausência de falha não impede uma devolutiva. Também é necessário distinguir o motivo do encontro de seu efeito: ter intenção de ajudar não basta para registrar “melhoria comprovada”.
 
 **Proposta:** registrar o fato ou situação motivadora e o objetivo do processo separadamente do resultado observado depois. Não pressupor reunião periódica como único gatilho.
 
-## 4. Quem participa e como ocorre a devolutiva?
+## 3. Quem participa e como ocorre a devolutiva?
 
-**Literatura:** A5 trabalha com múltiplos observadores; A6 destaca a participação ativa de quem aprende; A1 inclui a própria pessoa como fonte. Ver [fichas](artigos.md).
+**Literatura:** A5 trabalha com múltiplos observadores; A6 destaca a participação ativa de quem aprende; A1 inclui a própria pessoa como fonte. Ver [fichas](README.md#artigos).
 
 **Proposta de papéis:** pessoa em desenvolvimento; uma ou mais fontes de informação; eventual facilitador; responsável pelo acompanhamento, quando aplicável. Um indivíduo pode exercer mais de um papel. O RH pode apoiar o processo conforme a necessidade local, mas não é componente obrigatório de toda definição encontrada.
 
@@ -62,9 +46,9 @@ Uma avaliação pode alimentar o processo; preencher uma nota não comprova que 
 
 Essas dimensões são independentes. “360°” não é o oposto de “informal”, e “positivo” não informa quantas pessoas participaram. A classificação é uma proposta para evitar misturar propriedades diferentes no domínio.
 
-## 5. Quais encaminhamentos surgem e como continua ou termina?
+## 4. Quais encaminhamentos surgem e como continua ou termina?
 
-**Literatura:** A3 recomenda acompanhamento; A6 exige uso da informação; A4 exige completar o ciclo do modelo. Ver os localizadores nas [fichas](artigos.md).
+**Literatura:** A3 recomenda acompanhamento; A6 exige uso da informação; A4 exige completar o ciclo do modelo. Ver os localizadores nas [fichas](README.md#artigos).
 
 **Proposta de fluxo formal, construída a partir da entrevista e informada pelos artigos:**
 
@@ -82,7 +66,7 @@ Não se atribui essa sequência inteira a um artigo. Tampouco se afirma que toda
 
 **Proposta de verificação:** além de indicadores numéricos, admitir evidências qualitativas com critérios claros. Cumprir uma ação, observar mudança e atribuir essa mudança ao feedback são conclusões diferentes. O sistema não demonstrará causalidade apenas por registrar um check-in.
 
-## 6. O que as anotações sustentam e o que continua local?
+## 5. O que as anotações sustentam e o que continua local?
 
 Fonte da entrevista: registro de anotações intitulado `anotacoes entrevista`. As anotações não são transcrição integral e não informam a identificação do entrevistado. A coluna de leitura abaixo é interpretação deste levantamento.
 
@@ -99,7 +83,7 @@ Fonte da entrevista: registro de anotações intitulado `anotacoes entrevista`. 
 
 **Interpretação:** a entrevista oferece um recorte de produto mais específico que o conceito acadêmico geral. É possível preservar o nome “feedback” para a experiência do usuário e definir tecnicamente as diferenças entre processo, devolutiva, registro e plano.
 
-## 7. Limites e questões pendentes
+## 6. Limites e questões pendentes
 
 - Validar se um feedback informal será apenas registrado como devolutiva ou também admitirá acompanhamento posterior.
 - Definir se plano de ação é obrigatório no formal e como representar reconhecimento sem uma ação corretiva.
@@ -110,13 +94,13 @@ Fonte da entrevista: registro de anotações intitulado `anotacoes entrevista`. 
 
 Essas pendências são de especificação e validação local. Não tornam vagas as definições dos artigos, mas impedem deduzir delas um único fluxo obrigatório de software.
 
-## 8. Correspondência com os critérios da issue
+## 7. Correspondência com os critérios da issue
 
 | Critério | Evidência produzida |
 | --- | --- |
-| Fontes e referências registradas | [Seis fichas com DOI, acesso e localizadores](artigos.md) |
-| Perguntas respondidas ou pendentes | Seções 1–5 e pendências da seção 7 |
+| Fontes e referências registradas | [Seis fichas com DOI, acesso e localizadores](README.md#artigos) |
+| Perguntas respondidas ou pendentes | Seções 1–4 e pendências da seção 6 |
 | Achados separados de interpretações e propostas | Identificação explícita ao longo desta síntese |
 | Conceitos e processo sintetizados | Definição proposta, distinções, modalidades e fluxo formal |
 
-O material registra a pesquisa e suas lacunas, incluindo a fundamentação específica do feedback informal no trabalho e da distinção organizacional entre feedback e avaliação.
+O material registra a pesquisa e suas lacunas, incluindo a fundamentação específica do feedback informal no trabalho.
