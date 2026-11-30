@@ -5,7 +5,7 @@ Pesquisa realizada em 29/11/2026 para a [issue #59 — Pesquisar na literatura o
 ## Onde ler
 
 - [Artigos](#artigos): acesso às seis análises individuais e comparação das definições, dos processos e do acompanhamento.
-- [Síntese para o projeto](sintese.md): respostas à issue, confronto com a entrevista e proposta de definição operacional.
+- [Síntese da literatura](sintese.md): principais achados sobre definição, participantes, funcionamento e continuidade do feedback, com as convergências e diferenças entre os modelos analisados.
 - [Método e rastreabilidade](metodo.md): consultas, critérios de seleção, acesso aos textos e limitações.
 
 ## Resultado principal

@@ -1,106 +1,49 @@
-# Síntese conceitual e respostas à issue #59
+# Síntese da literatura sobre feedback
 
-Os IDs A1–A6 remetem às [fichas e referências](README.md#artigos). **Literatura** identifica uma afirmação dos textos; **interpretação** identifica a leitura comparativa deste levantamento; **proposta** identifica uma escolha sugerida para o projeto, ainda não validada com stakeholders.
+Os artigos analisados apresentam diferentes modelos de feedback e contribuições complementares para seu funcionamento. Embora existam elementos recorrentes, não identificamos uma sequência única de etapas prescrita por todos eles. O levantamento não permite concluir se há consenso na literatura como um todo sobre um processo ideal.
+
+As [análises individuais](README.md#artigos) apresentam as referências, os modelos e seus limites.
 
 ## 1. O que é feedback?
 
-**Interpretação comparativa:** há três recortes que não devem ser confundidos:
+As definições encontradas se organizam em três perspectivas:
 
-| Recorte | Pergunta respondida | Fontes |
-| --- | --- | --- |
-| Informação | Sobre o que se informa e em relação a qual referência? | [A3 e A1](README.md#artigos) |
-| Informação orientada ao desenvolvimento | Para que a informação é comunicada? | [A2](README.md#artigos) |
-| Processo | O que a pessoa faz com a informação e como isso retorna ao trabalho? | [A5, A6 e A4](README.md#artigos) |
+- **Informação sobre desempenho ou compreensão:** Hattie e Timperley ([A1](artigos/01-hattie-timperley-2007.md)) apresentam uma definição abrangente. Aguinis et al. ([A3](artigos/03-aguinis-gottfredson-joo-2012.md)) a situam no trabalho, relacionando comportamentos do empregado a padrões estabelecidos.
+- **Informação com finalidade de aprendizagem:** Shute ([A2](artigos/02-shute-2008.md)) define feedback formativo pela intenção de modificar pensamento ou comportamento para melhorar a aprendizagem.
+- **Processo de utilização da informação:** Boud e Molloy ([A4](artigos/04-boud-molloy-2013.md)) enfatizam aplicação posterior e fechamento do ciclo; Carless e Boud ([A6](artigos/06-carless-boud-2018.md)), interpretação e ação de quem aprende. Bracken et al. ([A5](artigos/05-bracken-rose-church-2016.md)) delimitam o processo 360°, com coleta, quantificação, comparação de perspectivas e uso para mudança.
 
-Esses recortes têm critérios diferentes de ocorrência. Uma mensagem pode satisfazer uma definição informacional e ainda não completar o ciclo exigido por uma definição processual. Por isso, não convém apresentar a escolha da equipe como consenso de toda a literatura.
-
-**Proposta de definição operacional para o projeto:**
-
-> Feedback de desenvolvimento é um processo em que uma pessoa obtém e interpreta informações específicas sobre seu desempenho ou comportamento, considera essas informações em relação a expectativas ou objetivos explícitos e as utiliza para orientar ações de manutenção ou melhoria, cujos efeitos são examinados em oportunidades posteriores.
-
-Essa formulação é uma síntese proposta neste levantamento. Não é citação nem definição atribuível isoladamente a um dos artigos. Sua adoção exige validação com a equipe e stakeholders. Ela incorpora um ciclo de uso e revisão; o grau de formalização pode variar.
-
-**Exemplo elaborado para o projeto:** em uma entrega, o colaborador registrou decisões antes da revisão e isso reduziu dúvidas da equipe. Na devolutiva, os envolvidos examinam o registro e combinam manter a prática; numa entrega posterior, verificam se ela continuou útil. Para uma situação de atraso, o mesmo raciocínio pode gerar ajuste de comunicação e posterior revisão. Esses exemplos são ilustrações locais, não resultados dos artigos.
+Como síntese interpretativa, feedback envolve informações relacionadas à atuação de uma pessoa que podem orientar sua manutenção ou melhoria. As abordagens diferem quanto ao que é necessário para considerar que ele ocorreu: comunicar informação pode satisfazer uma definição informacional, enquanto uma definição processual exige sua utilização.
 
 ## 2. Por que e em quais circunstâncias ocorre?
 
-**Literatura:** desenvolvimento no trabalho é finalidade explícita de A3; A1 organiza metas, situação atual e próximos passos. Ver [fichas A3 e A1](README.md#artigos).
+Os textos relacionam feedback ao desenvolvimento, à compreensão do desempenho e à orientação de ações futuras. Ele pode apoiar tanto a revisão de dificuldades quanto a manutenção de práticas bem-sucedidas. Em A3, o foco nos pontos fortes torna explícito que sua finalidade não se restringe a corrigir falhas.
 
-**Interpretação para o projeto:** o evento pode nascer de uma dificuldade, de um comportamento útil a preservar ou de uma necessidade de desenvolvimento. A ausência de falha não impede uma devolutiva. Também é necessário distinguir o motivo do encontro de seu efeito: ter intenção de ajudar não basta para registrar “melhoria comprovada”.
-
-**Proposta:** registrar o fato ou situação motivadora e o objetivo do processo separadamente do resultado observado depois. Não pressupor reunião periódica como único gatilho.
+O ponto de partida pode ser uma atuação observada, uma tarefa realizada ou uma busca de informação pela própria pessoa. A1 e A4 também reconhecem sua participação ativa na obtenção e interpretação do retorno. Os artigos não estabelecem uma frequência ou um gatilho único para todas as modalidades.
 
 ## 3. Quem participa e como ocorre a devolutiva?
 
-**Literatura:** A5 trabalha com múltiplos observadores; A6 destaca a participação ativa de quem aprende; A1 inclui a própria pessoa como fonte. Ver [fichas](README.md#artigos).
+A participação depende da abordagem. A1 admite diversas fontes, inclusive a própria pessoa; A3 discute a relação entre gestor e empregado; A5 envolve observadores do contexto de trabalho; A6 enfatiza a participação de quem recebe na interpretação e utilização da informação.
 
-**Proposta de papéis:** pessoa em desenvolvimento; uma ou mais fontes de informação; eventual facilitador; responsável pelo acompanhamento, quando aplicável. Um indivíduo pode exercer mais de um papel. O RH pode apoiar o processo conforme a necessidade local, mas não é componente obrigatório de toda definição encontrada.
+A devolutiva pode descrever a atuação, relacioná-la a objetivos ou padrões, explicar consequências e orientar possibilidades de desenvolvimento. A3 recomenda evidências específicas e participação do empregado. A6 mostra que disponibilizar comentários não basta para assegurar compreensão e uso: também importam julgamento, emoções, diálogo e oportunidades de aplicação.
 
-**Proposta de modalidades:**
+Não há composição universal de participantes. Gestores, pares e facilitadores exercem funções distintas conforme o modelo; a participação obrigatória do RH não decorre das definições analisadas.
 
-| Dimensão | Alternativas possíveis |
+## 4. Quais encaminhamentos surgem e como o processo continua ou termina?
+
+Os encaminhamentos podem envolver revisão de estratégias, manutenção de práticas, desenvolvimento de habilidades e aplicação da informação em oportunidades posteriores. O lugar do acompanhamento varia:
+
+| Abordagem | Continuidade do processo |
 | --- | --- |
-| Formalização | Cotidiana/informal; planejada/formal |
-| Fontes | Uma fonte; múltiplas fontes/360°; auto-observação |
-| Finalidade local | Reconhecer/manter uma prática; desenvolver/corrigir uma prática |
+| A1 e A2 | Orientação de próximos passos, interpretação da informação e revisão da atuação ou aprendizagem. |
+| A3 | Recomendação explícita de plano de desenvolvimento e verificação posterior do progresso. |
+| A4 | Necessidade de relacionar informação, utilização e efeito no desempenho posterior para fechar o ciclo do modelo. |
+| A5 | Utilização dos resultados do 360° e suporte à mudança sustentável, para além da entrega de relatório. |
+| A6 | Aplicação da informação no trabalho e desenvolvimento das capacidades necessárias para continuar utilizando feedback. |
 
-Essas dimensões são independentes. “360°” não é o oposto de “informal”, e “positivo” não informa quantas pessoas participaram. A classificação é uma proposta para evitar misturar propriedades diferentes no domínio.
+A literatura analisada não oferece um critério comum de encerramento. Fechar um ciclo de aprendizagem não equivale necessariamente a concluir uma reunião ou arquivar um registro. Também não há prazo, quantidade de encontros ou formato de plano obrigatório compartilhado por todos os modelos.
 
-## 4. Quais encaminhamentos surgem e como continua ou termina?
+## Contribuição para a definição do processo do projeto
 
-**Literatura:** A3 recomenda acompanhamento; A6 exige uso da informação; A4 exige completar o ciclo do modelo. Ver os localizadores nas [fichas](README.md#artigos).
+Os artigos fornecem elementos para discutir informação sobre desempenho, referências de qualidade, participação, interpretação, ação e acompanhamento. Eles não sustentam a adoção automática de uma sequência única como processo ideal.
 
-**Proposta de fluxo formal, construída a partir da entrevista e informada pelos artigos:**
-
-1. Identificar a situação e reunir evidências contextualizadas.
-2. Explicitar a expectativa e o objetivo de desenvolvimento.
-3. Realizar a devolutiva e ouvir a interpretação da pessoa.
-4. Definir encaminhamentos: manter prática, ajustar comportamento, buscar apoio ou elaborar plano.
-5. Combinar responsáveis, prazo e forma de verificar o encaminhamento, quando houver acompanhamento formal.
-6. Examinar uma oportunidade posterior e registrar o que foi observado.
-7. Encerrar o ciclo local com justificativa ou redefinir ações e continuar.
-
-Não se atribui essa sequência inteira a um artigo. Tampouco se afirma que todas as etapas precisem virar campos obrigatórios em um feedback informal.
-
-**Proposta de encerramento:** distinguir “devolutiva realizada”, “ações em andamento”, “efeitos verificados” e “encerrado”. O encerramento administrativo pode registrar ausência de oportunidade de observação ou interrupção justificada; não deve ser contado automaticamente como desenvolvimento bem-sucedido. Um ciclo encerrado pode originar outro.
-
-**Proposta de verificação:** além de indicadores numéricos, admitir evidências qualitativas com critérios claros. Cumprir uma ação, observar mudança e atribuir essa mudança ao feedback são conclusões diferentes. O sistema não demonstrará causalidade apenas por registrar um check-in.
-
-## 5. O que as anotações sustentam e o que continua local?
-
-Fonte da entrevista: registro de anotações intitulado `anotacoes entrevista`. As anotações não são transcrição integral e não informam a identificação do entrevistado. A coluna de leitura abaixo é interpretação deste levantamento.
-
-| Registro da entrevista | Leitura comparativa e consequência |
-| --- | --- |
-| Comunicar desempenho com base em fatos | Próximo de A3. Proposta: distinguir descrição observável, impacto relatado e interpretação. |
-| Formal: objetivo, plano e verificação | Compatível com o acompanhamento de A3 e o ciclo de A4; não integra todas as definições. |
-| Informal: após algum evento | Necessidade registrada na entrevista. O conjunto selecionado não fundamenta especificamente o processo de feedback informal no trabalho; essa lacuna permanece explícita. |
-| Gestor abre o 360° e todos participam | Regra local mais restritiva que A5. Quem pode abrir e quem deve responder permanece decisão do domínio. |
-| Positivo ou construtivo | Vocabulário local. Proposta: definir se os rótulos são exclusivos; reconhecimento também pode ter finalidade construtiva. |
-| Começar feedback construtivo com elogio | A3 recomenda abrir perguntando ao empregado o que está funcionando (quadro 1, p. 108). Isso não equivale a tornar a sequência elogio/crítica uma condição definidora ou consenso científico. |
-| RH no sistema, documentar e não deletar | Requisitos locais, não consequências necessárias das definições pesquisadas. |
-| Planejamento antes, feedback ao fim | Há ambiguidade entre feedback como conversa final e feedback como processo inteiro. Resolver antes de fixar os estados do sistema. |
-
-**Interpretação:** a entrevista oferece um recorte de produto mais específico que o conceito acadêmico geral. É possível preservar o nome “feedback” para a experiência do usuário e definir tecnicamente as diferenças entre processo, devolutiva, registro e plano.
-
-## 6. Limites e questões pendentes
-
-- Validar se um feedback informal será apenas registrado como devolutiva ou também admitirá acompanhamento posterior.
-- Definir se plano de ação é obrigatório no formal e como representar reconhecimento sem uma ação corretiva.
-- Esclarecer se o planejamento anterior à conversa é uma proposta negociável ou um plano já aprovado.
-- Definir seleção de fontes, sigilo, acesso aos resultados e atribuições de gestor/RH no 360°.
-- Definir quem observa os efeitos, quais evidências aceita e quando um ciclo pode ser encerrado.
-- Confirmar o público do produto. Não se assumiu recorte para grandes empresas: tamanho organizacional não foi condição de seleção nem de validade das definições.
-
-Essas pendências são de especificação e validação local. Não tornam vagas as definições dos artigos, mas impedem deduzir delas um único fluxo obrigatório de software.
-
-## 7. Correspondência com os critérios da issue
-
-| Critério | Evidência produzida |
-| --- | --- |
-| Fontes e referências registradas | [Seis fichas com DOI, acesso e localizadores](README.md#artigos) |
-| Perguntas respondidas ou pendentes | Seções 1–4 e pendências da seção 6 |
-| Achados separados de interpretações e propostas | Identificação explícita ao longo desta síntese |
-| Conceitos e processo sintetizados | Definição proposta, distinções, modalidades e fluxo formal |
-
-O material registra a pesquisa e suas lacunas, incluindo a fundamentação específica do feedback informal no trabalho.
+A definição futura do processo do projeto deverá selecionar e justificar esses elementos conforme seu contexto de uso. Permanecem escolhas a fundamentar: quem participa, quando um plano é necessário, como observar a utilização da informação e quais critérios permitem acompanhar ou concluir um ciclo. Essa definição é uma etapa de elaboração do projeto, apoiada nas contribuições dos artigos e nas necessidades do seu contexto de uso.
