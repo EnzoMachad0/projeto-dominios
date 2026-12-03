@@ -27,7 +27,7 @@ A [pesquisa documental](../levantamento/pesquisa-documental.md) (seção 2) usa 
 
 | Valor | Significado |
 | --- | --- |
-| `A conferir` | O [protótipo no Figma](https://www.figma.com/design/pD7rcKYlK7cQ0M5KidV1kL/PulsarRH?node-id=1-3) foi produzido (#22), mas a tela correspondente ainda não foi identificada nesta matriz (lacuna L03). |
+| `T01` a `T23b` | Tela do [protótipo PulsarRH](../prototipos/README.md) que representa o requisito, pelo ID do índice de telas (#22). |
 | `—` | Não há vínculo. A justificativa está na seção 6. |
 | `N/A` | O vínculo não se aplica: requisito de infraestrutura ou de armazenamento, sem caso de uso nem tela própria, ou sem tela prevista na interface do usuário (RI01 da especificação). |
 | `Transversal` | O requisito apoia todas as necessidades N01 a N05. |
@@ -82,42 +82,42 @@ A [pesquisa documental](../levantamento/pesquisa-documental.md) (seção 2) usa 
 
 | ID | Resumo | Fonte | Necessidade | Caso de uso | Entidades | Arquitetura (C4) | Protótipo | Verificação | Situação |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| RF01 | Autenticar e autorizar em cada operação | E01, DOC | N05 | CU-08; pré-condição de CU-01 a CU-05 | USUARIO | Autenticação e acesso; Política de visibilidade | A conferir | CA02 | Validado (E01, E02) |
-| RF02 | Manter usuários | E01 | N02 | CU-06 | USUARIO, TIME | Organização | A conferir | CA01 | Validado (E01, E02) |
-| RF03 | Manter times | E01 | N02 | CU-06 | TIME, USUARIO | Organização | A conferir | CA01 | Validado (E01, E02) |
-| RF04 | Manter relações de trabalho | E01 | N02 | CU-07 | RELACAO_TRABALHO | Organização | A conferir | CA01, CA03 | Validado (E01, E02) |
-| RF05 | Manter parâmetros | E01 | N01 | CU-05 | PARAM, GRUPO_PARAM | Catálogo | A conferir | CA01, CA05, CA11 | Validado (E01, E02) |
-| RF06 | Manter grupos de parâmetros | E01 | N01 | CU-05 | GRUPO_PARAM | Catálogo | A conferir | CA01, CA05 | Validado (E01, E02) |
-| RF07 | Remanejar parâmetros entre grupos | E01 | N01 | CU-05 | PARAM, GRUPO_PARAM, COLETA_GRUPO, COLETA_PARAM | Catálogo | A conferir | CA04, CA11 | Validado (E01, E02) |
-| RF08 | Configurar coletas | E01 | N02 | CU-01, CU-09 | COLETA, COLETA_PAR, COLETA_TIME, COLETA_PARTICIPANTE, COLETA_GRUPO, COLETA_PARAM | Coletas | A conferir | CA01, CA05 | Validado (E01, E02) |
-| RF09 | Publicar o questionário da coleta | E01 | N02 | CU-01 | COLETA, COLETA_GRUPO, COLETA_PARAM, AVALIACAO | Coletas | A conferir | CA05, CA06, CA06C | Validado (E01, E02) |
-| RF10 | Atribuir avaliações mútuas por pares ou times | E01 | N02 | CU-01 | AVALIACAO, COLETA_PAR, COLETA_TIME, RELACAO_TRABALHO | Coletas | A conferir | CA06, CA06A, CA06B | Validado (E01, E02) |
-| RF11 | Manter respostas em rascunho | E01 | N03 | CU-02 | FEEDBACK, AVALIACAO | Respostas | A conferir | CA01, CA07 | Validado (E01, E02) |
-| RF12 | Enviar avaliação | E01 | N03 | CU-02 | AVALIACAO, FEEDBACK | Respostas | A conferir | CA08 | Validado (E01, E02) |
-| RF13 | Acompanhar, encerrar e cancelar coletas | E01 | N02 | CU-03 | COLETA, AVALIACAO | Coletas | A conferir | CA12 | Validado (E01, E02) |
-| RF14 | Consultar histórico individual | E01, ENU | N04 | CU-04 | AVALIACAO, FEEDBACK, COLETA_PARAM | Análise e histórico; Política de visibilidade | A conferir | CA09, CA11 | Validado (E01, E02) |
-| RF15 | Analisar resultados por usuário | E01, ENU | N04 | CU-04 | AVALIACAO, FEEDBACK, COLETA_PARAM | Análise e histórico; Política de visibilidade | A conferir | CA10, CA11 | Validado (E01, E02) |
+| RF01 | Autenticar e autorizar em cada operação | E01, DOC | N05 | CU-08; pré-condição de CU-01 a CU-05 | USUARIO | Autenticação e acesso; Política de visibilidade | T01 | CA02 | Validado (E01, E02) |
+| RF02 | Manter usuários | E01 | N02 | CU-06 | USUARIO, TIME | Organização | T04, T05 | CA01 | Validado (E01, E02) |
+| RF03 | Manter times | E01 | N02 | CU-06 | TIME, USUARIO | Organização | T06a, T06b | CA01 | Validado (E01, E02) |
+| RF04 | Manter relações de trabalho | E01 | N02 | CU-07 | RELACAO_TRABALHO | Organização | — | CA01, CA03 | Validado (E01, E02) |
+| RF05 | Manter parâmetros | E01 | N01 | CU-05 | PARAM, GRUPO_PARAM | Catálogo | T08, T09 | CA01, CA05, CA11 | Validado (E01, E02) |
+| RF06 | Manter grupos de parâmetros | E01 | N01 | CU-05 | GRUPO_PARAM | Catálogo | T08 | CA01, CA05 | Validado (E01, E02) |
+| RF07 | Remanejar parâmetros entre grupos | E01 | N01 | CU-05 | PARAM, GRUPO_PARAM, COLETA_GRUPO, COLETA_PARAM | Catálogo | T08 | CA04, CA11 | Validado (E01, E02) |
+| RF08 | Configurar coletas | E01 | N02 | CU-01, CU-09 | COLETA, COLETA_PAR, COLETA_TIME, COLETA_PARTICIPANTE, COLETA_GRUPO, COLETA_PARAM | Coletas | T10, T11, T12, T13a | CA01, CA05 | Validado (E01, E02) |
+| RF09 | Publicar o questionário da coleta | E01 | N02 | CU-01 | COLETA, COLETA_GRUPO, COLETA_PARAM, AVALIACAO | Coletas | T13a, T13b | CA05, CA06, CA06C | Validado (E01, E02) |
+| RF10 | Atribuir avaliações mútuas por pares ou times | E01 | N02 | CU-01 | AVALIACAO, COLETA_PAR, COLETA_TIME, RELACAO_TRABALHO | Coletas | T12, T13a, T13b | CA06, CA06A, CA06B | Validado (E01, E02) |
+| RF11 | Manter respostas em rascunho | E01 | N03 | CU-02 | FEEDBACK, AVALIACAO | Respostas | T03a, T03b, T16a | CA01, CA07 | Validado (E01, E02) |
+| RF12 | Enviar avaliação | E01 | N03 | CU-02 | AVALIACAO, FEEDBACK | Respostas | T16b, T23b | CA08 | Validado (E01, E02) |
+| RF13 | Acompanhar, encerrar e cancelar coletas | E01 | N02 | CU-03 | COLETA, AVALIACAO | Coletas | T10, T14, T15 | CA12 | Validado (E01, E02) |
+| RF14 | Consultar histórico individual | E01, ENU | N04 | CU-04 | AVALIACAO, FEEDBACK, COLETA_PARAM | Análise e histórico; Política de visibilidade | T23a, T23b | CA09, CA11 | Validado (E01, E02) |
+| RF15 | Analisar resultados por usuário | E01, ENU | N04 | CU-04 | AVALIACAO, FEEDBACK, COLETA_PARAM | Análise e histórico; Política de visibilidade | T23a | CA10, CA11 | Validado (E01, E02) |
 | RF16 | Registrar eventos de auditoria | E01, DOC, SA | N05 | CU-01, CU-02, CU-03, CU-05 | EVENTO_AUDITORIA | Auditoria | N/A | CA11, CA13 | Validado (E01, E02) |
-| RF17 | Avaliação 360° | E01, ENU, SA | N07 | CU-09 | COLETA, COLETA_PARTICIPANTE, AVALIACAO | Coletas | A conferir | CA14 | Validado (E01, E02) |
-| RF18 | Planos de ação com metas e acompanhamento | E01, ENU, SA | N06 | CU-11 | PLANO_ACAO, ACAO_PLANO, ACOMPANHAMENTO_ACAO, REGISTRO_FEEDBACK | Feedback e desenvolvimento | A conferir | CA18 | Validado (E01, E02) |
-| RF19 | Classificar feedbacks (formal ou informal, positivo ou construtivo) | E01, ENU | N07 | CU-02, CU-10 | REGISTRO_FEEDBACK | Feedback e desenvolvimento; Respostas | A conferir | CA17 | Validado (E01, E02) |
-| RF20 | Registrar feedback informal, fora de uma coleta | E01, ENU | N07 | CU-10 | REGISTRO_FEEDBACK | Feedback e desenvolvimento | A conferir | CA16 | Validado (E01, E02) |
-| RF21 | Registrar o contexto do feedback | E01 | N08 | CU-02, CU-10 | REGISTRO_FEEDBACK | Feedback e desenvolvimento | A conferir | CA16 | Validado (E01, E02) |
-| RF22 | Autoavaliação | E01 | N07 | CU-02, CU-09 | AVALIACAO, COLETA_PARTICIPANTE | Coletas; Respostas | A conferir | CA15 | Validado (E01, E02) |
-| RF-DOC-01 | Aviso de privacidade | DOC (LGPD, arts. 6º, VI, e 9º) | N05 | — | — | Aplicação web | A conferir | — | Validado (E01, E02) |
-| RF-DOC-02 | Contato do encarregado em destaque | DOC (LGPD, art. 41, §1º; Res. CD/ANPD nº 18/2024) | N05 | — | — | Aplicação web | A conferir | — | Validado (E01, E02) |
-| RF-DOC-03 | Titular consulta os próprios dados | DOC (LGPD, arts. 18 e 19) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-04 | Registrar requisições de titulares e alertar sobre o prazo | DOC (LGPD, arts. 18 e 19) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-05 | Corrigir dados cadastrais | DOC (LGPD, art. 18, III) | N05 | CU-06, via RF02 | USUARIO | Organização, via RF02 | A conferir | CA01, via RF02 | Validado (E01, E02) |
-| RF-DOC-06 | Titular contesta feedback recebido | DOC (LGPD, arts. 6º, V, e 18, III) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-07 | Anonimizar ou bloquear dados ao fim da retenção | DOC (LGPD, arts. 16 e 18) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-08 | Configurar prazo de retenção | DOC (LGPD, arts. 15 e 16) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-09 | Exportar dados do titular | DOC (LGPD, arts. 18, V, e 19) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-10 | Registrar e revogar consentimento | DOC (LGPD, arts. 8º e 18, IX) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-11 | Informar compartilhamentos com terceiros | DOC (LGPD, art. 18, VII) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-12 | Relatório das operações de tratamento | DOC (LGPD, art. 37) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-13 | Listar titulares afetados em incidente | DOC (LGPD, art. 48; Res. CD/ANPD nº 15/2024) | N05 | — | — | — | A conferir | — | Validado (E01, E02) |
-| RF-DOC-14 | Orientar o avaliador a não incluir dados sensíveis no comentário | DOC (LGPD, arts. 6º, III, 11 e 12) | N05 | CU-02 (requisitos especiais) | FEEDBACK (`comentario`) | Aplicação web; Respostas | A conferir | — | Validado (E01, E02) |
+| RF17 | Avaliação 360° | E01, ENU, SA | N07 | CU-09 | COLETA, COLETA_PARTICIPANTE, AVALIACAO | Coletas | — | CA14 | Validado (E01, E02) |
+| RF18 | Planos de ação com metas e acompanhamento | E01, ENU, SA | N06 | CU-11 | PLANO_ACAO, ACAO_PLANO, ACOMPANHAMENTO_ACAO, REGISTRO_FEEDBACK | Feedback e desenvolvimento | — | CA18 | Validado (E01, E02) |
+| RF19 | Classificar feedbacks (formal ou informal, positivo ou construtivo) | E01, ENU | N07 | CU-02, CU-10 | REGISTRO_FEEDBACK | Feedback e desenvolvimento; Respostas | — | CA17 | Validado (E01, E02) |
+| RF20 | Registrar feedback informal, fora de uma coleta | E01, ENU | N07 | CU-10 | REGISTRO_FEEDBACK | Feedback e desenvolvimento | — | CA16 | Validado (E01, E02) |
+| RF21 | Registrar o contexto do feedback | E01 | N08 | CU-02, CU-10 | REGISTRO_FEEDBACK | Feedback e desenvolvimento | — | CA16 | Validado (E01, E02) |
+| RF22 | Autoavaliação | E01 | N07 | CU-02, CU-09 | AVALIACAO, COLETA_PARTICIPANTE | Coletas; Respostas | — | CA15 | Validado (E01, E02) |
+| RF-DOC-01 | Aviso de privacidade | DOC (LGPD, arts. 6º, VI, e 9º) | N05 | — | — | Aplicação web | — | — | Validado (E01, E02) |
+| RF-DOC-02 | Contato do encarregado em destaque | DOC (LGPD, art. 41, §1º; Res. CD/ANPD nº 18/2024) | N05 | — | — | Aplicação web | — | — | Validado (E01, E02) |
+| RF-DOC-03 | Titular consulta os próprios dados | DOC (LGPD, arts. 18 e 19) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-04 | Registrar requisições de titulares e alertar sobre o prazo | DOC (LGPD, arts. 18 e 19) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-05 | Corrigir dados cadastrais | DOC (LGPD, art. 18, III) | N05 | CU-06, via RF02 | USUARIO | Organização, via RF02 | T04, T05, via RF02 | CA01, via RF02 | Validado (E01, E02) |
+| RF-DOC-06 | Titular contesta feedback recebido | DOC (LGPD, arts. 6º, V, e 18, III) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-07 | Anonimizar ou bloquear dados ao fim da retenção | DOC (LGPD, arts. 16 e 18) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-08 | Configurar prazo de retenção | DOC (LGPD, arts. 15 e 16) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-09 | Exportar dados do titular | DOC (LGPD, arts. 18, V, e 19) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-10 | Registrar e revogar consentimento | DOC (LGPD, arts. 8º e 18, IX) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-11 | Informar compartilhamentos com terceiros | DOC (LGPD, art. 18, VII) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-12 | Relatório das operações de tratamento | DOC (LGPD, art. 37) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-13 | Listar titulares afetados em incidente | DOC (LGPD, art. 48; Res. CD/ANPD nº 15/2024) | N05 | — | — | — | — | — | Validado (E01, E02) |
+| RF-DOC-14 | Orientar o avaliador a não incluir dados sensíveis no comentário | DOC (LGPD, arts. 6º, III, 11 e 12) | N05 | CU-02 (requisitos especiais) | FEEDBACK (`comentario`) | Aplicação web; Respostas | — | — | Validado (E01, E02) |
 
 ### 3.2. Regras de negócio
 
@@ -351,8 +351,8 @@ As decisões AD01 a AD05 estão na [visão arquitetural](../modelos/arquitetura/
 
 | Tipo | Total | Com caso de uso descrito | Só com caso de uso a elaborar | Sem caso de uso ou N/A | Com entidade | Com arquitetura (C4) | Com verificação | Com protótipo |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| RF01 a RF22 | 22 | 22 | 0 | 0 | 22 | 22 | 22 | A conferir |
-| RF-DOC | 14 | 2 | 0 | 12 | 2 | 4 | 1 | 0 |
+| RF01 a RF22 | 22 | 22 | 0 | 0 | 22 | 22 | 22 | — |
+| RF-DOC | 14 | 2 | 0 | 12 | 2 | 4 | 1 | 1 |
 | RN01 a RN16 | 16 | 16 | 0 | 0 | 16 | 16 | 16 | N/A |
 | RN-DOC | 6 | 1 | 0 | 5 | 1 | 3 | 0 | N/A |
 | RNF01 a RNF16 | 16 | 11 | 0 | 5 | 3 | 16 | 16 | 0 |
@@ -369,7 +369,7 @@ Processo de negócio: as 6 dores (D1 a D6) estão ligadas a necessidades, e as 1
 | --- | --- | --- |
 | L01 | Resolvida: as duas entrevistas foram orais e não foram gravadas, por isso não há transcrição. A E01 está registrada como resumo anotado das respostas, e a E02, com a professora, sem anotação das respostas ([README das entrevistas](../levantamento/entrevistas/README.md)). Os requisitos com origem nas entrevistas citam a E01 e a [síntese](../levantamento/sintese-entrevistas.md). | Registros adotados (#41). As duas entrevistas confirmaram os requisitos (lista geral v0.3). |
 | L02 | Parcialmente resolvida: a síntese das entrevistas e o sistema análogo foram incorporados à lista geral na #40 (seção 9). Nenhum requisito tem origem em Q01 ou Q02. | Questionários ainda pendentes (#7, #8); os requisitos que vierem deles devem seguir a regra de identificadores da lista geral. |
-| L03 | O protótipo foi produzido no Figma (#22), mas as telas ainda não foram relacionadas aos requisitos. | Identificar a tela de cada requisito e substituir "A conferir" pelo nome da tela. |
+| L03 | Resolvida: as telas do protótipo foram registradas em [docs/prototipos](../prototipos/README.md) e relacionadas aos requisitos na coluna "Protótipo". O protótipo cobre apenas a coleta recíproca, os cadastros, o catálogo, as avaliações e os resultados individuais. RF04, RF17 a RF22, RF-DOC-01 a RF-DOC-04 e RF-DOC-06 a RF-DOC-14 não têm tela (`—`). | Decidir se as telas que faltam serão prototipadas; as divergências entre o protótipo e a especificação estão na seção 3.1 do [registro do protótipo](../prototipos/README.md). |
 | L04 | Resolvida: RF08 a RF10, RF14, RF15, RN03 e RN10 têm casos de uso completos. | CU-01 descrito na issue #14 e CU-04 na issue #16; CU-03 já havia sido descrito na issue #17. |
 | L05 | Resolvida na #40: RF17 a RF22 têm caso de uso resumido (CU-09 a CU-11), entidades, critérios CA14 a CA18 e necessidades N06 a N08. | Descrever CU-09 a CU-11 de forma completa, se a disciplina exigir. |
 | L06 | 12 dos 14 RF-DOC e 5 dos 6 RN-DOC não têm caso de uso, e quase todos não têm critério de aceitação. | Os critérios CA01 a CA13 cobrem os requisitos de E01. Vários itens DOC dependem das dúvidas D-01 a D-13 da pesquisa documental. |
