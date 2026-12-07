@@ -30,7 +30,7 @@ Os códigos de fonte (E01, E02, SA, ENU e DOC) são os mesmos da [lista geral](l
 
 - E01 — Entrevista com o stakeholder e esclarecimentos posteriores: entidades, campos, perfis, seleção por pares ou times, PROF como profissional, ausência de exclusão física e score como tipo de avaliação.
 - E02 — [Entrevista com a professora da disciplina](../levantamento/entrevistas/E02-entrevista-professora.md), em 20/10/2026, oral, sem gravação e sem anotação das respostas. Junto com a E01, confirmou os requisitos desta especificação.
-- SA — [Análise do sistema análogo Culture Amp](../levantamento/sistemas-analogos/analise-sistema-analogo-culture-amp.md): modalidades de feedback, planos de ação e controles de privacidade.
+- SA — [Análise do sistema análogo Culture Amp](../levantamento/sistemas-analogos/culture-amp/analise.md): modalidades de feedback, planos de ação e controles de privacidade.
 - ENU — `trabalho_da_disciplina_de_domnio.pdf`, páginas 1 e 2: contexto de gestão de competências, plataforma web e objetivos complementares; página 3: artefatos de requisitos e modelagem solicitados pela disciplina.
 - IEEE 830 — [norma de 1998](https://standards.ieee.org/ieee/830/1222/): referência para a organização da especificação, e não fonte de requisitos.
 - DOC — [Pesquisa documental sobre LGPD e ISO/IEC 25010](../levantamento/pesquisa-documental.md): requisitos candidatos com sufixo `DOC` (RF-DOC, RN-DOC e RNF-DOC).

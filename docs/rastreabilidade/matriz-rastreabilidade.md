@@ -59,7 +59,7 @@ A [pesquisa documental](../levantamento/pesquisa-documental.md) (seção 2) usa 
 | E01 | Entrevista com o stakeholder e esclarecimentos posteriores | Realizada | [Resumo anotado](../levantamento/entrevistas/E01-perguntas-e-resumo-das-respostas.md) (oral, sem gravação; L01); [síntese](../levantamento/sintese-entrevistas.md) |
 | E02 | Entrevista com a professora da disciplina (20/10/2026) | Realizada | [Identificação e resultado](../levantamento/entrevistas/E02-entrevista-professora.md) (oral, sem gravação e sem anotação das respostas; L01); confirmou, com a E01, os requisitos da lista geral v0.3 |
 | Q01, Q02 | Questionários de levantamento | Pendentes | — (lacuna L02) |
-| SA | Análise do sistema análogo Culture Amp | Realizada | [analise-sistema-analogo-culture-amp.md](../levantamento/sistemas-analogos/analise-sistema-analogo-culture-amp.md); correspondência na lista geral, seção 9.2 |
+| SA | Análise do sistema análogo Culture Amp | Realizada | [Análise do Culture Amp](../levantamento/sistemas-analogos/culture-amp/analise.md); correspondência na lista geral, seção 9.2 |
 | DOC | Pesquisa documental sobre LGPD e ISO/IEC 25010 | Realizada | [pesquisa-documental.md](../levantamento/pesquisa-documental.md) |
 | ENU | Enunciado da disciplina | Consultado | PDF da disciplina, fora do repositório |
 
