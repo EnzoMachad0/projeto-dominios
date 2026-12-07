@@ -1,10 +1,10 @@
 # Culture Amp: como o sistema apoia o processo de feedback
 
-Revisão feita em 06/12/2026 para a [issue #60 — Analisar como sistemas análogos apoiam o processo de feedback](https://github.com/EnzoMachad0/projeto-dominios/issues/60). Complementa a [análise anterior do Culture Amp](../analise-sistema-analogo-culture-amp.md), que lista funcionalidades, e examina o processo: o que dá início a cada fluxo, quem participa, o que fica registrado, como chega a devolutiva, quais encaminhamentos surgem e como o fluxo termina.
+Revisão feita em 06/12/2026 para a [issue #60 — Analisar como sistemas análogos apoiam o processo de feedback](https://github.com/EnzoMachad0/projeto-dominios/issues/60). Complementa a [análise anterior do Culture Amp](analise.md), que lista funcionalidades. Examina como cada fluxo começa, quem participa, o que é registrado, como ocorre a devolutiva e quais são os encaminhamentos.
 
 ## Fontes e limites
 
-A análise se baseia na central de suporte oficial ([S1 a S13](#fontes)), lida em 06/12/2026. O produto não tem plano gratuito nem teste autosserviço; a página de preços oferece apenas demonstração comercial (S13). Por isso nada aqui foi observado em uso.
+A análise se baseia na central de suporte oficial e na página de preços ([S1 a S14](#fontes)). A página de preços oferece uma demonstração comercial (S13). O funcionamento foi analisado a partir da documentação pública.
 
 Os artigos descrevem o que o produto permite e como cada organização pode configurá-lo. Não descrevem como os clientes de fato conduzem o feedback, nem um processo recomendado como universal. Onde o texto é sugestão do fornecedor (por exemplo, "o gestor deve conversar"), isso está indicado.
 
@@ -15,7 +15,7 @@ O Culture Amp não tem um processo único de feedback. Ele oferece fluxos indepe
 | Fluxo | Gatilho | Quem participa | Devolutiva | Término | Fonte |
 | --- | --- | --- | --- | --- | --- |
 | Ciclo de avaliação de desempenho | Calendário definido pelo administrador | Administrador, colaborador, pares, liderados, gestor, RH na calibração | Gestor ou administrador compartilha manualmente | Administrador fecha o ciclo manualmente | S1, S2, S3 |
-| Avaliação 360° de efetividade | Colaborador ou administrador lança | Colaborador, avaliadores indicados, *coach* (normalmente o gestor) | *Coach* compartilha o relatório e conduz uma sessão de revisão | Fim do período de respostas; ação fica a cargo do colaborador | S4 |
+| Avaliação 360° de efetividade | Colaborador ou administrador lança, conforme a configuração | Colaborador, avaliadores indicados, administração e *coach* quando previsto | Revisão e compartilhamento conforme as permissões de cada fluxo | O processo passa por revisão e conclusão | S4, S14 |
 | Feedback a qualquer momento (*Anytime Feedback*) | Iniciativa de qualquer pessoa: dar ou pedir | Quem envia, quem recebe e, se escolhido, o gestor | Imediata, sem aprovação | Não há término; pedido expira em 90 dias | S5, S6 |
 | Reconhecimento (*Shoutouts*) | Iniciativa de qualquer pessoa, em canal público | Quem reconhece, quem é reconhecido, a empresa | Pública, no canal e no mural | Não há término | S7 |
 | Conversas individuais (*1-on-1*) | Automática entre gestor e liderado; manual entre colegas | Gestor e liderado, ou dois colegas | Na própria conversa | Arquivamento torna a conversa somente leitura | S8 |
@@ -45,11 +45,11 @@ O Culture Amp não tem um processo único de feedback. Ele oferece fluxos indepe
 
 O fornecedor apresenta esta avaliação como instrumento de desenvolvimento, não de avaliação de desempenho (S4).
 
-**Início.** O próprio colaborador lança a avaliação, ou o administrador conduz as etapas. O colaborador indica cerca de seis avaliadores, incluindo gestor, colegas e liderados. Depois do lançamento, só o administrador altera a lista (S4).
+**Início.** A administração ou o colaborador inicia a avaliação, conforme o fluxo configurado. A indicação de avaliadores pode incluir gestor, colegas e liderados. Em fluxos administrados com indicação pelo colaborador, o envio da lista encerra a edição por quem a indicou. Os ajustes posteriores ficam com os perfis autorizados, conforme a configuração (S4, S14).
 
 **Identificação das respostas.** As respostas são agrupadas em quatro categorias: autoavaliação, gestor, colegas e liderados. A avaliação **não é anônima** e **não há número mínimo de respostas** para exibir resultados: se só uma pessoa responder em uma categoria, ela pode ser identificada. A organização pode ainda exibir os nomes de quem foi convidado, sem ligá-los a cada resposta (S4).
 
-**Devolutiva.** Só o *coach* (normalmente o gestor) e administradores veem o relatório individual. O *coach* compartilha os resultados e agenda uma sessão de revisão para ajudar o colaborador a interpretá-los (S4).
+**Devolutiva.** Nos fluxos com *coach*, ele pode revisar e compartilhar os resultados e apoiar o colaborador na interpretação. Nos fluxos sem *coach*, as permissões de revisão e compartilhamento variam conforme a configuração (S4, S14).
 
 **Encaminhamentos e término.** O colaborador é orientado a escolher uma área de foco e criar um plano; não confirmamos se o 360° se liga automaticamente ao plano de desenvolvimento. O fornecedor sugere repetir a avaliação a cada quatro a seis meses (S4).
 
@@ -91,7 +91,7 @@ O acompanhamento recomendado é nas conversas individuais, ao longo do ano. O ge
 
 | Análise anterior | O que as fontes mostram |
 | --- | --- |
-| Fluxo do 360° na seção 8: o RH define os avaliadores e o resultado é compartilhado após consolidação e calibração | No ciclo, o colaborador indica pares e o gestor escolhe; no 360° de efetividade, o colaborador indica e um *coach* faz a devolutiva. Compartilhar é ação manual e irreversível |
+| Fluxo do 360° na seção 8: o RH define os avaliadores e o resultado é compartilhado após consolidação e calibração | No ciclo de desempenho, o colaborador pode indicar pares e o gestor escolhe. O compartilhamento da avaliação nesse ciclo é manual e irreversível. No 360° de efetividade, a indicação e a liberação dependem do fluxo e da presença de um *coach* (S4, S14) |
 | Seção 8 termina com "definir plano de desenvolvimento" e "acompanhar metas" como etapas do ciclo | O ciclo termina quando o administrador o fecha. Metas e plano são fluxos separados, iniciados pelo colaborador; o suporte só recomenda definir metas após a conversa |
 | Seção 4.1 sugere que o anonimato depende do número de respostas e propõe um mínimo de três | No 360° de efetividade não há anonimato nem mínimo de respostas; as respostas são agrupadas por categoria. O mínimo de três continua sendo decisão do projeto, sem apoio neste produto |
 | Seção 3.3 trata o feedback contínuo de forma genérica | O informal chega direto, sem aprovação, com autor identificado e visibilidade escolhida por quem envia |
@@ -102,13 +102,13 @@ Cada contribuição é uma possibilidade para a definição do processo na [#61]
 
 | Observado no Culture Amp | Necessidade do projeto | Fonte da necessidade |
 | --- | --- | --- |
-| Feedback informal entregue direto, com visibilidade escolhida por quem envia | Decidir se o informal passa por gestor ou RH antes de chegar (contradição aberta na #61) | #61; [questionário](../questionario-feedback/sintese.md), P02 |
-| Gestor vê feedback recebido, autoavaliação e metas na mesma tela ao avaliar | Lembrar fatos do período na preparação da devolutiva | [Questionário](../questionario-feedback/sintese.md), P03, P12; dor D3 |
-| Autoavaliação antes da avaliação do gestor | Colaborador trazer contexto e entregas que o gestor desconhece | [Questionário](../questionario-feedback/sintese.md), P12 |
-| Compartilhamento manual, por pergunta, e confirmação de que houve conversa | Definir quem libera o resultado e como registrar que a devolutiva aconteceu | RN09; [BPMN](../../modelos/processo/README.md) |
-| Itens de ação nas conversas, que passam para a reunião seguinte | Retomar combinados e registrar progresso | [Questionário](../questionario-feedback/sintese.md), P05, P06; dor D4 |
-| Plano criado pelo colaborador a partir do objetivo de carreira e ativado pelo gestor | Relacionar objetivo profissional aos pontos a desenvolver | [Questionário](../questionario-feedback/sintese.md), P11 |
-| Fluxos sem término definido (informal, metas, plano) | Definir quando um ciclo de feedback termina; a literatura também não oferece critério comum | [Síntese da literatura](../pesquisa-literatura/sintese.md), seção 4 |
+| Feedback informal entregue direto, com visibilidade escolhida por quem envia | Decidir se o informal passa por gestor ou RH antes de chegar (contradição aberta na #61) | #61; [questionário](../../questionario-feedback/sintese.md), P02 |
+| Gestor vê feedback recebido, autoavaliação e metas na mesma tela ao avaliar | Lembrar fatos do período na preparação da devolutiva | [Questionário](../../questionario-feedback/sintese.md), P03, P12; dor D3 |
+| Autoavaliação antes da avaliação do gestor | Colaborador trazer contexto e entregas que o gestor desconhece | [Questionário](../../questionario-feedback/sintese.md), P12 |
+| Compartilhamento manual, por pergunta, e confirmação de que houve conversa | Definir quem libera o resultado e como registrar que a devolutiva aconteceu | RN09; [BPMN](../../../modelos/processo/README.md) |
+| Itens de ação nas conversas, que passam para a reunião seguinte | Retomar combinados e registrar progresso | [Questionário](../../questionario-feedback/sintese.md), P05, P06; dor D4 |
+| Plano criado pelo colaborador a partir do objetivo de carreira e ativado pelo gestor | Relacionar objetivo profissional aos pontos a desenvolver | [Questionário](../../questionario-feedback/sintese.md), P11 |
+| Fluxos sem término definido (informal, metas, plano) | Definir quando um ciclo de feedback termina; a literatura também não oferece critério comum | [Síntese da literatura](../../pesquisa-literatura/sintese.md), seção 4 |
 
 ## 9. Dúvidas para a definição do processo (#61)
 
@@ -129,7 +129,7 @@ Cada contribuição é uma possibilidade para a definição do processo na [#61]
 
 ## Fontes
 
-Central de suporte e site do Culture Amp, consultados em 06/12/2026.
+Central de suporte e site do Culture Amp, consultados nesta análise e na integração dos resultados.
 
 - S1 — [Launch a unified performance review cycle](https://support.cultureamp.com/en/articles/10398426-launch-a-unified-performance-review-cycle)
 - S2 — [Admin guide: tracking and managing a performance review cycle](https://support.cultureamp.com/en/articles/10422848-admin-guide-tracking-and-managing-a-performance-review-cycle)
@@ -144,3 +144,4 @@ Central de suporte e site do Culture Amp, consultados em 06/12/2026.
 - S11 — [Role permissions breakdown](https://support.cultureamp.com/en/articles/9972270-role-permissions-breakdown)
 - S12 — [Anytime feedback (coleção)](https://support.cultureamp.com/en/collections/8936322-anytime-feedback)
 - S13 — [Plans and pricing](https://www.cultureamp.com/platform/plans-and-pricing)
+- S14 — [Individual Effectiveness 360 Flows and Permissions](https://support.cultureamp.com/en/articles/7048475-individual-effectiveness-360-flows-and-permissions)

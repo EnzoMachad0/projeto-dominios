@@ -9,7 +9,7 @@ Versão 0.3 — 23 de novembro de 2026. Lista única de requisitos funcionais (R
 | E01 | Entrevista com o stakeholder e esclarecimentos posteriores. | Realizada — oral, sem gravação; registro em resumo anotado |
 | E02 | [Entrevista com a professora da disciplina](../levantamento/entrevistas/E02-entrevista-professora.md), em 20/10/2026. | Realizada — oral, sem gravação e sem anotação das respostas |
 | Q01, Q02 | Questionários de levantamento. | **Pendentes** |
-| SA | [Análise do sistema análogo Culture Amp](../levantamento/analise-sistema-analogo-culture-amp.md). | Realizada |
+| SA | [Análise do sistema análogo Culture Amp](../levantamento/sistemas-analogos/culture-amp/analise.md). | Realizada |
 | DOC | [Pesquisa documental sobre LGPD e ISO/IEC 25010](../levantamento/pesquisa-documental.md). | Realizada |
 | ENU | Enunciado da disciplina (`trabalho_da_disciplina_de_domnio.pdf`). | Consultado |
 

@@ -1,70 +1,45 @@
 # Síntese comparativa dos sistemas análogos
 
-Síntese da [issue #60](https://github.com/EnzoMachad0/projeto-dominios/issues/60). Compara como o [Culture Amp](culture-amp-processo.md) e o [OrangeHRM Starter](orangehrm-processo.md) apoiam o processo de feedback, do início ao acompanhamento, e indica o que isso traz para a definição do processo na [#61](https://github.com/EnzoMachad0/projeto-dominios/issues/61).
+O Culture Amp serve de referência para a convivência entre ciclos de avaliação, feedback direto e desenvolvimento. O OrangeHRM Starter mostra, em um teste de uso, como funciona uma avaliação entre colaborador e supervisor e como os fatos do período podem ser registrados à parte. O Spidergap detalha o 360°, da definição de quem avalia à liberação do relatório.
 
-## Sistemas e evidências
+## Fontes e limites
 
-| Sistema | Por que foi escolhido | Evidência | Limite de acesso |
-| --- | --- | --- | --- |
-| Culture Amp | Já era o sistema análogo do projeto; cobre avaliação formal, 360°, feedback informal, conversas e plano de desenvolvimento | Central de suporte oficial | Sem plano gratuito nem teste; nada foi observado em uso |
-| OrangeHRM Starter | Gratuito, de código aberto e testável sem cadastro; representa um processo mínimo, em contraste com o Culture Amp | [Teste no demo público](orangehrm-teste.md) e central de ajuda | Demo compartilhado; envio de e-mail não verificado |
-
-Os dois sistemas mostram o que o software permite fazer. Não mostram como as organizações conduzem o feedback, nem comprovam um processo correto ou universal.
-
-## Comparação do processo
-
-| Aspecto | Culture Amp | OrangeHRM |
-| --- | --- | --- |
-| **Fluxos** | Seis fluxos independentes: ciclo formal, 360°, feedback informal, reconhecimento, conversas individuais e plano de desenvolvimento | Dois fluxos independentes: avaliação formal e registro contínuo (*tracker*) |
-| **Início do formal** | Administrador agenda um ciclo para muitas pessoas; começa sozinho na data | RH cria e ativa uma avaliação por colaborador |
-| **Início do informal** | Qualquer pessoa dá ou pede feedback a qualquer colega | Só existe dentro de um *tracker* que o RH cria |
-| **Avaliadores** | Autoavaliação, pares indicados pelo colaborador e escolhidos pelo gestor, liderados e gestor | Autoavaliação e supervisor direto; ninguém mais |
-| **Critérios** | Perguntas configuradas por ciclo | KPIs fixos por cargo |
-| **Gestor vê a autoavaliação antes de avaliar** | Sim, na mesma tela, com feedback recebido e metas | Sim, depois que a autoavaliação é concluída |
-| **Devolutiva do formal** | Gestor ou administrador compartilha manualmente, por pergunta; não tem volta | Automática quando o supervisor conclui |
-| **Devolutiva do informal** | Imediata, sem aprovação; autor identificado; quem envia escolhe se o gestor vê | Imediata para todos os participantes do *tracker* |
-| **Registro da conversa** | Colaborador confirma que conversou com o gestor (opcional); conversas individuais têm pauta e itens de ação | Nenhum |
-| **Resposta do colaborador** | Confirmação de conversa; não há contestação descrita | Nenhuma |
-| **Encaminhamentos** | Suporte recomenda definir metas; plano de desenvolvimento é fluxo separado, criado pelo colaborador e ativado pelo gestor | Nenhum |
-| **Acompanhamento** | Itens de ação nas conversas individuais; plano revisado nas conversas | Nenhum |
-| **Término do formal** | Administrador fecha o ciclo manualmente; pode reabrir | Supervisor conclui; irreversível, sem reabertura |
-| **Término do informal e do plano** | Sem término; o plano é fechado sem critério descrito | Sem término |
-| **Anonimato** | 360° não é anônimo e não tem mínimo de respostas; informal identificado | Nenhum |
-| **Prazo** | Prazos não bloqueiam envios | Prazo sem efeito; aceita prazo vencido |
-
-## O que os dois sistemas têm em comum
-
-- **Formal e informal são fluxos separados.** Nenhum dos dois trata o feedback como um processo único; cada modalidade tem início, participantes e fim próprios.
-- **O gestor vê a autoavaliação antes de concluir a própria avaliação.** Os dois fazem o contrário da RN09 do projeto, que exige responder cada avaliação sem acesso às demais.
-- **O informal chega sem aprovação.** Em nenhum dos dois o gestor ou o RH filtra o feedback informal antes de quem o recebe.
-- **O processo não tem um fim claro depois da devolutiva.** No OrangeHRM nada acontece depois da nota; no Culture Amp, metas e plano dependem de iniciativa e o plano não tem critério de conclusão. A [síntese da literatura](../pesquisa-literatura/sintese.md) (seção 4) também não oferece critério comum de encerramento.
-
-## Onde diferem, e o que isso significa para o projeto
-
-| Diferença | Consequência para o projeto |
+| Sistema | Evidência e alcance |
 | --- | --- |
-| Liberação manual (Culture Amp) ou automática (OrangeHRM) | A RN09 já escolhe a liberação pelo gestor ou pelo RH, como no Culture Amp. O BPMN ainda mostra essa etapa na raia do sistema e precisa ser corrigido |
-| Confirmação de conversa e itens de ação (Culture Amp) ou nada (OrangeHRM) | O projeto prevê plano de ação com pontos de verificação (RF18, RN13), mais próximo do Culture Amp. Falta decidir se a devolutiva em si é registrada |
-| Plano como fluxo separado, criado pelo colaborador (Culture Amp), ou inexistente (OrangeHRM) | A RN13 liga o plano ao feedback que o motivou, o que nenhum dos dois faz diretamente. É uma escolha do projeto, sem apoio nos sistemas |
-| Registro contínuo aberto a qualquer colega (Culture Amp) ou restrito a um *tracker* criado pelo RH (OrangeHRM) | O RF20 prevê feedback informal motivado por um evento, mais próximo do Culture Amp. O *tracker* mostra uma alternativa: um registro de fatos do período, sem destinatário |
-| Fatos do período na tela da avaliação (Culture Amp) ou à parte (OrangeHRM) | O questionário pede fatos à mão na preparação (P03, P12). O OrangeHRM mostra o problema de deixá-los separados |
+| **Culture Amp** | Documentação pública de suporte, com fluxos de avaliação de desempenho, 360°, feedback direto e desenvolvimento. O funcionamento foi analisado a partir das configurações descritas pelo fornecedor. [Revisão dos fluxos e fontes](culture-amp/processo.md) |
+| **OrangeHRM Starter** | Teste do demo público 5.9.1 com perfis fictícios de RH, supervisor e colaboradora, complementado pela central de ajuda. O ambiente era compartilhado e o envio de e-mails ficou sem verificação. [Análise](orangehrm/analise.md) · [Registro do teste e capturas](orangehrm/teste.md) |
+| **Spidergap** | Documentação pública e demonstração do ciclo 360°. A análise cobre o fluxo apresentado e as configurações documentadas. A operação de uma conta própria ficou fora da verificação. [Análise](spidergap/analise.md) · [Guia oficial do ciclo](https://docs.spidergap.com/set-up-and-launch-your-first-360-feedback-project) |
 
-## Contribuições para a definição do processo
+Essas evidências descrevem funcionalidades, configurações e o comportamento observado no demo. A rotina das organizações que usam os produtos está fora do alcance das fontes.
 
-Cada item é uma proposta para a #61, com a necessidade que atende. Nenhum é decisão.
+## Comparação dos fluxos
 
-1. **Mostrar ao gestor, na preparação da devolutiva, os feedbacks e registros do período.** Atende à dificuldade de lembrar fatos concretos ([questionário](../questionario-feedback/sintese.md), P03, P04, P12; dor D3). Culture Amp faz; OrangeHRM não.
-2. **Permitir ao colaborador trazer contexto antes da avaliação.** Os dois sistemas fazem isso pela autoavaliação; atende à P12 do questionário. A ordem de visibilidade precisa ser conciliada com a RN09.
-3. **Registrar que a devolutiva aconteceu.** O Culture Amp usa a confirmação do colaborador. Dá ao gestor e ao RH evidência de que o resultado foi conversado, e não só liberado (RN09; dor D4).
-4. **Registrar e retomar combinados.** Itens de ação que passam para a conversa seguinte (Culture Amp) atendem às respostas P05 e P06 do questionário e à dor D4, e se encaixam no plano de ação do RF18.
-5. **Definir o término de cada fluxo.** Nenhum dos sistemas o faz bem; o projeto precisa dizer quando um feedback formal, um informal e um plano de ação terminam.
+| Aspecto | Culture Amp | OrangeHRM Starter | Spidergap |
+| --- | --- | --- | --- |
+| **Início do feedback direto** | Uma pessoa dá ou solicita feedback pelo *Anytime Feedback*. A visibilidade é configurável e a devolutiva chega após o envio. [Anytime Feedback](culture-amp/processo.md#3-feedback-a-qualquer-momento-informal) | O RH cria um *tracker* por colaborador e escolhe revisores. Os participantes registram fatos positivos ou negativos, com autor e data, e os veem de imediato. [Trackers](orangehrm/analise.md#2-registro-contínuo-trackers) | A análise cobre o fluxo estruturado de 360°. [Fluxo do 360°](spidergap/analise.md#1-fluxo-de-uma-avaliação-360) |
+| **Abertura da avaliação formal** | Na avaliação de desempenho, a administração configura etapas, perguntas, datas e participantes. No 360° de efetividade, a iniciativa pode ser da administração ou do avaliado, com coach opcional. [Ciclo formal](culture-amp/processo.md#1-ciclo-de-avaliação-de-desempenho-formal) · [Fluxos e permissões do 360°](https://support.cultureamp.com/en/articles/7048475-individual-effectiveness-360-flows-and-permissions) | O RH cria e ativa uma avaliação individual. Os indicadores vêm do cargo, e o supervisor direto é o avaliador. [Avaliação formal](orangehrm/analise.md#1-avaliação-de-desempenho-formal) | A administração cria o projeto, define questionário e escala, configura grupos de relacionamento e pode importar participantes em lote. [Configuração do ciclo](spidergap/analise.md#3-configuração-do-ciclo-e-do-questionário) · [Coleta](spidergap/analise.md#4-coleta-acompanhamento-e-fechamento) |
+| **Coleta e visibilidade antes da devolutiva** | No ciclo de desempenho, o gestor pode ver a autoavaliação, feedbacks e metas durante a avaliação. No 360°, a indicação de avaliadores e a revisão do relatório dependem do fluxo configurado. [Ciclo formal](culture-amp/processo.md#1-ciclo-de-avaliação-de-desempenho-formal) · [Fluxos do 360°](https://support.cultureamp.com/en/articles/7048475-individual-effectiveness-360-flows-and-permissions) | O supervisor vê a autoavaliação concluída enquanto preenche a sua. Os registros do *tracker* ficam em uma tela separada. [Teste da avaliação](orangehrm/teste.md#b-avaliação-formal) · [Teste dos trackers](orangehrm/teste.md#c-registro-contínuo-trackers) | Os avaliadores podem ser atribuídos pela administração ou indicados pelo avaliado, com aprovação opcional. Há autoavaliação configurável, rascunho, notas, comentários e lembretes por tarefa. [Papéis](spidergap/analise.md#2-papéis-e-seleção-de-avaliadores) · [Coleta](spidergap/analise.md#4-coleta-acompanhamento-e-fechamento) |
+| **Encerramento e liberação** | No ciclo formal, gestor ou administração compartilham manualmente, e a administração pode fechar e reabrir o ciclo. Há confirmação opcional de que a conversa ocorreu. No 360°, os papéis de revisão e liberação dependem da configuração. [Ciclo formal](culture-amp/processo.md#1-ciclo-de-avaliação-de-desempenho-formal) · [Fluxos do 360°](https://support.cultureamp.com/en/articles/7048475-individual-effectiveness-360-flows-and-permissions) | A conclusão pelo supervisor libera o resultado automaticamente. Na versão testada, a avaliação fica somente leitura, sem reabertura ou confirmação da conversa. A ativação com prazo vencido foi aceita no demo. [Teste da avaliação](orangehrm/teste.md#b-avaliação-formal) | A avaliação fecha ao receber todas as respostas ou por ação administrativa. A revisão do relatório e o envio ao avaliado ou a um revisor autorizado são etapas separadas. [Coleta e fechamento](spidergap/analise.md#4-coleta-acompanhamento-e-fechamento) |
+| **Autoria e grupos pequenos** | O 360° de efetividade agrupa respostas por relação de trabalho e não exige mínimo para exibir um grupo. Em um grupo de uma pessoa, a autoria pode ser inferida. [Confidencialidade no 360°](https://support.cultureamp.com/en/articles/7048501-effectiveness-360-faq-for-employees) | Os registros contínuos exibem o autor aos participantes do *tracker*. A avaliação testada envolve colaborador e supervisor direto. [Análise do OrangeHRM](orangehrm/analise.md) | Permite configurar a apresentação de notas e comentários por grupo e combinar grupos com poucas respostas. Comentários e versões sucessivas do relatório ainda podem revelar autoria. [Confidencialidade](spidergap/analise.md#6-confidencialidade-segurança-e-limites) |
+| **Encaminhamento e acompanhamento** | O módulo *Develop* permite criar metas e ações e compartilhar o plano com o gestor. Conversas individuais podem manter itens de ação para retomar depois. [Conversas e plano](culture-amp/processo.md#5-conversas-individuais) | A avaliação observada termina na nota e no comentário final. O *tracker* continua acumulando fatos em um fluxo independente. [Avaliação e registro contínuo](orangehrm/analise.md) | O relatório individual destaca pontos fortes e prioridades. O guia orienta criar ações e revisitar relatórios anteriores para avaliar mudanças de prioridade, considerando diferenças de critérios e avaliadores. [Resultados e desenvolvimento](spidergap/analise.md#5-resultados-e-desenvolvimento) |
 
-## Dúvidas para a #61
+## Contribuições para o projeto
 
-- A RN09 (cada avaliação respondida sem acesso às demais) se mantém, mesmo que os dois sistemas mostrem a autoavaliação ao gestor antes de ele avaliar?
-- O feedback informal chega direto a quem recebe, como nos dois sistemas, ou passa por gestor ou RH?
-- O colaborador pode responder, contestar ou confirmar a devolutiva?
-- O plano de ação nasce de um feedback (RN13) ou pode ser criado pelo colaborador de forma independente, como no Culture Amp?
-- Quando termina um plano de ação: no prazo, na verificação pelo gestor ou na conclusão das ações?
-- O que acontece quando uma coleta passa do prazo?
-- A regra de anonimato do projeto (RN-DOC-02 e RN-DOC-03) é mais rígida que a dos dois sistemas. Isso se mantém?
+| Proposta | Necessidade atendida e referência |
+| --- | --- |
+| **Distinguir feedback direto de coleta 360°.** Prever um caminho curto para dar ou solicitar uma devolutiva e um ciclo próprio para consolidar múltiplas perspectivas. | Permite responder a fatos no momento em que ocorrem e preparar avaliações que exigem prazos e seleção de avaliadores. O Culture Amp oferece o primeiro fluxo. O Spidergap detalha o segundo. [Culture Amp](culture-amp/processo.md#3-feedback-a-qualquer-momento-informal) · [Requisitos candidatos do Spidergap](spidergap/sintese.md) |
+| **Trazer fatos do período para a preparação.** Dar acesso a entregas e registros relevantes ao preparar a devolutiva e permitir que o colaborador acrescente contexto. | Reduz a busca em telas separadas e ajuda a avaliar com base em evidências. O OrangeHRM mostra a separação entre *tracker* e avaliação. O Culture Amp reúne autoavaliação, feedbacks e metas no ciclo de desempenho. [Teste dos trackers](orangehrm/teste.md#c-registro-contínuo-trackers) · [Ciclo formal do Culture Amp](culture-amp/processo.md#1-ciclo-de-avaliação-de-desempenho-formal) · [Síntese do questionário](../questionario-feedback/sintese.md) |
+| **Tornar explícitas as atribuições do 360°.** Identificar a relação de cada avaliador com o avaliado e, se houver indicação, definir quem revisa a lista e quando os convites saem. | Dá contexto às perspectivas e permite acompanhar indicações, aprovações e respostas pendentes. [Requisitos candidatos do Spidergap](spidergap/sintese.md) |
+| **Separar finalizar, liberar e conversar.** Definir as condições para encerrar a coleta, liberar a devolutiva e registrar que houve conversa. | Uma nota liberada e uma conversa realizada são eventos diferentes para fins de acompanhamento. O OrangeHRM libera automaticamente, o Spidergap separa coleta e liberação, e o Culture Amp oferece confirmação de conversa no ciclo de desempenho. [Avaliação formal do OrangeHRM](orangehrm/analise.md#1-avaliação-de-desempenho-formal) · [Fechamento no Spidergap](spidergap/analise.md#4-coleta-acompanhamento-e-fechamento) · [Ciclo formal do Culture Amp](culture-amp/processo.md#1-ciclo-de-avaliação-de-desempenho-formal) |
+| **Definir a visibilidade de forma explícita.** Aplicar regras por papel, grupo e tipo de resposta, inclusive em relatórios, comentários e exportações. | Reduz o risco de identificar quem respondeu quando o grupo é pequeno ou quando uma coleta é reaberta. [Confidencialidade no Culture Amp](https://support.cultureamp.com/en/articles/7048501-effectiveness-360-faq-for-employees) · [Confidencialidade no Spidergap](spidergap/analise.md#6-confidencialidade-segurança-e-limites) |
+| **Registrar e retomar os combinados.** Relacionar o feedback a ações e verificações do progresso e permitir consultar prioridades anteriores. | Dá continuidade à devolutiva e ajuda a acompanhar mudanças. Os itens de ação do Culture Amp e o relatório de prioridades do Spidergap oferecem referências complementares. [Conversas e plano no Culture Amp](culture-amp/processo.md#5-conversas-individuais) · [Resultados no Spidergap](spidergap/analise.md#5-resultados-e-desenvolvimento) · [Síntese das entrevistas](../entrevista-feedback/sintese.md) |
+## Decisões para a definição do processo
+
+- Quem inicia e participa de cada modalidade, quem seleciona os avaliadores do 360° e em quais casos há autoavaliação.
+- Em que momento o gestor pode ver a autoavaliação. Os fluxos formais analisados no Culture Amp e no OrangeHRM exibem essa informação antes de o gestor concluir a avaliação, ponto a confrontar com a independência prevista na RN09.
+- Se o feedback direto chega no envio, quem pode consultá-lo e em quais casos, se houver, é necessária liberação por gestor ou RH.
+- O que acontece no vencimento do prazo, quem pode encerrar, reabrir ou corrigir uma avaliação, quem libera os resultados e se o avaliado pode responder, contestar ou confirmar a devolutiva.
+- Quais regras de anonimato e tamanho mínimo de grupo se aplicam a notas, comentários, relatórios e exportações.
+- Se o plano de ação nasce de uma devolutiva ou também pode ser iniciado separadamente. Quem retoma os combinados e que evidência indica que a ação ou o processo terminou.
+
+[Issue #61 — definição dos conceitos e do processo de feedback](https://github.com/EnzoMachad0/projeto-dominios/issues/61)

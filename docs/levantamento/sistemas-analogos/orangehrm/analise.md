@@ -1,10 +1,10 @@
 # OrangeHRM Starter: como o sistema apoia o processo de feedback
 
-Análise feita em 06/12/2026 para a [issue #60](https://github.com/EnzoMachad0/projeto-dominios/issues/60), com o mesmo roteiro da [análise do Culture Amp](culture-amp-processo.md): o que dá início a cada fluxo, quem participa, o que fica registrado, como chega a devolutiva, quais encaminhamentos surgem e como o fluxo termina.
+Análise feita em 06/12/2026 para a [issue #60](https://github.com/EnzoMachad0/projeto-dominios/issues/60), com o mesmo roteiro da [análise do Culture Amp](../culture-amp/processo.md): o que dá início a cada fluxo, quem participa, o que fica registrado, como chega a devolutiva, quais encaminhamentos surgem e como o fluxo termina.
 
 ## Fontes e limites
 
-A análise se baseia no [teste feito no demo público](orangehrm-teste.md) (versão 5.9.1), citado pelos passos (por exemplo, T-B4), e na central de ajuda oficial (O1 a O8, listadas no registro do teste). Diferentemente do Culture Amp, aqui o comportamento foi observado em uso, com dados fictícios e três perfis: RH, supervisor e colaboradora.
+A análise se baseia no [teste feito no demo público](teste.md) (versão 5.9.1), citado pelos passos (por exemplo, T-B4), e na central de ajuda oficial (O1 a O8, listadas no registro do teste). Diferentemente do Culture Amp, aqui o comportamento foi observado em uso, com dados fictícios e três perfis: RH, supervisor e colaboradora.
 
 O teste cobre o que o sistema permite fazer, não como as organizações que o usam conduzem o feedback. O envio de e-mails não pôde ser verificado no demo.
 
@@ -54,12 +54,12 @@ Cada contribuição é uma possibilidade para a definição do processo na [#61]
 
 | Observado no OrangeHRM | Necessidade do projeto | Fonte da necessidade |
 | --- | --- | --- |
-| Registro de fatos positivos e negativos ao longo do período, pelo supervisor e pelo colaborador | Lembrar fatos concretos do período na preparação da devolutiva | [Questionário](../questionario-feedback/sintese.md), P03, P04, P12; dor D3 |
-| Registros separados da avaliação (T-C5) | Mostra o que evitar: o fato registrado precisa estar à mão na hora de avaliar | [Questionário](../questionario-feedback/sintese.md), P12 |
-| Critérios fixos por cargo | Critérios comuns, mas sem espaço para perguntas individuais | [Questionário](../questionario-feedback/sintese.md), P04, P11 |
+| Registro de fatos positivos e negativos ao longo do período, pelo supervisor e pelo colaborador | Lembrar fatos concretos do período na preparação da devolutiva | [Questionário](../../questionario-feedback/sintese.md), P03, P04, P12; dor D3 |
+| Registros separados da avaliação (T-C5) | Mostra o que evitar: o fato registrado precisa estar à mão na hora de avaliar | [Questionário](../../questionario-feedback/sintese.md), P12 |
+| Critérios fixos por cargo | Critérios comuns, mas sem espaço para perguntas individuais | [Questionário](../../questionario-feedback/sintese.md), P04, P11 |
 | Supervisor vê a autoavaliação antes de avaliar; o colaborador só vê o resultado no fim | Confrontar com a RN09, segundo a qual cada avaliação é respondida sem acesso às demais | RN09, RF22 |
-| Resultado liberado automaticamente na conclusão, sem resposta do colaborador | Definir quem libera o resultado e se o colaborador pode responder ou confirmar a conversa | RN09; [BPMN](../../modelos/processo/README.md) |
-| Avaliação termina na nota final, sem plano nem acompanhamento | Mostra o que evitar: os combinados precisam ser registrados e retomados | [Questionário](../questionario-feedback/sintese.md), P05, P06; dor D4 |
+| Resultado liberado automaticamente na conclusão, sem resposta do colaborador | Definir quem libera o resultado e se o colaborador pode responder ou confirmar a conversa | RN09; [BPMN](../../../modelos/processo/README.md) |
+| Avaliação termina na nota final, sem plano nem acompanhamento | Mostra o que evitar: os combinados precisam ser registrados e retomados | [Questionário](../../questionario-feedback/sintese.md), P05, P06; dor D4 |
 | Prazo sem efeito (T-B12) | Definir o que acontece quando uma avaliação passa do prazo | RF13 |
 
 ## 4. Dúvidas para a definição do processo (#61)

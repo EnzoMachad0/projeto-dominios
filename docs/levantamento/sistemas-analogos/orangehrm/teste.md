@@ -1,6 +1,6 @@
 # OrangeHRM Starter: teste do processo de feedback
 
-Teste feito em 06/12/2026 para a [issue #60](https://github.com/EnzoMachad0/projeto-dominios/issues/60). O objetivo foi observar no OrangeHRM Starter os mesmos pontos analisados no [Culture Amp](culture-amp-processo.md): o que dá início ao fluxo, quem participa, o que fica registrado, como chega a devolutiva, quais encaminhamentos surgem e como o fluxo termina. A análise do processo a partir deste teste está em [orangehrm-processo.md](orangehrm-processo.md).
+Teste feito em 06/12/2026 para a [issue #60](https://github.com/EnzoMachad0/projeto-dominios/issues/60). O objetivo foi observar no OrangeHRM Starter os mesmos pontos analisados no [Culture Amp](../culture-amp/processo.md): o que dá início ao fluxo, quem participa, o que fica registrado, como chega a devolutiva, quais encaminhamentos surgem e como o fluxo termina. A análise do processo a partir deste teste está em [análise do OrangeHRM](analise.md).
 
 O OrangeHRM Starter é a versão de código aberto (GPL-3.0) do OrangeHRM (O8). Segundo a central de ajuda (O1 a O8), o módulo de desempenho tem dois recursos: avaliações por indicadores do cargo, feitas pelo colaborador e pelo supervisor, e *trackers*, em que se registram fatos positivos e negativos ao longo do tempo. O teste confirmou essas afirmações e esclareceu pontos que a central não cobre.
 
@@ -13,7 +13,7 @@ O OrangeHRM Starter é a versão de código aberto (GPL-3.0) do OrangeHRM (O8). 
 - **Dados:** todos fictícios. O demo é compartilhado com qualquer visitante e reiniciado periodicamente.
 - **Incidente:** no meio do teste, a senha de Bruno deixou de funcionar, embora o usuário continuasse cadastrado; provavelmente outro visitante a alterou. O Admin redefiniu as senhas de Ana e Bruno e o teste continuou.
 - **Datas na tela:** o demo exibe datas no formato ano-dia-mês (por exemplo, `2026-20-12` para 20/12/2026).
-- **Capturas:** na pasta [orangehrm/](orangehrm/).
+- **Capturas:** na pasta [capturas/](capturas/).
 
 ## Personagens
 
@@ -33,34 +33,34 @@ Ana e Bruno receberam o cargo fictício "Analista Teste60". A avaliação princi
 | A2 | Atribuir o cargo a Ana | Cargo é pré-requisito da avaliação (O1) | — |
 | A3 | Definir Bruno como supervisor de Ana em *Report-to* (O6) | Supervisor é pré-requisito da avaliação (O1). Como supervisor, Bruno passa a ver o menu PIM | — |
 | A4 | Criar três KPIs para o cargo, com escala de 1 a 5 | KPIs são cadastrados por cargo, com escala mínima e máxima. Não há KPI por pessoa nem por avaliação | — |
-| A5 | Criar um *tracker* para Ana, com Bruno como revisor | Só o Admin cria *trackers*: o menu *Configure* não aparece para Ana e Bruno. O formulário pede nome, funcionário e revisores, e aceita mais de um revisor, escolhidos pelo Admin. O funcionário não escolhe | [A5](orangehrm/A5-form-tracker.png) |
+| A5 | Criar um *tracker* para Ana, com Bruno como revisor | Só o Admin cria *trackers*: o menu *Configure* não aparece para Ana e Bruno. O formulário pede nome, funcionário e revisores, e aceita mais de um revisor, escolhidos pelo Admin. O funcionário não escolhe | [A5](capturas/A5-form-tracker.png) |
 
 ## B. Avaliação formal
 
 | Passo | Quem | Ação | Observado | Captura |
 | --- | --- | --- | --- | --- |
-| B1 | Admin | Criar a avaliação sem ativar | O formulário tem funcionário, supervisor revisor, início e fim do período, prazo e os botões *Save* e *Activate*. Ao informar um revisor que não é supervisor de Ana, o sistema recusou (erro 400). Salva sem ativar, fica *Inactive* | [B1](orangehrm/B1-form-avaliacao.png) |
-| B2 | Admin | Ativar a avaliação | O rascunho não aparecia para Ana nem para Bruno. Ativada, passa a *Activated* e aparece para os dois. O aviso é um contador no painel inicial: "avaliações a avaliar" para Bruno e "autoavaliações pendentes" para Ana. Não foi possível verificar envio de e-mail | [painel do Bruno](orangehrm/notif-painel-bruno.png) |
+| B1 | Admin | Criar a avaliação sem ativar | O formulário tem funcionário, supervisor revisor, início e fim do período, prazo e os botões *Save* e *Activate*. Ao informar um revisor que não é supervisor de Ana, o sistema recusou (erro 400). Salva sem ativar, fica *Inactive* | [B1](capturas/B1-form-avaliacao.png) |
+| B2 | Admin | Ativar a avaliação | O rascunho não aparecia para Ana nem para Bruno. Ativada, passa a *Activated* e aparece para os dois. O aviso é um contador no painel inicial: "avaliações a avaliar" para Bruno e "autoavaliações pendentes" para Ana. Não foi possível verificar envio de e-mail | [painel do Bruno](capturas/notif-painel-bruno.png) |
 | B3 | Ana | Preencher a autoavaliação e salvar sem concluir | Nota e comentário por KPI, mais um comentário geral. Avaliação e autoavaliação passam a *In Progress* | — |
-| B4 | Bruno | Abrir a avaliação | Bruno vê apenas o status da autoavaliação ("em andamento"), sem conteúdo nem opção de expandir. Teste refeito em uma segunda avaliação, com o mesmo resultado | [B4](orangehrm/B4-bruno-expande-rascunho-ana.png) |
+| B4 | Bruno | Abrir a avaliação | Bruno vê apenas o status da autoavaliação ("em andamento"), sem conteúdo nem opção de expandir. Teste refeito em uma segunda avaliação, com o mesmo resultado | [B4](capturas/B4-bruno-expande-rascunho-ana.png) |
 | B5 | Ana | Concluir a autoavaliação | Aparece a confirmação: "a avaliação ficará somente leitura; a ação não pode ser desfeita". Depois disso Ana não edita mais | — |
-| B6 | Bruno | Abrir de novo a avaliação | Bruno pode expandir a autoavaliação concluída e ver notas e comentários de Ana enquanto preenche a própria avaliação | [B6](orangehrm/B6-bruno-autoavaliacao-expandida.png) |
+| B6 | Bruno | Abrir de novo a avaliação | Bruno pode expandir a autoavaliação concluída e ver notas e comentários de Ana enquanto preenche a própria avaliação | [B6](capturas/B6-bruno-autoavaliacao-expandida.png) |
 | B7 | Bruno | Preencher a avaliação e salvar sem concluir | Nota e comentário por KPI e comentário geral. A seção de finalização pede data de conclusão, nota final e comentário final | — |
-| B8 | Ana | Abrir a avaliação | Ana vê só o status da avaliação de Bruno ("em andamento"), sem conteúdo nem opção de expandir | [B8](orangehrm/B8-ana-expandido.png) |
-| B9 | Bruno | Concluir com data, nota final e comentário final | Mesma confirmação de ação irreversível. A avaliação passa a *Completed*, com nota final 4 | [B9](orangehrm/B9-dialogo.png) |
-| B10 | Ana | Abrir a avaliação concluída | Ana vê as duas avaliações por KPI, os comentários, a nota final e o comentário final. Não há campo de resposta, contestação nem confirmação de leitura | [B10](orangehrm/B10-ana-avaliacao-concluida.png) |
-| B11 | Admin | Tentar editar ou reabrir | A avaliação concluída só tem as ações visualizar e excluir | [B11](orangehrm/B11-admin-lista.png) |
-| B12 | Admin | Criar e ativar uma avaliação com prazo vencido (15/07/2026) | O sistema aceitou, pela API e pelo formulário, sem aviso. A lista não marca atraso | [B12](orangehrm/B12-lista-admin.png) |
+| B8 | Ana | Abrir a avaliação | Ana vê só o status da avaliação de Bruno ("em andamento"), sem conteúdo nem opção de expandir | [B8](capturas/B8-ana-expandido.png) |
+| B9 | Bruno | Concluir com data, nota final e comentário final | Mesma confirmação de ação irreversível. A avaliação passa a *Completed*, com nota final 4 | [B9](capturas/B9-dialogo.png) |
+| B10 | Ana | Abrir a avaliação concluída | Ana vê as duas avaliações por KPI, os comentários, a nota final e o comentário final. Não há campo de resposta, contestação nem confirmação de leitura | [B10](capturas/B10-ana-avaliacao-concluida.png) |
+| B11 | Admin | Tentar editar ou reabrir | A avaliação concluída só tem as ações visualizar e excluir | [B11](capturas/B11-admin-lista.png) |
+| B12 | Admin | Criar e ativar uma avaliação com prazo vencido (15/07/2026) | O sistema aceitou, pela API e pelo formulário, sem aviso. A lista não marca atraso | [B12](capturas/B12-lista-admin.png) |
 
 ## C. Registro contínuo (*trackers*)
 
 | Passo | Quem | Ação | Observado | Captura |
 | --- | --- | --- | --- | --- |
 | C1 | Bruno | Registrar um fato positivo e um negativo sobre Ana | Cada registro tem título, classificação (positivo ou negativo) e comentário; a data é gravada automaticamente | — |
-| C2 | Ana | Abrir o *tracker* | Ana vê os registros de Bruno, com autor e data. Não há aviso no painel | [C2 e C3](orangehrm/C3-ana-registrou.png) |
-| C3 | Ana | Registrar um fato próprio | O registro entra no mesmo *tracker* e Bruno o vê. O cabeçalho soma os positivos e os negativos | [C2 e C3](orangehrm/C3-ana-registrou.png) |
-| C4 | Ana e Bruno | Verificar quem edita ou exclui | Cada pessoa só edita ou exclui os próprios registros | [C4](orangehrm/C4-bruno-acoes.png) |
-| C5 | Bruno | Procurar os registros na tela da avaliação | A tela da avaliação não mostra os registros do *tracker*. As duas funções não estão ligadas | [B6](orangehrm/B6-bruno-autoavaliacao-expandida.png) |
+| C2 | Ana | Abrir o *tracker* | Ana vê os registros de Bruno, com autor e data. Não há aviso no painel | [C2 e C3](capturas/C3-ana-registrou.png) |
+| C3 | Ana | Registrar um fato próprio | O registro entra no mesmo *tracker* e Bruno o vê. O cabeçalho soma os positivos e os negativos | [C2 e C3](capturas/C3-ana-registrou.png) |
+| C4 | Ana e Bruno | Verificar quem edita ou exclui | Cada pessoa só edita ou exclui os próprios registros | [C4](capturas/C4-bruno-acoes.png) |
+| C5 | Bruno | Procurar os registros na tela da avaliação | A tela da avaliação não mostra os registros do *tracker*. As duas funções não estão ligadas | [B6](capturas/B6-bruno-autoavaliacao-expandida.png) |
 
 ## D. Recursos ausentes
 
