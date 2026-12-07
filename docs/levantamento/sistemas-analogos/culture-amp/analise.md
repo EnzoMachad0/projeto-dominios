@@ -1,5 +1,7 @@
 # Análise do Culture Amp — Sistema Análogo para o Projeto de Gestão de Competências
 
+A [revisão dos fluxos](processo.md) detalha o funcionamento da avaliação de desempenho, do 360° e do feedback direto com base na documentação de suporte. Consulte em especial as [correções à análise inicial](processo.md#7-o-que-muda-em-relação-à-análise-anterior).
+
 ## 1. Objetivo da análise
 
 Este documento apresenta uma análise do **Culture Amp** como sistema análogo para o projeto acadêmico de Gestão de Competências, cujo escopo envolve diferentes modalidades de feedback, avaliações por múltiplas fontes, questionários, análise de resultados, confidencialidade, histórico e planos de desenvolvimento.
