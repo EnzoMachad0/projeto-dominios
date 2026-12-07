@@ -13,4 +13,4 @@ Após o questionário, a entrevista da [issue #64](https://github.com/EnzoMachad
 | E64-P07 | P10 perguntava se ela usava alguma ferramenta de feedback. Ela respondeu que não usava nenhuma. Em P13, indicou que uma ferramenta de registro e acompanhamento faria falta. | Entender se a gestora adotaria um sistema e o que faria esse sistema valer a pena no seu contexto. |
 | E64-P08 | P07 perguntava de quem ela recebia feedback. Ela indicou a diretoria ou os sócios. Em P08, disse sentir falta de receber feedback da própria equipe. | Entender por que ela gostaria de receber feedback dos colaboradores e o que espera obter dessa troca. |
 
-[Perguntas do questionário](../questionario-feedback/perguntas.md) · [Respostas do questionário](../questionario-feedback/respostas.md)
+[Perguntas do questionário](../../questionario-feedback/perguntas.md) · [Respostas do questionário](../../questionario-feedback/respostas.md)

@@ -1,4 +1,4 @@
-# Registro de perguntas e respostas da entrevista sobre o processo de feedback
+# E02 — Perguntas e respostas da entrevista sobre o processo de feedback
 
 Entrevista da [issue #64](https://github.com/EnzoMachad0/projeto-dominios/issues/64) com a gerente de operações que também respondeu ao questionário. As intenções de cada pergunta estão no [roteiro](roteiro.md).
 
