@@ -1,0 +1,32 @@
+%% Sequência — Decidir solicitação de autorização (CU-03) — RF17; RN19; RNF06
+sequenceDiagram
+    autonumber
+    actor Resp as Responsável
+    participant Web as Aplicação web
+    participant Ctl as ControladorAprovacoes
+    participant Pol as PoliticaDeAcesso
+    participant UoW as UnidadeDeTrabalho
+    participant Rep as RepositorioSolicitacoes
+    participant S as SolicitacaoAutorizacao
+    participant Aud as Auditoria
+
+    Resp->>Web: aprova ou recusa a solicitação
+    Web->>Ctl: decidir(idSolicitacao, decisão)
+    Ctl->>Pol: é responsável da mesma organização?
+    Pol-->>Ctl: sim
+    Ctl->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>Rep: porId(idSolicitacao) com bloqueio
+    Rep-->>UoW: solicitação
+    UoW->>S: decidir(decisão, responsável, agora)
+    alt situação diferente de PENDENTE
+        S-->>UoW: erro: já decidida
+        UoW-->>Ctl: desfaz
+        Ctl-->>Web: informa a decisão existente
+    else PENDENTE
+        S->>S: situação = APROVADA ou RECUSADA, registra quem e quando
+        UoW->>Rep: salvar(solicitação)
+        UoW->>Aud: registrar(SOLICITACAO_DECIDIDA)
+        Ctl-->>Web: decisão registrada e visível ao gestor
+    end
+    deactivate UoW

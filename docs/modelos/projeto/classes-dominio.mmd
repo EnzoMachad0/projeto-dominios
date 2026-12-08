@@ -1,127 +1,115 @@
-%% Diagrama de classes de projeto — camada de domínio
-%% Evolui o modelo de domínio conceitual: acrescenta operações, visibilidade e os padrões da seção 4 do README.
+%% Classes de projeto — camada de domínio. Versão 0.1. Ver README.md desta pasta.
 classDiagram
-    direction TB
+    direction LR
 
-    class Coleta {
-        -id
-        -titulo
-        -modalidade : Modalidade
-        -periodo : Periodo
-        -estado : EstadoColeta
-        +adicionarGrupo(grupo GrupoParametro)
-        +selecionarParticipantes(selecao)
-        +abrir(agora) List~Avaliacao~
-        +encerrar(agora, motivo)
-        +cancelar(agora, justificativa)
-        +aceitaRespostas(agora) bool
+    class Conta {
+        +id
+        +perfil: Perfil
+        +ativa: bool
+        +autonomiaFeedbackDireto: bool
+        +ehResponsavel() bool
+        +desativar(agora)
     }
-
-    class EstadoColeta {
-        <<interface>>
-        +abrir(coleta)
-        +encerrar(coleta)
-        +cancelar(coleta)
-        +aceitaRespostas() bool
+    class Hierarquia {
+        +gestorImediatoDe(conta) Conta
+        +ehLideradoImediato(liderado, gestor) bool
+        +vincular(liderado, gestor, inicio)
     }
-    class EmPreparacao
-    class Aberta
-    class Encerrada
-    class Cancelada
-    EstadoColeta <|.. EmPreparacao
-    EstadoColeta <|.. Aberta
-    EstadoColeta <|.. Encerrada
-    EstadoColeta <|.. Cancelada
-    Coleta --> EstadoColeta : estado atual
-
-    class GeradorAvaliacoes {
-        <<interface>>
-        +gerar(coleta) List~Avaliacao~
+    class SolicitacaoAutorizacao {
+        +situacao: SituacaoSolicitacao
+        +decidir(aprovada, responsavel, agora)
+        +utilizar()
+        +cobre(destinatario, modalidade) bool
     }
-    class GeradorReciprocoPares
-    class GeradorReciprocoTimes
-    class Gerador360
-    class GeradorAutoavaliacao
-    GeradorAvaliacoes <|.. GeradorReciprocoPares
-    GeradorAvaliacoes <|.. GeradorReciprocoTimes
-    GeradorAvaliacoes <|.. Gerador360
-    GeradorAvaliacoes <|.. GeradorAutoavaliacao
-    class FabricaGeradores {
-        +para(modalidade) GeradorAvaliacoes
+    class FeedbackDireto {
+        <<raiz de agregado>>
+        +modalidade: Modalidade
+        +situacao: SituacaoFeedback
+        +registrarInformal(dados, registrador)$ FeedbackDireto
+        +iniciarFormal(preparacao, registrador)$ FeedbackDireto
+        +contribuir(autor, tipo, texto)
+        +registrarConversa(dados, plano)
+        +cancelar(autor, agora)
+        +complementar(autor, tipo, texto)
     }
-    FabricaGeradores ..> GeradorAvaliacoes : cria
-    Coleta ..> FabricaGeradores : usa ao abrir
-
-    class QuestionarioPublicado {
-        <<imutável>>
-        +grupos : List~GrupoDaColeta~
-        +parametros() List~ParametroDaColeta~
+    class Agendamento {
+        +dataHora
+        +situacao
+        +reagendar(novaData, autor) Agendamento
+        +cancelar(autor, motivo)
     }
-    class ParametroDaColeta {
-        <<imutável>>
-        -pergunta
-        -escala : Escala
-        -ordem
-    }
-    Coleta "1" *-- "1" QuestionarioPublicado : publica ao abrir
-    QuestionarioPublicado "1" *-- "1..*" ParametroDaColeta
-
-    class Escala {
-        <<interface>>
-        +validar(valor) bool
-        +normalizar(valor) decimal
-    }
-    class Escala0a10
-    class Escala0a5
-    class EscalaBooleana
-    Escala <|.. Escala0a10
-    Escala <|.. Escala0a5
-    Escala <|.. EscalaBooleana
-    ParametroDaColeta --> Escala
-
-    class Avaliacao {
-        -avaliador : Usuario
-        -receptor : Usuario
-        -papel
-        -status : StatusAvaliacao
-        +salvarRascunho(respostas, agora)
-        +enviar(agora)
-        +cancelar(motivo, agora)
-        +estaCompleta() bool
-    }
-    class Feedback {
-        -valor
-        -comentario
-        +validarCom(escala) bool
-    }
-    Coleta "1" *-- "0..*" Avaliacao : atribui
-    Avaliacao "1" *-- "0..*" Feedback : reúne
-    Feedback --> ParametroDaColeta : responde
-
-    class RegistroFeedback {
-        -fato
-        -impacto
-        -formalidade
-        -tom
-        +classificar(formalidade, tom)
-    }
-    class PlanoAcao {
-        -status
-        +adicionarAcao(descricao, responsavel, prazo)
-        +registrarVerificacao(texto, agora)
-        +concluir(feedbackSeguinte)
+    class Ciclo360 {
+        <<raiz de agregado>>
+        +situacao: SituacaoCiclo
+        +modo: ModoAvaliacao
+        +abrir(agora)
+        +aceitarResposta(participante, itens, agora)
+        +encerrar(agora)
         +cancelar(motivo)
+        +marcarCompartilhado()
     }
-    class AcaoPlano {
-        -status
-        +registrarProgresso(texto, agora)
+    class Participante360 {
+        +perspectiva: Perspectiva
+        +situacao
+        +confirmar()
     }
-    RegistroFeedback "1" -- "0..*" PlanoAcao : motiva
-    PlanoAcao "1" *-- "1..*" AcaoPlano
+    class PerguntaCiclo {
+        +competencia
+        +texto
+        +notaEsperada
+        +aplicavelA(perspectiva) bool
+    }
+    class Resposta360 {
+        +enviadaEm
+        +itens: ItemResposta[*]
+    }
+    class Sintese360 {
+        <<raiz de agregado>>
+        +versao: int
+        +situacao: SituacaoSintese
+        +ajustarDestaques(destaques)
+        +bloquear(motivo)
+        +compartilhar(destinatarios, revisor, agora)
+    }
+    class ResultadoSintese {
+        +mediaAtual
+        +diferenca
+        +notasValidas: int
+        +omitido: bool
+    }
+    class PlanoDeAcao {
+        <<raiz de agregado>>
+        +situacao
+        +adicionarAcao(dados)
+        +verificarTermino()
+    }
+    class Acao {
+        +situacao: SituacaoAcao
+        +registrarProgresso(executor, texto, evidencias)
+        +concluir(verificador, evidencia)
+        +ajustar(verificador, oportunidadeApoio, novaData)
+        +encerrar(verificador, motivo)
+        +estaVencida(hoje) bool
+    }
+    class EstrategiaDeComparacao {
+        <<interface>>
+        +diferenca(pergunta, notas) decimal
+    }
+    class ApenasAtual
+    class ReferenciaUnica
+    class AtualDesejado
 
-    class Usuario {
-        -perfil : Perfil
-        -ativo : bool
-        +podeGerir(time) bool
-    }
-    Avaliacao --> Usuario : avaliador e receptor
+    FeedbackDireto "1" *-- "*" Agendamento
+    FeedbackDireto "0..1" --> "0..1" SolicitacaoAutorizacao : usa
+    FeedbackDireto "1" --> "0..1" PlanoDeAcao : motiva
+    Ciclo360 "1" *-- "*" PerguntaCiclo
+    Ciclo360 "1" *-- "*" Participante360
+    Participante360 "1" --> "0..1" Resposta360
+    Ciclo360 "1" --> "*" Sintese360
+    Sintese360 "1" *-- "*" ResultadoSintese
+    Sintese360 ..> EstrategiaDeComparacao
+    EstrategiaDeComparacao <|.. ApenasAtual
+    EstrategiaDeComparacao <|.. ReferenciaUnica
+    EstrategiaDeComparacao <|.. AtualDesejado
+    PlanoDeAcao "1" *-- "1..*" Acao
+    Hierarquia ..> Conta

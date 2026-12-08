@@ -1,0 +1,61 @@
+%% MER — planos de ação e auditoria. Versão 0.1. Ver modelo-entidade-relacionamento.md.
+erDiagram
+    FEEDBACK_DIRETO |o--o| PLANO_ACAO : motiva
+    DEVOLUTIVA_360 |o--o| PLANO_ACAO : motiva
+    CONTA ||--o{ PLANO_ACAO : criado_por
+    PLANO_ACAO ||--|{ ACAO : contem
+    CONTA ||--o{ ACAO : executor
+    CONTA ||--o{ ACAO : verificador
+    ACAO ||--o{ REGISTRO_ACAO : acompanhada_por
+    CONTA ||--o{ REGISTRO_ACAO : autor
+    REGISTRO_ACAO ||--o{ EVIDENCIA : comprovado_por
+    ORGANIZACAO ||--o{ EVENTO_AUDITORIA : registra
+    CONTA ||--o{ EVENTO_AUDITORIA : autor
+
+    PLANO_ACAO {
+        uuid id PK
+        uuid id_feedback_direto FK "opcional; UQ"
+        uuid id_devolutiva_360 FK "opcional; UQ"
+        uuid id_criador FK
+        enum situacao
+        datetime criado_em
+        datetime concluido_em
+    }
+    ACAO {
+        uuid id PK
+        uuid id_plano FK
+        string descricao
+        string resultado_esperado
+        uuid id_executor FK
+        uuid id_verificador FK
+        date prazo_execucao
+        date data_verificacao
+        string evidencia_esperada
+        enum situacao
+        datetime finalizada_em
+    }
+    REGISTRO_ACAO {
+        uuid id PK
+        uuid id_acao FK
+        uuid id_autor FK
+        enum tipo
+        string texto
+        boolean houve_oportunidade_apoio "opcional"
+        date nova_data_verificacao "opcional"
+        datetime criado_em
+    }
+    EVIDENCIA {
+        uuid id PK
+        uuid id_registro_acao FK "opcional"
+        uuid id_feedback_direto FK "opcional"
+    }
+    EVENTO_AUDITORIA {
+        uuid id PK
+        uuid id_organizacao FK
+        uuid id_autor FK
+        enum tipo
+        string entidade
+        uuid id_entidade
+        datetime ocorrido_em
+        string detalhes
+    }

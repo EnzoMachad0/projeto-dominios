@@ -1,299 +1,365 @@
 # Dicionário de dados e glossário
 
-Este documento tem duas partes: o **glossário** (seção final), que padroniza os termos do domínio conforme o capítulo 7 de Larman, e o **dicionário de dados**, que define os dados do [modelo entidade-relacionamento](modelos/dominio/modelo-entidade-relacionamento.md). Tipos, tamanhos e políticas adicionais são propostas sujeitas às pendências da especificação. Cada item informa o nome técnico, o tipo e as regras principais.
+Versão 0.1 — 8 de dezembro de 2026. Situação: **proposta para validação com a equipe**.
+
+Este documento tem duas partes: o **dicionário de dados**, que define os atributos do [modelo entidade-relacionamento](modelos/dominio/modelo-entidade-relacionamento.md), e o **glossário** (seção final), que padroniza os termos usados na aplicação. Os termos do processo de feedback estão nos [conceitos de feedback](modelos/processo/conceitos-feedback.md). Tipos e tamanhos são propostas da equipe.
 
 ## Convenções gerais
 
-`UUID` é um identificador de 128 bits. `VARCHAR(n)` limita o tamanho em caracteres. `BOOLEAN` admite verdadeiro ou falso. Instantes usam tipo com fuso ou equivalente, persistidos em UTC e exibidos no fuso da organização. `TIMESTAMPTZ` é a notação lógica adotada, sem impor um SGBD.
+`UUID` é um identificador de 128 bits. `VARCHAR(n)` limita o tamanho em caracteres. `TEXT` é texto livre de até 4.000 caracteres, salvo indicação. `DATE` é uma data sem hora. `TIMESTAMPTZ` é um instante com fuso, gravado em UTC e exibido no fuso da organização. `ENUM` lista os valores aceitos. **Obr.** indica atributo obrigatório; "cond." indica obrigatoriedade condicionada à regra.
 
-Todas as entidades, exceto eventos de auditoria, devem ter `criado_em` e `atualizado_em`, ambos `TIMESTAMPTZ` obrigatórios e gerenciados pelo servidor. Relações de trabalho também usam esses campos para registrar ativação e alteração. Campos obrigatórios de texto não admitem conteúdo vazio após remoção de espaços externos.
+Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma consulta cruza organizações (RN01).
 
-IDs primários são obrigatórios, únicos e imutáveis. FKs apontam para IDs existentes. Não há exclusão física de nenhuma entidade nem expurgo automático: cadastros, vínculos, cópias em preparação e respostas em rascunho são desativados; coletas e avaliações são canceladas. `ativo` inicia como verdadeiro. Registros inativos continuam disponíveis em consultas históricas autorizadas. Texto livre deve ser tratado como conteúdo, sem execução de HTML ou scripts.
+## ORGANIZACAO
 
-## USUARIO
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| nome | VARCHAR(150) | Sim | Nome exibido. |
+| ativa | BOOLEAN | Sim | Organização inativa não permite operações. |
 
-- `id` — UUID, PK.
-- `id_time` — UUID, FK de TIME, opcional durante cadastro; obrigatório com time ativo para novas coletas.
-- `nome` — VARCHAR(150), obrigatório.
-- `cargo` — VARCHAR(100), obrigatório; não concede permissões.
-- `email` — VARCHAR(254), obrigatório, único e normalizado; identificador de conta proposto.
-- `role` — ENUM `RH | PROF | GESTOR`, obrigatório e sem padrão automático. PROF significa profissional. Um perfil por conta (PV01, validada).
-- `ativo` — BOOLEAN, obrigatório; falso bloqueia autenticação e novas atribuições.
-- `trabalha_com` — propriedade derivada dos vínculos ativos em RELACAO_TRABALHO; coleção de usuários, sem coluna física.
+## CONTA
 
-## TIME
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_organizacao | UUID | Sim | FK ORGANIZACAO. |
+| id_cargo | UUID | Não | FK CARGO da mesma organização. |
+| nome | VARCHAR(150) | Sim | Nome da pessoa. |
+| email | VARCHAR(254) | Sim | Único. Identificador de acesso. |
+| perfil | ENUM | Sim | RESPONSAVEL, GESTOR, COLABORADOR (RF01). |
+| ativa | BOOLEAN | Sim | Só contas ativas entram e operam. |
+| autonomia_feedback_direto | BOOLEAN | Sim | Padrão falso. Só tem efeito para GESTOR (RF17). |
+| desativada_em | TIMESTAMPTZ | Cond. | Preenchido na desativação. A conta continua identificada no histórico (RN10). |
 
-- `id` — UUID, PK.
-- `nome` — VARCHAR(100), obrigatório.
-- `setor` — VARCHAR(100), obrigatório; atributo textual nesta versão.
-- `id_gestor` — UUID, FK de USUARIO, opcional; quando informado, usuário ativo com role GESTOR.
-- `ativo` — BOOLEAN, obrigatório; falso impede novas participações de seus membros em coletas, preservando o histórico.
+## CARGO
 
-Nomes de times e nomes de usuários não são identificadores únicos. Seletores devem exibir contexto suficiente para distinguir homônimos.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_organizacao | UUID | Sim | FK ORGANIZACAO. |
+| nome | VARCHAR(100) | Sim | Único por organização. |
+| ativo | BOOLEAN | Sim | Cargo inativo não é atribuído a novas contas. |
 
-## RELACAO_TRABALHO
+## VINCULO_GESTAO
 
-- `id_usuario_a` — UUID, PK composta e FK de USUARIO.
-- `id_usuario_b` — UUID, PK composta e FK de USUARIO.
-- `ativo` — BOOLEAN, obrigatório; desvincular marca falso.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_liderado | UUID | Sim | FK CONTA. |
+| id_gestor | UUID | Sim | FK CONTA da mesma organização, diferente do liderado. |
+| inicio | DATE | Sim | Início do vínculo. |
+| fim | DATE | Não | Nulo no vínculo vigente. Um vínculo vigente por liderado; sem ciclos (RN18). |
 
-O par deve estar em ordem canônica, com A menor que B. O relacionamento é simétrico e não admite autorrelação. Reativar não cria outra linha para o mesmo par.
+## SOLICITACAO_AUTORIZACAO
 
-O vínculo é exigido para pares selecionados manualmente. Na seleção por times, a geração combina todos os integrantes elegíveis de cada time independentemente desta tabela e não cria vínculos individuais automaticamente.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_gestor | UUID | Sim | FK CONTA com perfil GESTOR, sem autonomia. |
+| id_destinatario | UUID | Sim | FK CONTA; liderado imediato do gestor (RN19). |
+| modalidade | ENUM | Sim | INFORMAL, FORMAL. |
+| justificativa | TEXT | Não | Texto do gestor. |
+| situacao | ENUM | Sim | PENDENTE, APROVADA, RECUSADA, UTILIZADA. |
+| id_decidida_por | UUID | Cond. | FK CONTA com perfil RESPONSAVEL. Obrigatório após a decisão. |
+| decidida_em | TIMESTAMPTZ | Cond. | Obrigatório após a decisão. Imutável. |
+| criada_em | TIMESTAMPTZ | Sim | Instante da solicitação. |
 
-## GRUPO_PARAM
+## PERGUNTA_PADRAO
 
-- `id` — UUID, PK.
-- `titulo` — VARCHAR(120), obrigatório.
-- `descricao` — VARCHAR(1.000), opcional; corresponde ao campo `descrição` informado pelo usuário.
-- `ativo` — BOOLEAN, obrigatório.
-- `list_id_params` — coleção derivada de PARAM pelo campo `id_grupo_param`; não é coluna física. A consulta pode incluir itens inativos quando o filtro administrativo solicitar.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_cargo | UUID | Sim | FK CARGO. |
+| texto | VARCHAR(500) | Sim | Pergunta sugerida na preparação do formal (RF12). |
+| ordem | INTEGER | Sim | Ordem de exibição, maior que zero. |
+| ativa | BOOLEAN | Sim | Pergunta inativa deixa de ser sugerida. Cópias já feitas são preservadas (RN12). |
 
-## PARAM
+## MODELO_QUESTIONARIO, COMPETENCIA, PERGUNTA_MODELO e PERGUNTA_MODELO_PERSPECTIVA
 
-- `id` — UUID, PK.
-- `id_grupo_param` — UUID, FK de GRUPO_PARAM, obrigatório; aponta para um grupo ativo na criação e no remanejamento.
-- `pergunta` — VARCHAR(1.000), obrigatório.
-- `score` — ENUM `ESCALA_0_10 | ESCALA_0_5 | BOOLEANO`, obrigatório e sem padrão automático; define o tipo de avaliação, não uma nota nem um peso. ESCALA_0_10 admite inteiros de 0 a 10, ESCALA_0_5 admite inteiros de 0 a 5 e BOOLEANO admite verdadeiro ou falso, exibidos como Sim ou Não.
-- `ativo` — BOOLEAN, obrigatório.
+| Entidade.atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| MODELO_QUESTIONARIO.id | UUID | Sim | Chave primária. |
+| MODELO_QUESTIONARIO.id_organizacao | UUID | Sim | FK ORGANIZACAO. |
+| MODELO_QUESTIONARIO.nome | VARCHAR(150) | Sim | Único por organização. |
+| MODELO_QUESTIONARIO.ativo | BOOLEAN | Sim | Modelo inativo não é oferecido para novos ciclos. |
+| COMPETENCIA.id | UUID | Sim | Chave primária. |
+| COMPETENCIA.id_modelo | UUID | Sim | FK MODELO_QUESTIONARIO. |
+| COMPETENCIA.nome | VARCHAR(100) | Sim | Único por modelo. |
+| COMPETENCIA.ordem | INTEGER | Sim | Ordem no questionário. |
+| PERGUNTA_MODELO.id | UUID | Sim | Chave primária. |
+| PERGUNTA_MODELO.id_competencia | UUID | Sim | FK COMPETENCIA. |
+| PERGUNTA_MODELO.texto | VARCHAR(500) | Sim | Comportamento observável (RN13). |
+| PERGUNTA_MODELO.ordem | INTEGER | Sim | Ordem na competência. |
+| PERGUNTA_MODELO_PERSPECTIVA.perspectiva | ENUM | Sim | Perspectiva que responde à pergunta. Ao menos uma por pergunta. Valores em PARTICIPANTE_360.perspectiva. |
 
-Alterar pergunta ou score modifica o catálogo para futuras configurações; as cópias publicadas não são atualizadas.
+## FEEDBACK_DIRETO
 
-## COLETA
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_organizacao | UUID | Sim | FK ORGANIZACAO. |
+| modalidade | ENUM | Sim | INFORMAL, FORMAL. |
+| situacao | ENUM | Sim | EM_PREPARACAO, REGISTRADO, CANCELADO. |
+| id_origem | UUID | Sim | FK CONTA: quem deu o feedback. |
+| id_destinatario | UUID | Sim | FK CONTA: quem recebeu. Diferente da origem. |
+| id_registrador | UUID | Sim | FK CONTA: responsável ou gestor autorizado (RN19). |
+| id_solicitacao | UUID | Cond. | FK SOLICITACAO_AUTORIZACAO aprovada, única. Obrigatória para gestor sem autonomia. |
+| objetivo | TEXT | Cond. | Obrigatório no FORMAL. |
+| periodo_inicio, periodo_fim | DATE | Cond. | Obrigatórios no FORMAL; início ≤ fim. |
+| criterios | TEXT | Cond. | Comportamentos ou resultados esperados. Obrigatório no FORMAL. |
+| data_devolutiva | DATE | Cond. | Obrigatória em REGISTRADO. Não pode ser futura. |
+| fato_contexto | TEXT | Cond. | Obrigatório em REGISTRADO (RN02). |
+| impacto | TEXT | Cond. | Obrigatório em REGISTRADO. |
+| mensagem | TEXT | Cond. | Obrigatória em REGISTRADO. |
+| natureza | ENUM | Cond. | POSITIVO, CONSTRUTIVO, AMBOS. Obrigatória em REGISTRADO. |
+| manter_mudar | TEXT | Cond. | O que vale manter ou mudar. Obrigatório em REGISTRADO. |
+| registrado_em | TIMESTAMPTZ | Cond. | Instante da passagem a REGISTRADO. |
+| cancelado_em | TIMESTAMPTZ | Cond. | Instante do cancelamento. |
 
-- `id` — UUID, PK.
-- `id_criador` — UUID, FK de USUARIO, obrigatório; criador deve ter role RH ou, para os times sob sua responsabilidade, role GESTOR (RN14).
-- `titulo` — VARCHAR(150), obrigatório.
-- `modalidade` — ENUM `RECIPROCA | AVALIACAO_360 | AUTOAVALIACAO`, obrigatório e sem padrão automático; define como as avaliações são geradas (RN15).
-- `modo_selecao` — ENUM `PARES | TIMES`, obrigatório na modalidade RECIPROCA e vazio nas demais, sem padrão automático. PARES permite selecionar pares individuais; TIMES permite selecionar um ou mais times e gerar todas as combinações internas nos dois sentidos.
-- `inicio_em` — TIMESTAMPTZ, obrigatório; início inclusivo para responder.
-- `fim_em` — TIMESTAMPTZ, obrigatório e posterior ao início; fim exclusivo para responder.
-- `status` — ENUM `PREPARACAO | ABERTA | ENCERRADA | CANCELADA`, obrigatório; inicia em PREPARACAO.
-- `encerrada_em` — TIMESTAMPTZ, opcional; obrigatório se ENCERRADA e ausente nos demais estados.
-- `cancelada_em` — TIMESTAMPTZ, opcional; obrigatório se CANCELADA e ausente nos demais estados.
-- `motivo_cancelamento` — VARCHAR(500), opcional; obrigatório se CANCELADA.
+## AGENDAMENTO
 
-Fim do período bloqueia respostas, mas não muda sozinho o estado nesta proposta. Encerramento administrativo define a data utilizada nos filtros históricos. Abrir antes do início permite preparar atribuições, mas o preenchimento só é liberado a partir do início.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_feedback_direto | UUID | Sim | FK FEEDBACK_DIRETO. |
+| data_hora | TIMESTAMPTZ | Sim | Data e hora da conversa. |
+| situacao | ENUM | Sim | AGENDADO, SUBSTITUIDO, CANCELADO. No máximo um AGENDADO por feedback. |
+| id_autor | UUID | Sim | FK CONTA de quem agendou, reagendou ou cancelou. |
+| alterado_em | TIMESTAMPTZ | Sim | Instante da última mudança de situação (RN20). |
+| motivo_cancelamento | VARCHAR(500) | Não | Informado no cancelamento. |
 
-Modo e seleções podem ser alterados somente durante a preparação. Trocar o modo desativa os vínculos de seleção anteriores em transação, sem apagar registros. As avaliações são criadas somente na abertura, que congela o modo e o conjunto final de pares; mudanças posteriores no time não recalculam participantes. Cancelar a coleta preserva seus vínculos e cópias, inclusive na preparação.
+## PERGUNTA_PREPARACAO
 
-## COLETA_PAR
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_feedback_direto | UUID | Sim | FK FEEDBACK_DIRETO formal. |
+| id_pergunta_padrao | UUID | Não | Pergunta de origem, quando sugerida pelo cargo. |
+| origem | ENUM | Sim | PADRAO_CARGO, ESPECIFICA. |
+| texto | VARCHAR(500) | Sim | Cópia do texto no momento da preparação (RN12). |
+| ordem | INTEGER | Sim | Ordem no roteiro. |
 
-- `id_coleta` — UUID, PK composta e FK de COLETA, obrigatório.
-- `id_usuario_a` — UUID, PK composta e FK de USUARIO, obrigatório.
-- `id_usuario_b` — UUID, PK composta e FK de USUARIO, obrigatório, com A menor que B pela ordenação canônica.
-- `ativo` — BOOLEAN, obrigatório; indica se o par integra a seleção manual vigente.
+## CONTRIBUICAO
 
-Registra pares selecionados na preparação, sem criar avaliações antecipadamente. Na abertura do modo PARES, deve existir pelo menos um vínculo ativo com usuários, times e relação de trabalho válidos. No modo TIMES, todos os vínculos desta tabela devem estar inativos. Desativar preserva a linha; reativar reutiliza a mesma PK. Após abertura, as seleções são imutáveis. Aplicam-se os campos comuns `criado_em` e `atualizado_em`.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_feedback_direto | UUID | Sim | FK FEEDBACK_DIRETO. |
+| id_autor | UUID | Sim | FK CONTA: origem ou destinatário do feedback. |
+| tipo | ENUM | Sim | FATO, AUTOAVALIACAO. AUTOAVALIACAO só pelo destinatário. |
+| texto | TEXT | Sim | Conteúdo da contribuição. |
+| criada_em | TIMESTAMPTZ | Sim | Instante da gravação. |
 
-## COLETA_TIME
+## EVIDENCIA
 
-- `id_coleta` — UUID, PK composta e FK de COLETA, obrigatório.
-- `id_time` — UUID, PK composta e FK de TIME, obrigatório; o time deve estar ativo na seleção e na abertura.
-- `ativo` — BOOLEAN, obrigatório; indica se o time integra a seleção vigente.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_feedback_direto | UUID | Cond. | Exatamente um entre este e `id_registro_acao`. |
+| id_registro_acao | UUID | Cond. | Idem. |
+| id_autor | UUID | Sim | FK CONTA. |
+| descricao | TEXT | Sim | Fato do trabalho, entrega ou resultado. |
+| referencia | VARCHAR(500) | Não | Identificação de um documento existente (RF09). |
+| criada_em | TIMESTAMPTZ | Sim | Instante da gravação. |
 
-Registra os times escolhidos no modo TIMES, sem lista de IDs em uma coluna. A combinação coleta e time é única. Não pode haver vínculos ativos no modo PARES e deve haver ao menos um vínculo ativo na abertura do modo TIMES. Vínculos desativados permanecem armazenados em qualquer modo; reativar reutiliza a mesma linha. Aplicam-se os campos comuns `criado_em` e `atualizado_em`.
+## COMPLEMENTO
 
-Cada time selecionado deve possuir pelo menos dois usuários ativos na abertura. Para `n` integrantes elegíveis, são gerados `n × (n − 1) / 2` pares e `n × (n − 1)` avaliações, sem autoavaliações nem combinações entre times distintos. A prévia deve refletir os integrantes atuais e ser confirmada novamente se mudar antes da abertura. A geração não depende de RELACAO_TRABALHO.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_feedback_direto | UUID | Cond. | Exatamente um entre este e `id_devolutiva_360`. |
+| id_devolutiva_360 | UUID | Cond. | Idem. |
+| id_autor | UUID | Sim | FK CONTA participante do registro ou responsável. |
+| tipo | ENUM | Sim | CORRECAO, COMPLEMENTO. |
+| texto | TEXT | Sim | Não altera o registro original (RN10). |
+| criado_em | TIMESTAMPTZ | Sim | Instante da gravação. |
 
-Os participantes efetivos ficam registrados nas avaliações e seus campos históricos. COLETA_TIME preserva a seleção do time, mas não implica inclusão automática de futuros integrantes na coleta aberta.
+## CICLO_360
 
-## COLETA_PARTICIPANTE
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_organizacao | UUID | Sim | FK ORGANIZACAO. |
+| id_avaliado | UUID | Sim | FK CONTA: pessoa avaliada. |
+| id_administrador | UUID | Sim | FK CONTA RESPONSAVEL diferente da avaliada (RN04). |
+| id_modelo_origem | UUID | Não | Modelo copiado, se houver. |
+| objetivo | TEXT | Sim | Objetivo do ciclo. |
+| periodo_inicio, periodo_fim | DATE | Sim | Período observado; início ≤ fim. |
+| encerra_em | TIMESTAMPTZ | Sim | Data e hora de encerramento, no futuro na abertura. |
+| modo_avaliacao | ENUM | Sim | APENAS_ATUAL, REFERENCIA_UNICA, ATUAL_DESEJADO (RF14). |
+| escala_min, escala_max | INTEGER | Sim | Padrão 1 e 5 (RN14). |
+| autoavaliacao_prevista | BOOLEAN | Sim | Indica se a pessoa avaliada participa como AUTOAVALIACAO. |
+| regras_acesso | TEXT | Sim | Quem recebe a síntese e quem conduz a devolutiva, apresentado aos convidados. |
+| situacao | ENUM | Sim | EM_PREPARACAO, ABERTO, ENCERRADO, COMPARTILHADO, CANCELADO. |
+| aberto_em, encerrado_em | TIMESTAMPTZ | Cond. | Preenchidos nas transições. |
+| motivo_cancelamento | VARCHAR(500) | Cond. | Obrigatório no cancelamento (RN06). |
 
-- `id_coleta` — UUID, PK composta e FK de COLETA, obrigatório; coleta nas modalidades AVALIACAO_360 ou AUTOAVALIACAO.
-- `id_avaliado` — UUID, PK composta e FK de USUARIO, obrigatório; usuário ativo dentro do escopo de quem configura a coleta.
-- `id_avaliador` — UUID, PK composta e FK de USUARIO, obrigatório; usuário ativo.
-- `papel` — ENUM `GESTOR | COLEGA | SUBORDINADO | AUTO`, obrigatório; AUTO exige avaliador igual ao avaliado. Na modalidade AUTOAVALIACAO, só se admite AUTO.
-- `ativo` — BOOLEAN, obrigatório; indica se o vínculo integra a seleção vigente.
+## PERGUNTA_CICLO e PERGUNTA_CICLO_PERSPECTIVA
 
-Registra quem avalia quem no 360° e na autoavaliação. A abertura gera uma avaliação por vínculo ativo, sem reciprocidade, e a seleção fica imutável. Aplicam-se os campos comuns `criado_em` e `atualizado_em`.
+| Entidade.atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| PERGUNTA_CICLO.id | UUID | Sim | Chave primária. |
+| PERGUNTA_CICLO.id_ciclo | UUID | Sim | FK CICLO_360. |
+| PERGUNTA_CICLO.competencia | VARCHAR(100) | Sim | Cópia do nome da competência. |
+| PERGUNTA_CICLO.texto | VARCHAR(500) | Sim | Cópia fixa após a abertura (RN13). |
+| PERGUNTA_CICLO.ordem | INTEGER | Sim | Ordem no questionário. |
+| PERGUNTA_CICLO.nota_esperada | DECIMAL(3,1) | Cond. | Obrigatória no modo REFERENCIA_UNICA, dentro da escala (RN15). |
+| PERGUNTA_CICLO_PERSPECTIVA.perspectiva | ENUM | Sim | Perspectiva que responde à pergunta. |
 
-## COLETA_GRUPO
+## PARTICIPANTE_360
 
-- `id` — UUID, PK.
-- `id_coleta` — UUID, FK de COLETA, obrigatório.
-- `id_grupo_origem` — UUID, FK de GRUPO_PARAM, obrigatório; rastreia a origem do grupo.
-- `titulo_snapshot` — VARCHAR(120), obrigatório; cópia do título publicada.
-- `descricao_snapshot` — VARCHAR(1.000), opcional; cópia da descrição publicada.
-- `ordem` — INTEGER positivo, obrigatório; único entre os grupos ativos da coleta.
-- `ativo` — BOOLEAN, obrigatório; permite retirar o grupo da preparação sem apagá-lo. Sua desativação também desativa as perguntas selecionadas daquele grupo.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_ciclo | UUID | Sim | FK CICLO_360. |
+| id_conta | UUID | Sim | FK CONTA. Único por ciclo (RN04). |
+| perspectiva | ENUM | Sim | AUTOAVALIACAO, GESTOR, PAR, LIDERADO, OUTRA. |
+| indicado_pelo_avaliado | BOOLEAN | Sim | Verdadeiro quando a pessoa avaliada sugeriu o nome. |
+| situacao | ENUM | Sim | INDICADO, CONFIRMADO, RECUSADO. Só CONFIRMADO recebe a resposta pendente. |
 
-O mesmo grupo de origem aparece no máximo uma vez por coleta. Reativação reutiliza a linha existente. As cópias podem ser atualizadas explicitamente durante a preparação, permanecendo imutáveis, inclusive quanto à atividade, após a abertura. Apenas grupos ativos são publicados.
+## RESPOSTA_360 e ITEM_RESPOSTA
 
-## COLETA_PARAM
+Dados de acesso restrito: visíveis apenas ao autor (RN05).
 
-- `id` — UUID, PK; identidade da pergunta dentro de uma coleta.
-- `id_coleta` — UUID, FK de COLETA, obrigatório e consistente com o grupo da coleta.
-- `id_coleta_grupo` — UUID, FK de COLETA_GRUPO, obrigatório; referencia conjuntamente ID e coleta conforme o MER.
-- `id_param_origem` — UUID, FK de PARAM, obrigatório.
-- `pergunta_snapshot` — VARCHAR(1.000), obrigatório; texto copiado na publicação.
-- `score_snapshot` — ENUM `ESCALA_0_10 | ESCALA_0_5 | BOOLEANO`, obrigatório; cópia do tipo de avaliação usada na validação e nas análises históricas.
-- `ordem` — INTEGER positivo, obrigatório e único entre as perguntas ativas dentro do grupo da coleta.
-- `ativo` — BOOLEAN, obrigatório; permite retirar a pergunta da preparação sem apagar a cópia. Pergunta ativa exige grupo da coleta ativo.
+| Entidade.atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| RESPOSTA_360.id | UUID | Sim | Chave primária. |
+| RESPOSTA_360.id_participante | UUID | Sim | FK PARTICIPANTE_360, única: um envio por participante (RN06). |
+| RESPOSTA_360.enviada_em | TIMESTAMPTZ | Sim | Antes de `CICLO_360.encerra_em`. |
+| ITEM_RESPOSTA.id | UUID | Sim | Chave primária. |
+| ITEM_RESPOSTA.id_resposta | UUID | Sim | FK RESPOSTA_360. |
+| ITEM_RESPOSTA.id_pergunta_ciclo | UUID | Sim | FK PERGUNTA_CICLO aplicável à perspectiva do participante. Único por resposta. |
+| ITEM_RESPOSTA.nota_atual | INTEGER | Cond. | Dentro da escala. Nula quando `sem_observacao`. |
+| ITEM_RESPOSTA.nota_desejada | INTEGER | Cond. | Só no modo ATUAL_DESEJADO. |
+| ITEM_RESPOSTA.sem_observacao | BOOLEAN | Sim | "Não tive oportunidade de observar". Não gera nota (RN14). |
+| ITEM_RESPOSTA.exemplo | TEXT | Não | Exemplo opcional. Nunca vai para logs técnicos (AD04). |
 
-Um parâmetro de origem aparece no máximo uma vez por coleta. Reativação reutiliza a linha existente. Após a abertura, grupo, texto, tipo de avaliação, ordem e atividade são imutáveis. Apenas perguntas ativas de grupos ativos compõem o questionário publicado.
+## SINTESE_360, RESULTADO_SINTESE, DESTAQUE e DESTINATARIO_SINTESE
 
-## AVALIACAO
+| Entidade.atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| SINTESE_360.id | UUID | Sim | Chave primária. |
+| SINTESE_360.id_ciclo | UUID | Sim | FK CICLO_360 encerrado. |
+| SINTESE_360.versao | INTEGER | Sim | Começa em 1; única por ciclo. |
+| SINTESE_360.situacao | ENUM | Sim | EM_REVISAO, BLOQUEADA, COMPARTILHADA, SUBSTITUIDA. |
+| SINTESE_360.limites_comparacao | TEXT | Não | Comparações sem base comum (RN16). |
+| SINTESE_360.comentarios | TEXT | Não | Comentários redigidos pelo condutor. |
+| SINTESE_360.motivo_bloqueio | VARCHAR(500) | Cond. | Obrigatório em BLOQUEADA (RNF09). |
+| SINTESE_360.id_revisor | UUID | Cond. | Obrigatório para compartilhar. |
+| SINTESE_360.gerada_em, compartilhada_em | TIMESTAMPTZ | Cond. | Preenchidos nas transições. |
+| RESULTADO_SINTESE.nivel | ENUM | Sim | PERGUNTA, COMPETENCIA. |
+| RESULTADO_SINTESE.id_pergunta_ciclo | UUID | Cond. | Obrigatório no nível PERGUNTA. |
+| RESULTADO_SINTESE.competencia | VARCHAR(100) | Sim | Competência do resultado. |
+| RESULTADO_SINTESE.perspectiva | VARCHAR(100) | Sim | Perspectiva ou agrupamento de perspectivas comparáveis (RN07). |
+| RESULTADO_SINTESE.media_atual | DECIMAL(4,2) | Cond. | Média das notas válidas. Não exibida se omitido. |
+| RESULTADO_SINTESE.diferenca | DECIMAL(4,2) | Cond. | Conforme o modo (RN15). |
+| RESULTADO_SINTESE.notas_validas | INTEGER | Sim | Quantidade de notas consideradas. |
+| RESULTADO_SINTESE.omitido | BOOLEAN | Sim | Verdadeiro com menos de 3 notas válidas ou risco de identificação. |
+| RESULTADO_SINTESE.motivo_omissao | VARCHAR(200) | Cond. | Obrigatório quando omitido. |
+| DESTAQUE.tipo | ENUM | Sim | PONTO_FORTE, PRIORIDADE (RN17). |
+| DESTAQUE.id_resultado | UUID | Sim | FK RESULTADO_SINTESE não omitido. |
+| DESTAQUE.ordem | INTEGER | Sim | Ajustável pelo condutor. |
+| DESTAQUE.sugerido | BOOLEAN | Sim | Verdadeiro quando sugerido pelo sistema. |
+| DESTINATARIO_SINTESE.id_conta | UUID | Sim | Conta autorizada a consultar a versão compartilhada (RN08). |
 
-- `id` — UUID, PK.
-- `id_coleta` — UUID, FK de COLETA, obrigatório.
-- `id_avaliador` — UUID, FK de USUARIO, obrigatório; autor do questionário.
-- `id_receptor` — UUID, FK de USUARIO, obrigatório; diferente do avaliador, exceto na autoavaliação.
-- `papel_avaliador` — ENUM `PAR | GESTOR | COLEGA | SUBORDINADO | AUTO`, obrigatório; PAR na modalidade RECIPROCA e copiado de COLETA_PARTICIPANTE nas demais.
-- `id_time_avaliador_snapshot` — UUID, FK de TIME; obrigatório na abertura.
-- `id_time_receptor_snapshot` — UUID, FK de TIME; obrigatório na abertura.
-- `nome_avaliador_snapshot` e `nome_receptor_snapshot` — VARCHAR(150) cada, obrigatórios na abertura.
-- `cargo_avaliador_snapshot` e `cargo_receptor_snapshot` — VARCHAR(100) cada, obrigatórios na abertura.
-- `nome_time_avaliador_snapshot` e `nome_time_receptor_snapshot` — VARCHAR(100) cada, obrigatórios na abertura.
-- `setor_avaliador_snapshot` e `setor_receptor_snapshot` — VARCHAR(100) cada, obrigatórios na abertura.
-- `status` — ENUM `RASCUNHO | ENVIADA | CANCELADA`, obrigatório; inicia em RASCUNHO, mesmo quando ainda não há resposta.
-- `enviada_em` — TIMESTAMPTZ, opcional; obrigatório se ENVIADA e ausente nos demais estados.
-- `cancelada_em` — TIMESTAMPTZ, opcional; obrigatório se CANCELADA e ausente nos demais estados.
-- `motivo_cancelamento` — VARCHAR(500), opcional; obrigatório se CANCELADA.
+## DEVOLUTIVA_360
 
-As avaliações são criadas na abertura, com todos os campos históricos preenchidos e congelados. A combinação coleta, avaliador e receptor é única, tanto para pares selecionados manualmente quanto para os gerados por times. No modo TIMES, avaliador e receptor devem pertencer ao mesmo time selecionado por vínculo ativo no instante da abertura. O par inverso é encontrado pela mesma coleta e IDs trocados; não é necessário um `id_feedback_inverso` em cada resposta.
-
-## FEEDBACK
-
-- `id` — UUID, PK.
-- `id_coleta` — UUID, obrigatório; participa das FKs compostas para garantir que avaliação e pergunta sejam da mesma coleta.
-- `id_avaliacao` — UUID, FK de AVALIACAO, obrigatório.
-- `id_coleta_param` — UUID, FK de COLETA_PARAM, obrigatório.
-- `valor` — escalar JSON tipado, obrigatório quando a linha existe: inteiro de 0 a 10 para score_snapshot ESCALA_0_10; inteiro de 0 a 5 para ESCALA_0_5; booleano nativo verdadeiro/falso para BOOLEANO. Rejeitar nulo, strings, objetos, arrays, decimais nas escalas e números para perguntas booleanas. Zero e falso são respostas válidas. Pergunta nunca respondida não possui linha de feedback; resposta retirada do rascunho mantém a linha inativa.
-- `comentario` — VARCHAR(2.000), opcional; espaços isolados podem ser normalizados para nulo.
-- `ativo` — BOOLEAN, obrigatório; falso retira a resposta do preenchimento atual e dos cálculos sem apagar seu valor e comentário. Desativação e reativação são permitidas apenas em rascunho, no período autorizado.
-- `id_param` — derivado de COLETA_PARAM.id_param_origem, disponível em consulta.
-- `id_avaliador` e `id_receptor` — derivados da avaliação, disponíveis em consulta.
-- `status` — derivado de AVALIACAO.status, disponível em consulta.
-
-Uma avaliação só admite uma linha de feedback por pergunta publicada, incluindo linhas inativas. Atualização, desativação e reativação são permitidas apenas ao autor, em rascunho e dentro do período da coleta aberta. Reativar reutiliza o mesmo ID. O envio exige uma resposta ativa para cada pergunta ativa e valida o conjunto inteiro antes de torná-lo imutável; nenhuma linha é excluída fisicamente.
-
-## REGISTRO_FEEDBACK
-
-- `id` — UUID, PK.
-- `id_emissor` — UUID, FK de USUARIO, obrigatório.
-- `id_receptor` — UUID, FK de USUARIO, obrigatório; igual ao emissor apenas no registro de uma autoavaliação.
-- `id_avaliacao` — UUID, FK de AVALIACAO, opcional e único; preenchido no feedback formal de coleta, vazio no informal.
-- `formalidade` — ENUM `FORMAL | INFORMAL`, obrigatório; FORMAL quando há avaliação vinculada (RF19).
-- `natureza` — ENUM `POSITIVO | CONSTRUTIVO`, obrigatório no envio; informada pelo emissor (RF19).
-- `ocorrido_em` — DATE, obrigatório; data do fato motivador, não posterior ao registro.
-- `fato` — VARCHAR(1.000), obrigatório no envio; descrição do fato observado (RN16).
-- `impacto` — VARCHAR(1.000), obrigatório no envio; efeitos observados para a pessoa, o time ou a organização.
-- `conteudo` — VARCHAR(4.000), obrigatório no envio; orientação ou reconhecimento. Não deve conter dados sensíveis (RF-DOC-14).
-- `status` — ENUM `RASCUNHO | ENVIADO | CANCELADO`, obrigatório; no feedback formal, acompanha o estado da avaliação.
-- `enviado_em` — TIMESTAMPTZ, opcional; obrigatório se ENVIADO.
-
-Após o envio, o registro é imutável. O feedback informal fica visível ao receptor depois do envio, conforme a RN15.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_ciclo | UUID | Sim | FK CICLO_360 compartilhado; única. |
+| id_registrador | UUID | Sim | FK CONTA: condutor da devolutiva. |
+| data_devolutiva | DATE | Sim | Data da conversa. |
+| pontos_fortes | TEXT | Sim | Discutidos na conversa. |
+| prioridades | TEXT | Sim | Prioridades de desenvolvimento (RF08). |
+| mensagem | TEXT | Sim | O que manter ou desenvolver. |
+| natureza | ENUM | Sim | POSITIVO, CONSTRUTIVO, AMBOS. |
+| registrada_em | TIMESTAMPTZ | Sim | Instante da gravação. |
 
 ## PLANO_ACAO
 
-- `id` — UUID, PK.
-- `id_colaborador` — UUID, FK de USUARIO, obrigatório; pessoa cujo desenvolvimento o plano acompanha.
-- `id_responsavel` — UUID, FK de USUARIO, obrigatório; gestor do time do colaborador ou RH (RN14).
-- `id_registro_origem` — UUID, FK de REGISTRO_FEEDBACK, obrigatório; feedback enviado, recebido pelo colaborador, que motivou o plano (RN13).
-- `id_registro_resultado` — UUID, FK de REGISTRO_FEEDBACK, opcional; feedback posterior que avalia os resultados.
-- `objetivo` — VARCHAR(500), obrigatório.
-- `status` — ENUM `ATIVO | CONCLUIDO | CANCELADO`, obrigatório; inicia em ATIVO.
-- `concluido_em` e `cancelado_em` — TIMESTAMPTZ, opcionais; obrigatórios no estado correspondente.
-- `motivo_cancelamento` — VARCHAR(500), obrigatório se CANCELADO.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_feedback_direto | UUID | Cond. | Exatamente uma origem entre esta e `id_devolutiva_360`. Única. |
+| id_devolutiva_360 | UUID | Cond. | Idem. |
+| id_criador | UUID | Sim | FK CONTA de quem registrou o feedback. |
+| situacao | ENUM | Sim | EM_ANDAMENTO, CONCLUIDO. |
+| criado_em, concluido_em | TIMESTAMPTZ | Cond. | `concluido_em` quando nenhuma ação estiver ABERTA (RN11). |
 
-## ACAO_PLANO
+## ACAO
 
-- `id` — UUID, PK.
-- `id_plano` — UUID, FK de PLANO_ACAO, obrigatório; o plano exige ao menos uma ação.
-- `id_responsavel_execucao` — UUID, FK de USUARIO, obrigatório; normalmente o próprio colaborador.
-- `meta` — VARCHAR(300), obrigatório; resultado esperado e observável.
-- `descricao` — VARCHAR(1.000), obrigatório.
-- `prazo` — DATE, obrigatório.
-- `ponto_verificacao` — VARCHAR(300), obrigatório; como e quando o progresso será verificado.
-- `status` — ENUM `PENDENTE | EM_ANDAMENTO | CONCLUIDA | CANCELADA`, obrigatório; inicia em PENDENTE.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_plano | UUID | Sim | FK PLANO_ACAO. |
+| descricao | TEXT | Sim | O que fazer. |
+| resultado_esperado | TEXT | Sim | Resultado a verificar. |
+| id_executor | UUID | Sim | FK CONTA. |
+| id_verificador | UUID | Sim | FK CONTA. |
+| prazo_execucao | DATE | Sim | Prazo da ação. |
+| data_verificacao | DATE | Sim | Atualizada em cada ajuste. |
+| evidencia_esperada | TEXT | Sim | Evidência que comprova o resultado (RF10). |
+| situacao | ENUM | Sim | ABERTA, CONCLUIDA, ENCERRADA. "Vencida" é derivada das datas. |
+| finalizada_em | TIMESTAMPTZ | Cond. | Na conclusão ou no encerramento. |
 
-## ACOMPANHAMENTO_ACAO
+## REGISTRO_ACAO
 
-- `id` — UUID, PK.
-- `id_acao` — UUID, FK de ACAO_PLANO, obrigatório.
-- `id_registrado_por` — UUID, FK de USUARIO, obrigatório; o executor registra PROGRESSO e o responsável registra VERIFICACAO.
-- `tipo` — ENUM `PROGRESSO | VERIFICACAO`, obrigatório.
-- `descricao` — VARCHAR(1.000), obrigatório.
-- `percentual` — INTEGER de 0 a 100, opcional.
-- `registrado_em` — TIMESTAMPTZ, obrigatório, gerenciado pelo servidor.
-
-Acompanhamentos são inclusões imutáveis; correções são feitas por um novo registro.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_acao | UUID | Sim | FK ACAO. |
+| id_autor | UUID | Sim | Executor para PROGRESSO; verificador ou responsável para os demais. |
+| tipo | ENUM | Sim | PROGRESSO, AJUSTE, CONCLUSAO, ENCERRAMENTO. |
+| texto | TEXT | Sim | Descrição; no ENCERRAMENTO, o motivo. |
+| houve_oportunidade_apoio | BOOLEAN | Cond. | Obrigatório no AJUSTE (RN11). |
+| nova_data_verificacao | DATE | Cond. | Obrigatória no AJUSTE. |
+| criado_em | TIMESTAMPTZ | Sim | Instante da gravação. Registros não são alterados. |
 
 ## EVENTO_AUDITORIA
 
-- `id` — UUID, PK.
-- `id_ator` — UUID, FK de USUARIO, opcional para operação automática; quando preenchido, preserva o vínculo de autoria.
-- `operacao` — VARCHAR(50), obrigatório; valores propostos: `CRIAR`, `ALTERAR`, `DESATIVAR`, `REATIVAR`, `REMANEJAR`, `ATRIBUIR`, `ABRIR`, `ENVIAR`, `ENCERRAR` e `CANCELAR`. Não existe operação de exclusão física.
-- `entidade` — VARCHAR(50), obrigatório; nome do tipo de entidade afetada.
-- `id_alvo` — UUID, opcional quando o alvo tem PK composta; identifica alvos com chave simples.
-- `chave_alvo` — objeto JSON obrigatório com os componentes da PK do alvo; permite identificar também COLETA_PAR, COLETA_TIME e RELACAO_TRABALHO. Os registros continuam armazenados após desativação ou cancelamento.
-- `ocorrido_em` — TIMESTAMPTZ, obrigatório, gerenciado pelo servidor.
-- `metadados` — objeto JSON opcional com IDs de configuração alterados, estado anterior e posterior e motivo administrativo quando necessário. Não incluir senha, token ou comentário de feedback.
-
-Os eventos não possuem `atualizado_em`, pois são registros de inclusão imutáveis. Acesso é administrativo; não há exclusão física ou expurgo automático dos eventos.
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_organizacao | UUID | Sim | FK ORGANIZACAO. |
+| id_autor | UUID | Sim | FK CONTA que executou a operação. |
+| tipo | VARCHAR(60) | Sim | Por exemplo: PERFIL_ALTERADO, AUTONOMIA_ALTERADA, SOLICITACAO_DECIDIDA, CICLO_ABERTO, SINTESE_COMPARTILHADA. |
+| entidade, id_entidade | VARCHAR(60), UUID | Sim | Objeto afetado. |
+| ocorrido_em | TIMESTAMPTZ | Sim | Instante da operação. |
+| detalhes | TEXT | Não | Metadados administrativos. Nunca conteúdo de feedbacks, respostas ou exemplos (RNF06). |
 
 ## Indicadores derivados
 
-- **Resposta válida:** está ativa e pertence a uma avaliação ENVIADA, com inversa ENVIADA, em coleta ENCERRADA. Respeita os filtros e as permissões de consulta.
-- **Nota normalizada numérica:** `100 × valor / limite_superior`, usando 10 para ESCALA_0_10 e 5 para ESCALA_0_5 conforme o score_snapshot. Score é um ENUM e nunca um divisor numérico direto.
-- **Média numérica do recorte:** soma das notas normalizadas válidas dividida pelo número de respostas numéricas válidas; sem respostas numéricas, não há média. Booleanos não entram nesse cálculo.
-- **Distribuição booleana:** contagem de verdadeiro e falso e respectivos percentuais sobre as respostas booleanas válidas. Zero respostas booleanas produz “sem dados”; falso conta como resposta, não como ausência. Os rótulos Sim e Não não pressupõem julgamento positivo ou negativo.
-- **Quantidade de avaliações:** contagem distinta de avaliações válidas, separada da contagem de respostas.
-- **Conclusão da coleta:** avaliações ENVIADAS divididas pelas não CANCELADAS, multiplicadas por 100; sem denominador, exibir “sem avaliações elegíveis”. É uma medida de preenchimento, distinta da elegibilidade para análise.
-- **Série comparável:** mesmo parâmetro de origem, mesmo texto e mesmo tipo de avaliação da cópia; grupos só são comparados diretamente quando a composição também é equivalente. Grupos mistos exibem médias numéricas e distribuições booleanas separadas.
-
-O cálculo utiliza valores históricos, sem arredondar as parcelas. O resultado exibido é arredondado para duas casas decimais.
-
-## Unidades, itens não aplicáveis e pendências
-
-- **Unidades:** tamanhos em caracteres (`VARCHAR(n)`); instantes em UTC (`TIMESTAMPTZ`); notas sem unidade física, normalizadas em percentual (0 a 100) apenas nos indicadores; tempos de desempenho e recuperação, em segundos e horas, estão na [especificação suplementar](requisitos/especificacao-suplementar.md).
-- **Não aplicável:** unidade de medida para IDs, textos, booleanos e ENUMs; tamanho para `BOOLEAN`, `UUID`, `TIMESTAMPTZ` e `INTEGER`.
-- **Decisões validadas (E01, E02):** limites de texto e uso de inteiros nas escalas (PV07); um perfil por conta (PV01); identificação do avaliador por modalidade (C02, RN-DOC-02); liberação dos resultados pelo gestor ou pelo RH em todas as modalidades (PV04, RN09); anonimização irreversível ao fim do prazo de retenção (C01, RN12). Os atributos de liberação, prazo de retenção e anonimização ainda devem ser acrescentados ao dicionário e ao MER.
+| Indicador | Cálculo | Regra |
+| --- | --- | --- |
+| Média por pergunta e perspectiva | Média das notas atuais válidas | Exibida com ao menos 3 notas válidas (RN07). |
+| Nota da competência | Média simples das médias publicáveis das perguntas da competência, por perspectiva | RN16. |
+| Diferença (referência única) | Nota esperada − média das notas atuais válidas | RN15. |
+| Diferença (atual × desejado) | Média de (nota desejada − nota atual) entre respostas com o par completo | RN15. |
+| Ação vencida | `situacao = ABERTA` e data atual > `prazo_execucao` ou > `data_verificacao` | RF11. |
 
 ## Glossário
 
-Termos em ordem alfabética. A coluna **Representação** indica onde o termo aparece no modelo de dados.
+Termos da aplicação em ordem alfabética. Termos do processo, como feedback, origem, destinatário, fato, impacto, mensagem, ponto positivo e ponto construtivo, estão nos [conceitos de feedback](modelos/processo/conceitos-feedback.md).
 
-| Termo | Definição | Representação | Sinônimos e termos a evitar |
+| Termo | Definição | Representação | Termos a evitar |
 | --- | --- | --- | --- |
-| Abertura | Transição da coleta de PREPARACAO para ABERTA, que publica o questionário, congela os participantes e gera as avaliações. | `COLETA.status` | Evitar "publicar" como sinônimo da abertura inteira; publicar refere-se só ao questionário. |
-| Análise individual | Leitura dos resultados recebidos por uma pessoa, calculada apenas sobre respostas válidas e comparáveis. | Consulta derivada | Relatório individual. |
-| Auditoria | Registro imutável de quem fez qual operação, sobre qual registro e quando. | EVENTO_AUDITORIA | Log de auditoria; não confundir com log técnico. |
-| Avaliação | Preenchimento do questionário de uma coleta por um avaliador sobre um receptor, em um sentido. | AVALIACAO | Evitar "feedback" para o questionário inteiro. |
-| Autoavaliação | Avaliação em que a pessoa responde ao questionário sobre si mesma (RF22). | `AVALIACAO.papel_avaliador = AUTO` | — |
-| Avaliação 360° | Avaliação de uma pessoa por gestor, colegas, subordinados e por ela mesma, com participantes escolhidos por papel (RF17). | `COLETA.modalidade = AVALIACAO_360`, COLETA_PARTICIPANTE | Feedback 360°. |
-| Avaliador | Papel de quem responde a uma avaliação. Não é perfil de acesso. | `AVALIACAO.id_avaliador` | Autor. |
-| Cancelamento | Encerramento de uma coleta ou avaliação sem efeito para análise, preservando os dados. | Status CANCELADA | Evitar "excluir". |
-| Coleta | Campanha de avaliação com título, período, questionário, modo de seleção e estado. | COLETA | Ciclo, campanha. |
-| Comentário | Texto livre opcional associado a uma resposta. | `FEEDBACK.comentario` | — |
-| Conclusão da coleta | Percentual de avaliações enviadas sobre as não canceladas. | Indicador derivado | Taxa de resposta. |
-| Desativação | Retirada lógica de um registro do uso operacional, sem excluí-lo. | Atributo `ativo` | Evitar "excluir" ou "apagar". |
-| Encerramento | Transição da coleta de ABERTA para ENCERRADA, que cancela pendências e libera os resultados elegíveis. | `COLETA.encerrada_em` | Fechamento. |
-| Feedback informal | Feedback motivado por um evento, registrado sem coleta (RF20). | `REGISTRO_FEEDBACK.formalidade = INFORMAL` | Feedback espontâneo. |
-| Feedback | Resposta a uma pergunta de uma avaliação: valor compatível com o tipo e comentário opcional. | FEEDBACK | Resposta. No uso comum, "feedback" também designa o processo como um todo. |
-| Gestor | Perfil de acesso de quem acompanha os times sob sua responsabilidade. | `role = GESTOR`, `TIME.id_gestor` | Líder, chefe. |
-| Grupo de parâmetros | Conjunto de perguntas de um mesmo tema, como Comunicação. | GRUPO_PARAM | Competência, dimensão. |
-| Histórico | Conjunto de avaliações e resultados preservados ao longo das coletas. | AVALIACAO, FEEDBACK e cópias | — |
-| Modo de seleção | Forma de definir participantes: PARES (escolha manual) ou TIMES (todos os integrantes de cada time). | `COLETA.modo_selecao` | — |
-| Nota normalizada | Valor numérico convertido para a escala de 0 a 100: `100 × valor / limite superior`. | Indicador derivado | — |
-| Par | Dois usuários distintos que se avaliam mutuamente em uma coleta. | COLETA_PAR, pares de AVALIACAO | Dupla. |
-| Parâmetro | Pergunta de avaliação com tipo definido em `score`. | PARAM | Pergunta, critério. |
-| Perfil | Valor que define as permissões de acesso: RH, GESTOR ou PROF. | `USUARIO.role` | Papel de acesso. Não confundir com cargo. |
-| Modalidade | Forma de gerar as avaliações de uma coleta: recíproca, 360° ou autoavaliação (RN15). | `COLETA.modalidade` | — |
-| Natureza do feedback | Classificação do feedback como positivo ou construtivo (RF19). | `REGISTRO_FEEDBACK.natureza` | — |
-| Plano de ação | Conjunto de ações com meta, responsável, prazo e ponto de verificação, criado a partir de um feedback (RF18, RN13). | PLANO_ACAO, ACAO_PLANO | Plano de desenvolvimento individual (PDI). |
-| Profissional (PROF) | Perfil do participante comum. | `role = PROF` | Colaborador. |
-| Registro de feedback | Contexto de um feedback: fato, impacto, data, emissor, receptor, conteúdo e classificação (RF21). | REGISTRO_FEEDBACK | — |
-| Questionário da coleta | Cópia imutável dos grupos e perguntas selecionados para uma coleta. | COLETA_GRUPO, COLETA_PARAM | Formulário. |
-| Receptor | Papel de quem é avaliado em uma avaliação. Não é perfil de acesso. | `AVALIACAO.id_receptor` | Avaliado. |
-| Reciprocidade | Regra de que cada par gera duas avaliações independentes, uma em cada sentido. | RN01 | Avaliação mútua. |
-| Relação de trabalho | Vínculo simétrico entre dois usuários que trabalham juntos, exigido no modo PARES. | RELACAO_TRABALHO | `trabalha_com`. |
-| Remanejamento | Transferência de um parâmetro para outro grupo no catálogo, sem afetar coletas publicadas. | `PARAM.id_grupo_param` | Mover pergunta. |
-| Rascunho | Estado da avaliação ainda editável pelo avaliador. | `AVALIACAO.status = RASCUNHO` | — |
-| Resposta válida | Resposta ativa de avaliação enviada, com a inversa enviada, em coleta encerrada. | Indicador derivado | — |
-| RH | Perfil de quem administra cadastros, catálogo e coletas. | `role = RH` | Administrador. |
-| Score | Tipo de avaliação de um parâmetro: ESCALA_0_10, ESCALA_0_5 ou BOOLEANO. Não é nota nem peso. | `PARAM.score`, `COLETA_PARAM.score_snapshot` | Tipo de avaliação. Evitar "pontuação". |
-| Snapshot (cópia) | Valor copiado no momento da abertura para preservar o contexto histórico. | Campos `*_snapshot` | Cópia histórica. |
-| Time | Unidade organizacional com nome, setor e gestor responsável. | TIME | Equipe. |
-| Usuário | Pessoa cadastrada no sistema, com nome, cargo, time e perfil. | USUARIO | Conta. |
+| Administrador do ciclo | Responsável pela organização que prepara, abre e encerra um ciclo 360°. Não pode ser a pessoa avaliada. | `CICLO_360.id_administrador` | "Coordenação" sem indicar a pessoa. |
+| Autonomia | Permissão do gestor para criar feedback direto para liderados imediatos sem aprovação prévia. | `CONTA.autonomia_feedback_direto` | — |
+| Autoavaliação | Reflexão da pessoa sobre a própria atuação: contribuição no formal ou perspectiva própria no 360°. | CONTRIBUICAO, PARTICIPANTE_360 | — |
+| Ciclo 360° | Coleta e devolutiva de observações de diferentes perspectivas sobre uma pessoa avaliada. | CICLO_360 | "Coleta" sozinha, "campanha". |
+| Complemento | Correção ou acréscimo vinculado a um registro sem alterá-lo. | COMPLEMENTO | "Editar" um registro. |
+| Condutor da devolutiva | Quem revisa a síntese, a compartilha e registra a devolutiva. Pelos requisitos, é o administrador do ciclo. | `SINTESE_360.id_revisor` | — |
+| Contribuição | Fato ou autoavaliação acrescentado por um participante à preparação do formal. | CONTRIBUICAO | — |
+| Destaque | Ponto forte ou prioridade selecionado na síntese. | DESTAQUE | — |
+| Executor e verificador | Papéis de uma ação: quem executa e quem confere o resultado. | `ACAO.id_executor`, `ACAO.id_verificador` | "Responsável pela ação", ambíguo. |
+| Gestor autorizado | Gestor com autonomia, ou com solicitação aprovada para aquele destinatário e modalidade. | CONTA, SOLICITACAO_AUTORIZACAO | — |
+| Liderado imediato | Pessoa cujo vínculo de gestão vigente aponta para o gestor. | VINCULO_GESTAO | "Subordinado". |
+| Modo de avaliação | Forma de comparar o desempenho no 360°: apenas atual, referência única ou atual × desejado. | `CICLO_360.modo_avaliacao` | — |
+| Observação insuficiente | Indicação de que o participante não teve oportunidade de observar o comportamento. Conta como resposta, mas não gera nota. | `ITEM_RESPOSTA.sem_observacao` | "Não se aplica". |
+| Perspectiva | Grupo de relação de trabalho de um participante do 360°: autoavaliação, gestor, par, liderado ou outra. | `PARTICIPANTE_360.perspectiva` | "Papel", que tem outro sentido. |
+| Registrador | Quem grava um feedback direto: responsável ou gestor autorizado. Pode ser diferente de quem deu o feedback. | `FEEDBACK_DIRETO.id_registrador` | "Autor", ambíguo. |
+| Responsável pela organização | Perfil que administra a organização e conduz o 360°. | `CONTA.perfil = RESPONSAVEL` | "RH" como perfil; "responsável da organização". |
+| Síntese | Resultado agregado de um ciclo 360°, revisado antes do compartilhamento. | SINTESE_360 | "Relatório individual". |
+| Solicitação de autorização | Pedido do gestor sem autonomia para criar um feedback direto específico. | SOLICITACAO_AUTORIZACAO | — |

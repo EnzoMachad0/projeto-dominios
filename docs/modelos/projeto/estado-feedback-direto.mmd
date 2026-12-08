@@ -1,0 +1,10 @@
+%% Estado — Feedback direto (FEEDBACK_DIRETO.situacao) — RF02 a RF04, RF16, RN03, RN19, RN20
+stateDiagram-v2
+    [*] --> EM_PREPARACAO : agendar ou iniciar preparação [responsável ou gestor autorizado]
+    [*] --> REGISTRADO : registrar informal [campos da RN02]
+    EM_PREPARACAO --> EM_PREPARACAO : reagendar, contribuir com fato ou autoavaliação
+    EM_PREPARACAO --> REGISTRADO : registrar conversa [formal com plano de ao menos uma ação]
+    EM_PREPARACAO --> CANCELADO : cancelar conversa [agendamento cancelado fica registrado]
+    REGISTRADO --> REGISTRADO : acrescentar complemento (original preservado, RN10)
+    REGISTRADO --> [*]
+    CANCELADO --> [*]

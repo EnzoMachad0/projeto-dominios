@@ -1,79 +1,89 @@
-%% Diagrama de classes de projeto — camada de aplicação e infraestrutura
-%% Um controlador por caso de uso (GRASP Controller); acesso a dados por repositórios; regras de acesso na política.
+%% Classes de projeto — camadas de aplicação e infraestrutura. Versão 0.1. Ver README.md desta pasta.
 classDiagram
-    direction LR
+    direction TB
 
-    class ControladorColeta {
-        +configurar(dados)
-        +abrir(idColeta)
-        +encerrar(idColeta)
-        +cancelar(idColeta, justificativa)
-    }
-    class ControladorResposta {
-        +salvarRascunho(idAvaliacao, respostas)
-        +enviar(idAvaliacao)
-    }
-    class ControladorAnalise {
-        +historico(idUsuario, filtros)
-        +indicadores(idUsuario, filtros)
-    }
-    class ControladorFeedback {
+    class ControladorFeedbackDireto {
         +registrarInformal(dados)
-        +criarPlano(idFeedback, dados)
-        +registrarProgresso(idAcao, texto)
+        +iniciarFormal(dados)
+        +contribuir(idFeedback, dados)
+        +registrarConversa(idFeedback, dados, plano)
+        +agendar(idFeedback, dataHora)
     }
-
-    class PoliticaVisibilidade {
-        <<serviço>>
-        +podeVerResultado(usuario, avaliacao) bool
-        +podeGerir(usuario, coleta) bool
-        +resultadoLiberado(avaliacao) bool
+    class ControladorAprovacoes {
+        +solicitar(destinatario, modalidade)
+        +decidir(idSolicitacao, decisao)
+        +definirAutonomia(idGestor, autonomia)
     }
-    class CalculadoraIndicadores {
-        <<serviço>>
-        +mediaNormalizada(respostas) decimal
-        +percentualSim(respostas) decimal
-        +percentualConclusao(coleta) decimal
+    class ControladorCiclos360 {
+        +criar(dados)
+        +abrir(idCiclo)
+        +cancelar(idCiclo, motivo)
+        +pendencias(idCiclo)
+    }
+    class ControladorRespostas360 {
+        +pendentes()
+        +enviar(idCiclo, itens, chaveDeEnvio)
+        +minhaResposta(idCiclo)
+    }
+    class ControladorSintese {
+        +revisar(idSintese, ajustes)
+        +compartilhar(idSintese, destinatarios)
+        +registrarDevolutiva(idCiclo, dados, plano)
+    }
+    class ControladorPlanos {
+        +pendencias()
+        +registrarProgresso(idAcao, dados)
+        +verificar(idAcao, desfecho, dados)
+    }
+    class ControladorHistorico {
+        +consultar(filtros)
+        +complementar(idRegistro, dados)
+    }
+    class PoliticaDeAcesso {
+        <<serviço transversal>>
+        +podeCriarDireto(registrador, origem, destinatario, modalidade) Decisao
+        +podeConsultar(conta, registro) bool
+        +ehAdministradorDoCiclo(conta, ciclo) bool
+    }
+    class ServicoDeEncerramento {
+        +encerrarVencidos(agora)
+        +encerrarSeCompleto(ciclo)
+    }
+    class CalculadoraDeSintese {
+        +gerar(ciclo, notas) Sintese360
+    }
+    class VerificadorDeProtecao {
+        +verificar(sintese) Resultado
     }
     class UnidadeDeTrabalho {
-        <<interface>>
         +executarEmTransacao(operacao)
     }
     class Auditoria {
-        <<interface>>
-        +registrar(evento)
+        +registrar(tipo, entidade, id, autor)
     }
-    class RegistroAuditoriaBanco
-    Auditoria <|.. RegistroAuditoriaBanco
-
-    class RepositorioColetas {
+    class Repositorio~T~ {
         <<interface>>
-        +porId(id) Coleta
-        +salvar(coleta)
+        +porId(id)
+        +salvar(entidade)
     }
-    class RepositorioAvaliacoes {
-        <<interface>>
-        +porId(id) Avaliacao
-        +doReceptor(idUsuario, filtros) List~Avaliacao~
-        +salvar(avaliacao)
-    }
-    class RepositorioFeedbacks {
-        <<interface>>
-        +salvarRegistro(registro)
-        +salvarPlano(plano)
+    class RepositorioRespostas {
+        +existeEnvio(participante) bool
+        +notasAgregaveis(idCiclo)
+        +doAutor(conta, idCiclo)
     }
 
-    ControladorColeta --> PoliticaVisibilidade
-    ControladorColeta --> RepositorioColetas
-    ControladorColeta --> UnidadeDeTrabalho
-    ControladorColeta --> Auditoria
-    ControladorResposta --> PoliticaVisibilidade
-    ControladorResposta --> RepositorioAvaliacoes
-    ControladorResposta --> UnidadeDeTrabalho
-    ControladorResposta --> Auditoria
-    ControladorAnalise --> PoliticaVisibilidade
-    ControladorAnalise --> RepositorioAvaliacoes
-    ControladorAnalise --> CalculadoraIndicadores
-    ControladorFeedback --> PoliticaVisibilidade
-    ControladorFeedback --> RepositorioFeedbacks
-    ControladorFeedback --> Auditoria
+    ControladorFeedbackDireto ..> PoliticaDeAcesso
+    ControladorAprovacoes ..> PoliticaDeAcesso
+    ControladorCiclos360 ..> PoliticaDeAcesso
+    ControladorSintese ..> PoliticaDeAcesso
+    ControladorPlanos ..> PoliticaDeAcesso
+    ControladorHistorico ..> PoliticaDeAcesso
+    ControladorRespostas360 ..> RepositorioRespostas
+    ControladorRespostas360 ..> ServicoDeEncerramento
+    ServicoDeEncerramento ..> CalculadoraDeSintese
+    CalculadoraDeSintese ..> RepositorioRespostas : só notas agregáveis
+    ControladorSintese ..> VerificadorDeProtecao
+    ControladorFeedbackDireto ..> UnidadeDeTrabalho
+    ControladorSintese ..> Auditoria
+    ControladorAprovacoes ..> Auditoria
+    Repositorio~T~ <|.. RepositorioRespostas

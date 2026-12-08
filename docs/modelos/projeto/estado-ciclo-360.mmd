@@ -1,0 +1,13 @@
+%% Estado — Ciclo 360° (CICLO_360.situacao) — RF05 a RF07, RN04 a RN06, RN08
+stateDiagram-v2
+    [*] --> EM_PREPARACAO : criar ciclo [administrador diferente da pessoa avaliada]
+    EM_PREPARACAO --> EM_PREPARACAO : editar questionário, modo e participantes
+    EM_PREPARACAO --> ABERTO : abrir [2 ou mais perspectivas de outras pessoas, prazo futuro] / fixar perguntas, escala, prazo e participantes
+    ABERTO --> ABERTO : receber resposta [participante sem envio, antes do prazo]
+    ABERTO --> ENCERRADO : prazo vencido ou último envio / gerar síntese em revisão
+    ENCERRADO --> COMPARTILHADO : compartilhar síntese revisada [proteção da autoria aplicada]
+    EM_PREPARACAO --> CANCELADO : cancelar com motivo
+    ABERTO --> CANCELADO : cancelar com motivo / bloquear novos envios
+    ENCERRADO --> CANCELADO : cancelar com motivo
+    COMPARTILHADO --> [*]
+    CANCELADO --> [*]

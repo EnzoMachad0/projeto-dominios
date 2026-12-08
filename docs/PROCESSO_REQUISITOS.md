@@ -19,9 +19,10 @@ A equipe será responsável pelo levantamento e pela documentação. O stakehold
 A equipe utilizará as seguintes fontes:
 
 - **Documentos de apoio:** identificar o escopo inicial e pesquisar documentos relevantes, incluindo a LGPD e a ISO/IEC 25010.
-- **Duas entrevistas:** preparar perguntas, conversar com os participantes, registrar as respostas e produzir as transcrições e a síntese dos requisitos identificados.
-- **Dois questionários:** coletar respostas de pessoas diferentes das entrevistadas, guardar os questionários preenchidos e sintetizar os requisitos encontrados.
-- **Um sistema análogo:** analisar suas funcionalidades e registrar o que pode contribuir para o projeto.
+- **Duas entrevistas:** preparar perguntas, conversar com os participantes, registrar as respostas e produzir a síntese dos requisitos identificados.
+- **Questionário:** coletar respostas, guardar os questionários preenchidos e sintetizar os requisitos encontrados.
+- **Pesquisa bibliográfica:** reunir a literatura sobre feedback e sintetizar conceitos e processos.
+- **Sistemas análogos:** analisar suas funcionalidades e registrar o que pode contribuir para o projeto.
 
 As entrevistas e os questionários terão os dados de identificação necessários para registrar a origem das informações. Antes de publicar esses registros, a equipe definirá o acesso adequado para preservar os dados pessoais dos participantes.
 
@@ -80,6 +81,20 @@ Os principais entendimentos, fluxos e prioridades serão apresentados ao stakeho
 
 O processo poderá voltar a etapas anteriores quando surgirem novas informações. Cada alteração relevante terá sua origem e justificativa registradas em uma issue ou no histórico do documento. A equipe avaliará os documentos afetados e atualizará os requisitos, modelos, protótipos e vínculos de rastreabilidade necessários.
 
+### 4.1. Reformulação após a primeira etapa
+
+Depois da entrega da primeira etapa, a professora solicitou mudanças. A equipe repetiu o ciclo descrito na seção 3:
+
+| Etapa | Resultado |
+| --- | --- |
+| 3.1 Levantar | Novas [entrevistas](levantamento/entrevistas/sintese.md) (#64), [questionário](levantamento/questionario/sintese.md) (#63), [pesquisa bibliográfica](levantamento/pesquisa-literatura/sintese.md) (#59) e [sistemas análogos](levantamento/sistemas-analogos/sintese.md) (#60). |
+| 3.2 Entender o processo | [Definição do processo de feedback](modelos/processo/definicao-processo-feedback.md) (#61) e [BPMN](modelos/processo/README.md). |
+| 3.3 Organizar | Nova [lista geral](requisitos/lista-geral.md), com requisitos funcionais (RF), regras de negócio (RN) e requisitos não funcionais (RNF) renumerados. |
+| 3.4 Produzir | Visão, especificações, casos de uso, modelos, arquitetura e rastreabilidade refeitos em `docs/`. |
+| 3.5 Validar | [Pauta de validação](validacao/pauta-validacao-stakeholder.md) preparada. |
+
+A documentação da primeira etapa foi preservada sem alterações em [`primeira-etapa/`](../primeira-etapa/SOBRE.md). Os identificadores foram renumerados e se repetem nas duas pastas com significados diferentes; a referência é esta pasta `docs/`.
+
 ## 5. Entrega
 
-Até **10/11/2026**, a equipe reunirá no repositório o planejamento Kanban, este processo de requisitos, os registros e as sínteses do levantamento e todos os artefatos descritos acima. Antes da apresentação, verificará se os arquivos e links estão acessíveis e se a documentação está consistente.
+Em cada entrega, a equipe reunirá no repositório o planejamento Kanban, este processo de requisitos, os registros e as sínteses do levantamento e todos os artefatos descritos acima. Antes da apresentação, verificará se os arquivos e links estão acessíveis e se a documentação está consistente. A primeira etapa foi entregue em 24/11/2026 e está registrada em [`primeira-etapa/`](../primeira-etapa/SOBRE.md).

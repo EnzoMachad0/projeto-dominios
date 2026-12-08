@@ -1,0 +1,14 @@
+%% Estado — Ação do plano (ACAO.situacao) e término do plano — RF10, RF11, RN11
+stateDiagram-v2
+    [*] --> ABERTA : registrar ação [resultado esperado, executor, verificador, prazos, evidência esperada]
+    ABERTA --> ABERTA : executor registra progresso e evidência
+    ABERTA --> ABERTA : verificador ajusta [sem evidência ou resultado] / registrar oportunidade, apoio e nova data
+    ABERTA --> CONCLUIDA : verificador conclui [evidência compatível com o resultado esperado]
+    ABERTA --> ENCERRADA : verificador encerra [ação deixou de ser pertinente, motivo registrado]
+    CONCLUIDA --> [*]
+    ENCERRADA --> [*]
+    note right of ABERTA
+        Vencida (derivado): data atual após o prazo
+        de execução ou a data de verificação.
+        O plano termina quando nenhuma ação está ABERTA.
+    end note

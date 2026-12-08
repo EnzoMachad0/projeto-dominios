@@ -9,7 +9,7 @@
 - **Feedback direto** é uma conversa entre duas pessoas. Pode ocorrer entre colegas ou entre gestor e liderado, nos dois sentidos. É **informal** quando responde a uma situação pontual e **formal** quando é planejado com objetivo, período e critérios definidos. Assuntos de desempenho individual são tratados em particular.
 - **Feedback 360°** é um ciclo de coleta e devolutiva que reúne diferentes perspectivas sobre o trabalho da pessoa avaliada, como as do gestor, dos pares e dos liderados.
 
-[Entrevistas](../../levantamento/entrevista-feedback/sintese.md) · [Síntese da literatura](../../levantamento/pesquisa-literatura/sintese.md)
+[Entrevistas](../../levantamento/entrevistas/sintese.md) · [Síntese da literatura](../../levantamento/pesquisa-literatura/sintese.md)
 
 ### 2.1 Relação com avaliação de desempenho e questionário
 
@@ -27,7 +27,7 @@
 5. **Impacto.** Explicar o efeito da atuação no trabalho, na equipe ou no resultado.
 6. **Mensagem.** Explicitar o que vale manter ou mudar e a expectativa correspondente. No registro, indicar se a mensagem inclui pontos positivos, construtivos ou ambos.
 
-Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modalidade. [Registro e estrutura da devolutiva na entrevista com a professora](../../levantamento/entrevista-feedback/E01/respostas.md#registro-do-feedback)
+Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modalidade. [Registro e estrutura da devolutiva na entrevista com a professora](../../levantamento/entrevistas/E01/respostas.md#registro-do-feedback)
 
 ### 3.1 Ponto positivo
 
@@ -42,7 +42,7 @@ Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modal
 3. **Ouvir e refletir.** Entender o contexto da pessoa e discutir o que pode mudar na próxima oportunidade.
 4. **Definir o próximo passo.** Acordar uma ação e incluí-la em um plano quando exigir execução ou verificação posterior.
 
-[Entrevista com a gestora, conversa formal](../../levantamento/entrevista-feedback/E02/respostas.md#e64-p04--processo-atual-de-feedback-formal) · [Literatura sobre feedback de desempenho](../../levantamento/pesquisa-literatura/artigos/03-aguinis-gottfredson-joo-2012.md)
+[Entrevista com a gestora, conversa formal](../../levantamento/entrevistas/E02/respostas.md#e64-p04--processo-atual-de-feedback-formal) · [Literatura sobre feedback de desempenho](../../levantamento/pesquisa-literatura/artigos/03-aguinis-gottfredson-joo-2012.md)
 
 ## 4. Processo do feedback direto informal
 
@@ -50,7 +50,7 @@ Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modal
 2. **Conversar perto da ocorrência.** Relatar o fato e o impacto, ouvir a outra pessoa e indicar o que manter ou ajustar.
 3. **Registrar e decidir se há retomada.** Priorizar um registro breve da devolutiva, mesmo quando a conversa for suficiente. Se houver uma ação posterior, definir o que será feito e como e quando o resultado será verificado.
 
-[Entrevista com a gestora, feedback formal e informal](../../levantamento/entrevista-feedback/E02/respostas.md#e64-p02--feedback-formal-e-informal)
+[Entrevista com a gestora, feedback formal e informal](../../levantamento/entrevistas/E02/respostas.md#e64-p02--feedback-formal-e-informal)
 
 ## 5. Processo do feedback direto formal
 
@@ -59,7 +59,7 @@ Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modal
 3. **Registrar e firmar o plano de ação.** Registrar a devolutiva e acordar pelo menos uma ação, mesmo quando o objetivo for manter uma prática. Definir responsáveis, prazo, evidência e data de verificação conforme a seção 7.
 4. **Acompanhar.** Na data acordada, a dupla examina evidências do trabalho posterior. Conclui as ações verificadas ou ajusta o plano e marca nova verificação.
 
-[Questionário, preparação e acompanhamento](../../levantamento/questionario-feedback/sintese.md) · [Entrevista com a professora, planejamento e verificação](../../levantamento/entrevista-feedback/E01/respostas.md#planejamento-e-verificação)
+[Questionário, preparação e acompanhamento](../../levantamento/questionario/sintese.md) · [Entrevista com a professora, planejamento e verificação](../../levantamento/entrevistas/E01/respostas.md#planejamento-e-verificação)
 
 ## 6. Processo do feedback 360°
 
@@ -77,7 +77,7 @@ Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modal
 2. **Definir o plano de ação.** Para cada ação, registrar o que será feito, o resultado esperado, quem executa, quem verifica, o prazo de execução, a data de verificação e a evidência esperada.
 3. **Verificar o resultado.** Na data acordada, comparar a evidência do trabalho posterior com o resultado esperado. Registrar a conclusão quando o resultado for verificado. Se faltar evidência ou resultado, verificar se a pessoa teve oportunidade e apoio para executar a ação. Ajustar a ação, o apoio ou o prazo e marcar outra verificação. Se a ação perder a pertinência, registrar o motivo do encerramento.
 
-[Questionário, critérios e evolução](../../levantamento/questionario-feedback/respostas.md) · [Literatura sobre uso do feedback e verificação dos efeitos](../../levantamento/pesquisa-literatura/artigos/04-boud-molloy-2013.md#processo-do-feedback)
+[Questionário, critérios e evolução](../../levantamento/questionario/respostas.md) · [Literatura sobre uso do feedback e verificação dos efeitos](../../levantamento/pesquisa-literatura/artigos/04-boud-molloy-2013.md#processo-do-feedback)
 
 ## 8. Exemplos de feedback direto
 

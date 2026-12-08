@@ -1,0 +1,80 @@
+%% MER — feedback direto informal e formal. Versão 0.1. Ver modelo-entidade-relacionamento.md.
+erDiagram
+    CONTA ||--o{ FEEDBACK_DIRETO : origem
+    CONTA ||--o{ FEEDBACK_DIRETO : destinatario
+    CONTA ||--o{ FEEDBACK_DIRETO : registrador
+    SOLICITACAO_AUTORIZACAO |o--o| FEEDBACK_DIRETO : autoriza
+    FEEDBACK_DIRETO ||--o{ AGENDAMENTO : agendado_em
+    FEEDBACK_DIRETO ||--o{ PERGUNTA_PREPARACAO : roteiro
+    PERGUNTA_PADRAO |o--o{ PERGUNTA_PREPARACAO : copiada_de
+    FEEDBACK_DIRETO ||--o{ CONTRIBUICAO : preparado_com
+    CONTA ||--o{ CONTRIBUICAO : autor
+    FEEDBACK_DIRETO ||--o{ EVIDENCIA : sustentado_por
+    FEEDBACK_DIRETO ||--o{ COMPLEMENTO : corrigido_por
+    CONTA ||--o{ COMPLEMENTO : autor
+
+    FEEDBACK_DIRETO {
+        uuid id PK
+        uuid id_organizacao FK
+        enum modalidade
+        enum situacao
+        uuid id_origem FK
+        uuid id_destinatario FK
+        uuid id_registrador FK
+        uuid id_solicitacao FK "opcional; UQ"
+        string objetivo "formal"
+        date periodo_inicio "formal"
+        date periodo_fim "formal"
+        string criterios "formal"
+        date data_devolutiva
+        string fato_contexto
+        string impacto
+        string mensagem
+        enum natureza
+        string manter_mudar
+        datetime registrado_em
+        datetime cancelado_em
+    }
+    AGENDAMENTO {
+        uuid id PK
+        uuid id_feedback_direto FK
+        datetime data_hora
+        enum situacao
+        uuid id_autor FK
+        datetime alterado_em
+        string motivo_cancelamento
+    }
+    PERGUNTA_PREPARACAO {
+        uuid id PK
+        uuid id_feedback_direto FK
+        uuid id_pergunta_padrao FK "opcional"
+        enum origem
+        string texto
+        int ordem
+    }
+    CONTRIBUICAO {
+        uuid id PK
+        uuid id_feedback_direto FK
+        uuid id_autor FK
+        enum tipo
+        string texto
+        datetime criada_em
+    }
+    EVIDENCIA {
+        uuid id PK
+        uuid id_feedback_direto FK "opcional"
+        uuid id_registro_acao FK "opcional"
+        uuid id_autor FK
+        string descricao
+        string referencia "opcional"
+        datetime criada_em
+    }
+    COMPLEMENTO {
+        uuid id PK
+        uuid id_feedback_direto FK "opcional"
+        uuid id_devolutiva_360 FK "opcional"
+        uuid id_autor FK
+        enum tipo
+        string texto
+        datetime criado_em
+    }

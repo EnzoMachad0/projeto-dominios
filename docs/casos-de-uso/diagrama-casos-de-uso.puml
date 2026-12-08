@@ -1,45 +1,49 @@
 @startuml diagrama-casos-de-uso
+' Diagrama de casos de uso — aplicação web de feedback. Versão 0.1. Ver README.md desta pasta.
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Participante\n(qualquer perfil)" as PART
-actor RH
-actor Gestor
-actor Profissional as PROF
+actor "Usuário\n(qualquer perfil)" as USU
+actor "Responsável pela\norganização" as RESP
+actor Gestor as GEST
+actor Colaborador as COLAB
 
-RH -|> PART
-Gestor -|> PART
-PROF -|> PART
+RESP -|> USU
+GEST -|> USU
+COLAB -|> USU
 
-rectangle "Sistema de gestão de competências e feedback" {
-  usecase "CU-01 Configurar e abrir coleta" as CU01
-  usecase "CU-02 Responder e enviar avaliação" as CU02
-  usecase "CU-03 Encerrar ou cancelar coleta" as CU03
-  usecase "CU-04 Consultar análise de resultados" as CU04
-  usecase "CU-05 Manter catálogo de parâmetros" as CU05
-  usecase "CU-06 Manter usuários e times" as CU06
-  usecase "CU-07 Manter relações de trabalho" as CU07
-  usecase "CU-08 Autenticar-se" as CU08
-  usecase "CU-09 Conduzir avaliação 360°" as CU09
-  usecase "CU-10 Registrar feedback informal" as CU10
-  usecase "CU-11 Manter plano de ação" as CU11
+rectangle "Aplicação web de feedback" {
+  usecase "CU-01 Registrar feedback\ndireto informal" as CU01
+  usecase "CU-02 Preparar e registrar\nfeedback direto formal" as CU02
+  usecase "CU-03 Solicitar e decidir\nautorização de feedback direto" as CU03
+  usecase "CU-04 Configurar e abrir\nciclo 360°" as CU04
+  usecase "CU-05 Responder ao 360°" as CU05
+  usecase "CU-06 Revisar e compartilhar a síntese\ne registrar a devolutiva" as CU06
+  usecase "CU-07 Acompanhar ações do plano" as CU07
+  usecase "CU-08 Consultar histórico e\ncomplementar registros" as CU08
+  usecase "CU-09 Administrar a organização" as CU09
+  usecase "CU-10 Manter perguntas padrão\ne modelos de questionário" as CU10
+  usecase "CU-11 Agendar conversa\nde feedback direto" as CU11
+  usecase "CU-12 Encerrar ou cancelar\nciclo 360°" as CU12
+  usecase "CU-13 Autenticar-se" as CU13
 }
 
-RH --> CU01
-RH --> CU03
-RH --> CU05
-RH --> CU06
-RH --> CU07
-PART --> CU02
-PART --> CU04
-Gestor --> CU04
-PART --> CU08
-PART --> CU10
-PART --> CU11
-RH --> CU09
-RH --> CU11
-Gestor --> CU01
-Gestor --> CU03
-Gestor --> CU09
-Gestor --> CU11
+RESP -- CU09
+RESP -- CU10
+RESP -- CU03
+RESP -- CU11
+RESP -- CU01
+RESP -- CU02
+RESP -- CU04
+RESP -- CU12
+RESP -- CU06
+GEST -- CU03
+GEST -- CU11
+GEST -- CU01
+GEST -- CU02
+USU -- CU02
+USU -- CU05
+USU -- CU07
+USU -- CU08
+USU -- CU13
 @enduml
