@@ -14,7 +14,7 @@ A gerente entrevistada relatou dificuldade para encontrar feedbacks anteriores, 
 
 ### 2.2. Declaração de posição do produto
 
-A aplicação web organiza o processo de feedback nas empresas. Profissionais e gestores podem registrar feedbacks informais, preparar feedbacks formais com evidências do trabalho, reunir diferentes perspectivas no feedback 360° e acompanhar os planos de ação. O histórico permite recuperar o que foi discutido, identificar ações em aberto e verificar a evolução ao longo do tempo.
+A aplicação web organiza o processo de feedback nas empresas. Ela apoia o registro de conversas informais, a preparação de feedbacks formais com evidências, a coleta de diferentes perspectivas no 360° e o acompanhamento de planos de ação. O histórico permite recuperar o que foi discutido, identificar ações em aberto e verificar a evolução.
 
 ## 3. Stakeholders e usuários
 
@@ -24,17 +24,19 @@ Define os responsáveis pelo processo de feedback e as regras de acesso aos regi
 
 ### 3.2. Papéis de usuário
 
-| Papel | Participação |
+| Perfil | Participação no sistema |
 | --- | --- |
-| **Profissional** | Dá e recebe feedback direto, contribui em ciclos 360° e participa das ações que lhe forem atribuídas. |
-| **Gestor** | Dá e recebe feedback dos liderados, acompanha ações e pode coordenar ciclos 360° ou conduzir suas devolutivas. |
-| **RH ou facilitador** | Pode apoiar a coordenação do 360° e a devolutiva, conforme as responsabilidades definidas pela organização. |
+| **Responsável pela organização** | Administra usuários, perfis, cargos e vínculos. Mantém perguntas padrão por cargo, agenda e consulta feedbacks diretos da organização e define a autonomia dos gestores. Cria e configura o 360°, revisa a síntese e compartilha resultados agregados. |
+| **Gestor** | Cria, agenda e registra feedbacks diretos e planos de ação para seus liderados diretos quando tem autonomia ou aprovação. Consulta o histórico dos feedbacks em que participou e responde ao 360° quando convidado. |
+| **Colaborador** | Consulta os feedbacks em que participou. Em registros já criados, pode acrescentar fatos, fazer autoavaliação e informar o progresso das ações atribuídas. Responde ao 360° quando convidado. |
+
+O vínculo de gestão admite vários níveis. Um gestor pode ter liderados diretos e também receber feedback do gestor acima. As permissões por operação estão na [lista de requisitos](requisitos/lista-geral.md#4-perfis-de-acesso).
 
 ### 3.3. Principais necessidades
 
 - Registrar feedbacks do dia a dia com pouco esforço e consultar o histórico antes de uma nova conversa.
 - Discutir o trabalho com critérios claros e fatos do período, considerando as responsabilidades e os objetivos profissionais da pessoa.
-- Ouvir colegas e liderados, além do gestor, e proteger a identidade de quem contribui quando for necessário.
+- Ouvir colegas e liderados, além do gestor, e proteger a autoria das respostas do 360°.
 - Saber o que foi acordado, quem ficou responsável e se a ação gerou o resultado esperado.
 
 ## 4. Papel do sistema
@@ -45,14 +47,14 @@ O sistema apoia o registro, a consulta e o acompanhamento do feedback. No 360°,
 
 ### 5.1. Escopo proposto para a primeira versão
 
-1. **Feedback direto informal.** Registrar em poucas palavras o fato, o impacto e o que vale manter ou ajustar, mesmo quando a conversa resolve o assunto. O feedback pode ocorrer entre colegas ou nos dois sentidos entre gestor e liderado.
-2. **Feedback direto formal.** Preparar a conversa com objetivo, período, critérios e evidências. Gestor e liderado podem trazer fatos sobre o trabalho, e quem recebe o feedback pode apresentar sua autoavaliação. Registrar o feedback e o plano de ação.
-3. **Feedback 360°.** Definir critérios, participantes e prazo. Coletar respostas de diferentes grupos, com autoavaliação quando prevista. Revisar a síntese antes de compartilhá-la com a pessoa avaliada e indicar onde faltam observações para comparar perspectivas.
+1. **Feedback direto informal.** Registrar de forma breve o fato, o impacto e o que vale manter ou ajustar. Nas conversas entre colegas ou de colaborador para chefe, o responsável registra em nome dos envolvidos.
+2. **Feedback direto formal.** Agendar e preparar a conversa com objetivo, período, critérios e evidências. Os participantes podem trazer fatos sobre o trabalho, e quem recebe pode apresentar sua autoavaliação. O responsável ou o gestor autorizado registra o feedback e o plano de ação.
+3. **Feedback 360°.** O responsável define critérios, participantes e prazo e revisa a síntese antes de liberar os resultados agregados. Gestores e colaboradores contribuem quando convidados.
 4. **Histórico e plano de ação.** Consultar feedbacks anteriores e acompanhar as ações ligadas a eles. Registrar o resultado esperado, quem executa, quem verifica, o prazo, a data de verificação e a evidência esperada.
 
 ## 6. Confidencialidade e histórico
 
-O acesso aos feedbacks e às respostas do 360° segue as responsabilidades e as regras de confidencialidade definidas para cada fluxo. A síntese do 360° protege a identidade de quem contribui quando prevista. Correções e complementos entram no histórico com data e autoria, preservando o registro original.
+O responsável consulta o feedback direto da organização, e gestor e colaborador consultam os registros em que participaram. No 360°, cada resposta individual fica disponível a quem a enviou, e o responsável consulta somente os resultados agregados de outras pessoas. Correções e complementos entram no histórico com data e autoria, preservando o registro original.
 
 ## 7. Base do levantamento
 
