@@ -146,11 +146,11 @@ flowchart TB
         ORG["<b>Organização</b><br/>[Componente]<br/><br/>Contas, perfis, cargos<br/>e hierarquia de gestão<br/><i>RF01 · RN18</i>"]
         AUT["<b>Autonomia e aprovações</b><br/>[Componente]<br/><br/>Autonomia dos gestores,<br/>solicitações e decisões<br/><i>RF17 · RN19</i>"]
         ROT["<b>Roteiros e questionários</b><br/>[Componente]<br/><br/>Perguntas padrão por cargo e<br/>modelos de questionário 360°<br/><i>RF12, RF13 · RN12, RN13</i>"]
-        DIR["<b>Feedback direto</b><br/>[Componente]<br/><br/>Agenda, preparação formal, registro<br/>informal e formal, correções<br/><i>RF02–RF04, RF16 · RN02, RN03, RN10</i>"]
+        DIR["<b>Feedback direto</b><br/>[Componente]<br/><br/>Agenda, preparação formal, registro<br/>informal e formal, correções<br/><i>RF02–RF04, RF09, RF16 · RN02, RN03, RN10, RN20</i>"]
         CIC["<b>Ciclos 360°</b><br/>[Componente]<br/><br/>Prepara, abre (fixa a versão), convida,<br/>mostra pendências, encerra e cancela<br/><i>RF05, RF06, RF14 · RN04–RN06</i>"]
         RES["<b>Respostas 360°</b><br/>[Componente]<br/><br/>Envio único por participante;<br/>resposta visível só ao autor<br/><i>RF06 · RN05, RN06, RN14</i>"]
         SIN["<b>Síntese e devolutiva</b><br/>[Componente]<br/><br/>Médias válidas, mínimo de três notas,<br/>destaques, revisão, liberação e devolutiva<br/><i>RF07, RF08, RF15 · RN07, RN08, RN15–RN17</i>"]
-        PLA["<b>Planos de ação</b><br/>[Componente]<br/><br/>Ações, pendências, progresso,<br/>verificação e encerramento<br/><i>RF10, RF11 · RN11</i>"]
+        PLA["<b>Planos de ação</b><br/>[Componente]<br/><br/>Ações, pendências, progresso,<br/>verificação e encerramento<br/><i>RF10, RF11 · RN09, RN11</i>"]
         HIS["<b>Histórico</b><br/>[Componente]<br/><br/>Consulta autorizada por pessoa,<br/>modalidade e período<br/><i>RF09, RF18</i>"]
         end
         AUD["<b>Auditoria</b><br/>[Componente transversal]<br/><br/>Permissões, aprovações e publicações,<br/>sem expor respostas nem autores<br/><i>RNF06</i>"]
@@ -220,7 +220,7 @@ Registradas no formato curto de *Architecture Decision Record*. Todas estão **p
 | A03 | Integração com sistemas de RH. | Nenhum requisito a pede; fora dos diagramas. |
 | A04 | Como guardar o vínculo entre a resposta do 360° e seu autor. Ele é necessário para impedir um segundo envio e para o autor consultar a própria resposta, mas não pode ser exposto a outros perfis. | Detalhar no modelo de dados (AD06). |
 | A05 | O RNF05 pede restauração demonstrada, sem meta de perda máxima nem de tempo de restauração. | Confirmar com o stakeholder se há metas, por exemplo 24 h de perda máxima e 4 h de restauração. |
-| A07 | A RN01 diz que a organização indica um responsável inicial, mas nenhum requisito descreve quem cadastra a organização no sistema. | Confirmar se o cadastro é feito fora da aplicação ou por um perfil administrativo. |
+| A06 | A RN01 diz que a organização indica um responsável inicial, mas nenhum requisito descreve quem cadastra a organização no sistema. | Confirmar se o cadastro é feito fora da aplicação ou por um perfil administrativo. |
 
 ## 8. Arquivos
 

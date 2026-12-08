@@ -23,7 +23,7 @@ Confirmar com o stakeholder o processo de feedback da [definição da #61](../mo
 | PV-03 | O colaborador pode registrar sozinho um feedback informal que deu ou recebeu? Hoje o registro depende do responsável ou do gestor autorizado. | [CU-01](../casos-de-uso/CU-01-registrar-feedback-informal.md) | RF02 · RN19 |
 | PV-04 | No 360°, a conversa de devolutiva deve ter uma etapa própria do condutor, além do registro? | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF08 |
 | PV-05 | Convidados do 360° e responsáveis por ações recebem convites e lembretes por e-mail, ou basta mostrar as pendências na aplicação? | Lacuna A01 da [arquitetura](../modelos/arquitetura/README.md#7-lacunas-e-pontos-a-confirmar) | RF06, RF11 |
-| PV-06 | Quem cadastra a organização e seu responsável inicial? | Lacuna A07 da arquitetura | RF01 · RN01 |
+| PV-06 | Quem cadastra a organização e seu responsável inicial? | Lacuna A06 da arquitetura | RF01 · RN01 |
 | PV-07 | Autenticação multifator para responsáveis e metas de recuperação (perda máxima e tempo de restauração) são exigidas? | Lacunas A02 e A05 da arquitetura | RF01 · RNF05, RNF06 |
 | PV-08 | Os requisitos de LGPD levantados na pesquisa documental e ausentes da lista geral devem entrar? Por exemplo: aviso de privacidade, canal do encarregado, requisições de titulares, retenção e anonimização, exportação de dados e uso em celular. | [Pesquisa documental](../levantamento/pesquisa-documental.md#5-requisitos-candidatos) | Candidatos marcados como "não incorporado" |
 | PV-09 | A resposta ao 360° pode ser salva como rascunho antes do envio final? | [CU-05](../casos-de-uso/CU-05-responder-ao-360.md) | RF06 · RN06 |

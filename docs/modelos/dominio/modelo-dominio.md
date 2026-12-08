@@ -62,6 +62,6 @@ Os exemplos reproduzem os casos da [definição do processo](../processo/definic
 
 ## Limites e decisões propostas
 
-- O cadastro da própria organização não tem requisito (lacuna A07 da [arquitetura](../arquitetura/README.md)). O modelo assume que ele é feito fora da aplicação.
+- O cadastro da própria organização não tem requisito (lacuna A06 da [arquitetura](../arquitetura/README.md)). O modelo assume que ele é feito fora da aplicação.
 - O vínculo entre resposta e autor é necessário para impedir um segundo envio, mas nunca é exposto a outros perfis (AD06, lacuna A04).
 - Não há conceitos para requisitos de LGPD que não constam na lista geral, como prazos de retenção e requisições de titulares (ponto PV-08 da [pauta de validação](../../validacao/pauta-validacao-stakeholder.md)).

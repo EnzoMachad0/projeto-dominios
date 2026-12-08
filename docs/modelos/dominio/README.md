@@ -51,5 +51,5 @@ npx -p @mermaid-js/mermaid-cli mmdc -i mer-ciclo-360.mmd -o exportacoes/mer-cicl
 
 ## Pontos em aberto
 
-- Cadastro da organização (lacuna A07 da arquitetura) e prazo de validade de uma aprovação não utilizada (PV-01 da [pauta de validação](../../validacao/pauta-validacao-stakeholder.md)).
+- Cadastro da organização (lacuna A06 da arquitetura) e prazo de validade de uma aprovação não utilizada (PV-01 da [pauta de validação](../../validacao/pauta-validacao-stakeholder.md)).
 - Requisitos de LGPD não incorporados à lista geral, como retenção e requisições de titulares (PV-08).
