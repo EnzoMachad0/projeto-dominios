@@ -6,7 +6,7 @@
 | Normas pesquisadas | LGPD (Lei nº 13.709/2018) e ISO/IEC 25010 |
 | Edição da ISO/IEC 25010 utilizada | **ISO/IEC 25010:2023, segunda edição (2023-11)** |
 | Data de consulta das fontes | 08/11/2026 |
-| Situação | Requisitos candidatos consolidados na lista geral e validados nas entrevistas E01 e E02 (lista geral, versão 0.3) |
+| Situação | Pesquisa da primeira etapa. A validação da lista v0.3 pertence àquela etapa. Os requisitos vigentes estão na [lista geral](../reformulacao/lista-geral-reformulada.md). |
 
 ## 1. Síntese
 
@@ -37,7 +37,7 @@ A pesquisa priorizou fontes primárias: texto legal compilado, resoluções e gu
 | F13 | ISO 25000 PORTAL. **ISO/IEC 25010**. Disponível em: <https://iso25000.com/en/iso-25000-standards/iso-25010>. Acesso em: 8 nov. 2026. | Secundária: descrição de parte das características |
 | F14 | MATTOS FILHO. **ANPD não aprova Guia Orientativo sobre tratamento de dados pessoais de alto risco**. Disponível em: <https://www.mattosfilho.com.br/unico/anpd-guia-dados-risco/>. Acesso em: 8 nov. 2026. | Secundária: trecho obtido em busca |
 
-Fontes internas usadas para delimitar o escopo: [README](../../README.md), [processo de requisitos](../PROCESSO_REQUISITOS.md) e [roteiro de entrevista](../roteiro-entrevista-stakeholder.md).
+Na primeira etapa, a equipe delimitou o escopo com o README, o processo de requisitos e um roteiro de entrevista. O escopo vigente está na [visão](../reformulacao/visao-reformulada.md) e no [processo de feedback](../modelos/processo/definicao-processo-feedback.md).
 
 ## 3. LGPD
 

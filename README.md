@@ -2,14 +2,12 @@
 
 Projeto acadêmico desenvolvido para a disciplina de Domínios de Software, com o objetivo de especificar um sistema web para gestão de competências e avaliação de desempenho por meio de feedbacks.
 
-## Atividades previstas
+## Escopo do sistema
 
-- Avaliações por gestores, colegas e feedback 360°.
-- Questionários para avaliação de competências.
-- Relatórios e indicadores de desempenho.
-- Histórico de feedbacks e acompanhamento de evolução.
-- Planos de desenvolvimento individual.
-- Confidencialidade, anonimato e proteção de dados conforme a LGPD.
+- Registrar e consultar feedback direto informal.
+- Preparar, agendar e registrar feedback direto formal, com perguntas por cargo e plano de ação.
+- Conduzir feedback 360°, com questionários adaptáveis, respostas privadas e sínteses agregadas.
+- Acompanhar ações e consultar o histórico conforme o perfil e a participação.
 
 ## Tecnologias e ferramentas
 
@@ -19,24 +17,20 @@ Projeto acadêmico desenvolvido para a disciplina de Domínios de Software, com 
 - Modelo C4 — visão arquitetural de alto nível ([docs/modelos/arquitetura](docs/modelos/arquitetura)).
 - UML de projeto e padrões de projeto (GRASP, GoF) — estados, sequências e classes ([docs/modelos/projeto](docs/modelos/projeto)).
 
-## Status do projeto
+## Reformulação do sistema
 
-Primeira etapa (levantamento e especificação de requisitos) com 16 de 19 entregáveis do enunciado prontos, 1 parcial (BPMN a validar) e 2 pendentes (questionários e sua síntese). A [documentação mestre (v1.4) e o roteiro da apresentação (v1.2)](docs/entregas) já incluem a visão arquitetural C4, o modelo e os padrões de projeto e a [auditoria de conformidade com normas ISO](docs/auditoria/auditoria-conformidade-iso.md).
-
-As entrevistas E01 e E02 foram feitas oralmente e não foram gravadas. A E01 está registrada como resumo anotado das respostas e a E02, com a professora da disciplina, sem anotação das respostas, em [docs/levantamento/entrevistas](docs/levantamento/entrevistas). Os requisitos identificados estão na [síntese das entrevistas](docs/levantamento/sintese-entrevistas.md), e todos os requisitos da [lista geral](docs/requisitos/lista-geral.md) foram validados nas duas entrevistas.
-
-### O que ainda falta
-
-| Pendência | Issue |
+| Documento | Conteúdo |
 | --- | --- |
-| Atualizar o roteiro da apresentação e os slides para a validação dos requisitos e a nova E02 | #41, #25 |
-| Aplicar os dois questionários e sintetizar seus requisitos | #7, #8 |
-| Validar o BPMN do processo atual e do proposto ([docs/modelos/processo](docs/modelos/processo)) | #10 |
-| Decidir a necessidade de notificação por e-mail (lacuna A01 da arquitetura) | — |
-| Tratar os 2 achados maiores ainda abertos da [auditoria de normas ISO](docs/auditoria/auditoria-conformidade-iso.md): disponibilidade (AC06) e RIPD (AC19) | #40 |
-| Acrescentar ao dicionário e ao MER os atributos de liberação dos resultados, prazo de retenção e anonimização | #40 |
-| Ligar cada tela do [protótipo no Figma](#protótipo) aos requisitos na matriz de rastreabilidade (lacuna L03) e testar o protótipo com usuários (achado AC21) | — |
-| Adicionar ao repositório a versão em PowerPoint da apresentação, depois da revisão | — |
+| [Visão](docs/reformulacao/visao-reformulada.md) | Problema, escopo e perfis da aplicação web. |
+| [Processo de feedback](docs/modelos/processo/definicao-processo-feedback.md) e [glossário](docs/modelos/processo/conceitos-feedback.md) | Conceitos e fluxos aprovados na #61. |
+| [Lista geral](docs/reformulacao/lista-geral-reformulada.md) | Requisitos funcionais, não funcionais e regras de negócio. |
+| [Especificação](docs/reformulacao/especificacao-requisitos-reformulada.md) e [suplementar](docs/reformulacao/especificacao-suplementar-reformulada.md) | Fluxos do sistema, critérios de aceitação e verificação de qualidade. |
+
+O levantamento da #58 reúne [entrevistas](docs/levantamento/entrevista-feedback/sintese.md), [questionário](docs/levantamento/questionario-feedback/sintese.md), [literatura](docs/levantamento/pesquisa-literatura/sintese.md) e a [análise do Spidergap](docs/levantamento/sistemas-analogos/spidergap/analise.md).
+
+## Documentação da primeira etapa
+
+A documentação da primeira etapa mantém os caminhos e os identificadores usados pelos casos de uso, diagramas e modelos originais. Consulte a [visão](docs/visao.md), a [lista geral](docs/requisitos/lista-geral.md), a [matriz de rastreabilidade](docs/rastreabilidade/matriz-rastreabilidade.md) e as [entregas](docs/entregas/README.md) daquela etapa. Os vínculos com os requisitos da reformulação estão na matriz reformulada.
 
 ## Planejamento das atividades
 
@@ -44,7 +38,7 @@ O planejamento e o acompanhamento das atividades estão no [quadro Kanban do Git
 
 ## Protótipo
 
-As telas e os fluxos do sistema estão no [protótipo PulsarRH no Figma](https://www.figma.com/design/pD7rcKYlK7cQ0M5KidV1kL/PulsarRH?node-id=1-3&t=DMEMqjiEkqlY5LWK-1).
+As telas da primeira etapa estão no [protótipo PulsarRH no Figma](https://www.figma.com/design/pD7rcKYlK7cQ0M5KidV1kL/PulsarRH?node-id=1-3&t=DMEMqjiEkqlY5LWK-1).
 
 ## Objetivo acadêmico
 

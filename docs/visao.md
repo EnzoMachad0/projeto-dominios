@@ -1,5 +1,7 @@
 # Documento de visão
 
+**Primeira etapa.** Este documento integra a documentação original. A [versão reformulada](reformulacao/visao-reformulada.md) acompanha o processo de feedback da #61.
+
 Sistema de gestão de competências e feedback — versão 0.3, 23 de novembro de 2026. Situação: validada nas entrevistas E01 e E02.
 
 Estrutura baseada no modelo de documento de visão de Larman (*Utilizando UML e padrões*, cap. 7): problema, stakeholders, necessidades, visão geral do produto, funcionalidades e restrições.

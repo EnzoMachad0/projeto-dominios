@@ -1,5 +1,7 @@
 # Casos de uso
 
+**Situação.** Os casos de uso abaixo registram a primeira etapa. Para os fluxos e permissões vigentes, consulte a [especificação](../reformulacao/especificacao-requisitos-reformulada.md) e a [lista geral](../reformulacao/lista-geral-reformulada.md).
+
 Modelo de casos de uso do sistema de gestão de competências e feedback, conforme o capítulo 6 de Larman (*Utilizando UML e padrões*). O diagrama é apenas um resumo visual; o conteúdo principal está nas descrições textuais.
 
 ## Diagrama

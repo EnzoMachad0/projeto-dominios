@@ -1,5 +1,9 @@
 # Lista geral de requisitos
 
+**Primeira etapa.** Este documento integra a documentação original. A [versão reformulada](../reformulacao/lista-geral-reformulada.md) acompanha o processo de feedback da #61.
+
+Os códigos de entrevista E01 e E02, quando usados neste documento, identificam os registros da primeira etapa, que foram retirados da árvore atual.
+
 Versão 0.3 — 23 de novembro de 2026. Lista única de requisitos funcionais (RF), não funcionais (RNF) e regras de negócio (RN), conforme a etapa 3.3 do [processo de requisitos](../PROCESSO_REQUISITOS.md). O detalhamento está na [especificação de requisitos](especificacao-requisitos.md) e na [especificação suplementar](especificacao-suplementar.md).
 
 ## 1. Fontes
@@ -7,13 +11,13 @@ Versão 0.3 — 23 de novembro de 2026. Lista única de requisitos funcionais (R
 | Código | Fonte | Situação |
 | --- | --- | --- |
 | E01 | Entrevista com o stakeholder e esclarecimentos posteriores. | Realizada — oral, sem gravação; registro em resumo anotado |
-| E02 | [Entrevista com a professora da disciplina](../levantamento/entrevistas/E02-entrevista-professora.md), em 20/10/2026. | Realizada — oral, sem gravação e sem anotação das respostas |
+| E02 | Entrevista com a professora da disciplina, em 20/10/2026. | Realizada — oral, sem gravação e sem anotação das respostas |
 | Q01, Q02 | Questionários de levantamento. | **Pendentes** |
 | SA | [Análise do sistema análogo Culture Amp](../levantamento/sistemas-analogos/culture-amp/analise.md). | Realizada |
 | DOC | [Pesquisa documental sobre LGPD e ISO/IEC 25010](../levantamento/pesquisa-documental.md). | Realizada |
 | ENU | Enunciado da disciplina (`trabalho_da_disciplina_de_domnio.pdf`). | Consultado |
 
-A versão 0.2 incorporou a [síntese das entrevistas](../levantamento/sintese-entrevistas.md) (identificadores locais `SIN-*`) e a análise do sistema análogo (SA). A versão 0.3 registra a validação: todos os requisitos desta lista foram confirmados nas entrevistas E01 e E02, conforme registro da equipe em 23/11/2026, e as decisões tomadas resolveram os conflitos C01 e C02 e as pendências PV03, PV04, PV05 e PV07 (seção 7). A seção 9 registra a correspondência entre os identificadores locais e os desta lista. Quando Q01 e Q02 forem concluídos, seus requisitos devem ser incorporados com os mesmos identificadores, quando confirmarem um item existente, ou com novos identificadores na sequência.
+A versão 0.2 incorporou a síntese das entrevistas (identificadores locais `SIN-*`) e a análise do sistema análogo (SA). A versão 0.3 registra a validação: todos os requisitos desta lista foram confirmados nas entrevistas E01 e E02, conforme registro da equipe em 23/11/2026, e as decisões tomadas resolveram os conflitos C01 e C02 e as pendências PV03, PV04, PV05 e PV07 (seção 7). A seção 9 registra a correspondência entre os identificadores locais e os desta lista. Quando Q01 e Q02 forem concluídos, seus requisitos devem ser incorporados com os mesmos identificadores, quando confirmarem um item existente, ou com novos identificadores na sequência.
 
 ## 2. Convenções
 

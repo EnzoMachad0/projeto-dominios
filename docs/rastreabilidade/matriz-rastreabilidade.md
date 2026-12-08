@@ -1,5 +1,9 @@
 # Matriz de rastreabilidade
 
+**Primeira etapa.** Esta matriz integra a documentação original.
+
+Os códigos de entrevista E01 e E02, quando usados neste documento, identificam os registros da primeira etapa, que foram retirados da árvore atual.
+
 | Campo | Informação |
 | --- | --- |
 | Autoria | Danilo Sucupira Galvão |
@@ -56,8 +60,8 @@ A [pesquisa documental](../levantamento/pesquisa-documental.md) (seção 2) usa 
 
 | Código | Fonte | Situação | Registro no repositório |
 | --- | --- | --- | --- |
-| E01 | Entrevista com o stakeholder e esclarecimentos posteriores | Realizada | [Resumo anotado](../levantamento/entrevistas/E01-perguntas-e-resumo-das-respostas.md) (oral, sem gravação; L01); [síntese](../levantamento/sintese-entrevistas.md) |
-| E02 | Entrevista com a professora da disciplina (20/10/2026) | Realizada | [Identificação e resultado](../levantamento/entrevistas/E02-entrevista-professora.md) (oral, sem gravação e sem anotação das respostas; L01); confirmou, com a E01, os requisitos da lista geral v0.3 |
+| E01 | Entrevista com o stakeholder e esclarecimentos posteriores | Realizada | Resumo anotado (oral, sem gravação; L01); síntese |
+| E02 | Entrevista com a professora da disciplina (20/10/2026) | Realizada | Identificação e resultado (oral, sem gravação e sem anotação das respostas; L01); confirmou, com a E01, os requisitos da lista geral v0.3 |
 | Q01, Q02 | Questionários de levantamento | Pendentes | — (lacuna L02) |
 | SA | Análise do sistema análogo Culture Amp | Realizada | [Análise do Culture Amp](../levantamento/sistemas-analogos/culture-amp/analise.md); correspondência na lista geral, seção 9.2 |
 | DOC | Pesquisa documental sobre LGPD e ISO/IEC 25010 | Realizada | [pesquisa-documental.md](../levantamento/pesquisa-documental.md) |
@@ -367,7 +371,7 @@ Processo de negócio: as 6 dores (D1 a D6) estão ligadas a necessidades, e as 1
 
 | ID | Lacuna | Justificativa ou encaminhamento |
 | --- | --- | --- |
-| L01 | Resolvida: as duas entrevistas foram orais e não foram gravadas, por isso não há transcrição. A E01 está registrada como resumo anotado das respostas, e a E02, com a professora, sem anotação das respostas ([README das entrevistas](../levantamento/entrevistas/README.md)). Os requisitos com origem nas entrevistas citam a E01 e a [síntese](../levantamento/sintese-entrevistas.md). | Registros adotados (#41). As duas entrevistas confirmaram os requisitos (lista geral v0.3). |
+| L01 | Resolvida: as duas entrevistas foram orais e não foram gravadas, por isso não há transcrição. A E01 está registrada como resumo anotado das respostas, e a E02, com a professora, sem anotação das respostas (README das entrevistas). Os requisitos com origem nas entrevistas citam a E01 e a síntese. | Registros adotados (#41). As duas entrevistas confirmaram os requisitos (lista geral v0.3). |
 | L02 | Parcialmente resolvida: a síntese das entrevistas e o sistema análogo foram incorporados à lista geral na #40 (seção 9). Nenhum requisito tem origem em Q01 ou Q02. | Questionários ainda pendentes (#7, #8); os requisitos que vierem deles devem seguir a regra de identificadores da lista geral. |
 | L03 | Resolvida: as telas do protótipo foram registradas em [docs/prototipos](../prototipos/README.md) e relacionadas aos requisitos na coluna "Protótipo". O protótipo cobre apenas a coleta recíproca, os cadastros, o catálogo, as avaliações e os resultados individuais. RF04, RF17 a RF22, RF-DOC-01 a RF-DOC-04 e RF-DOC-06 a RF-DOC-14 não têm tela (`—`). | Decidir se as telas que faltam serão prototipadas; as divergências entre o protótipo e a especificação estão na seção 3.1 do [registro do protótipo](../prototipos/README.md). |
 | L04 | Resolvida: RF08 a RF10, RF14, RF15, RN03 e RN10 têm casos de uso completos. | CU-01 descrito na issue #14 e CU-04 na issue #16; CU-03 já havia sido descrito na issue #17. |
