@@ -87,7 +87,7 @@ Depois de uma conversa pontual, alguém pede o registro ou o próprio gestor dec
 
 ## Frequência de ocorrência
 
-Algumas vezes por mês por gestor, segundo a [entrevista com a gestora](../levantamento/entrevista-feedback/sintese.md).
+Algumas vezes por mês por gestor, segundo a [entrevista com a gestora](../levantamento/entrevistas/sintese.md).
 
 ## Questões em aberto
 

@@ -102,12 +102,12 @@ Cada contribuição é uma possibilidade para a definição do processo na [#61]
 
 | Observado no Culture Amp | Necessidade do projeto | Fonte da necessidade |
 | --- | --- | --- |
-| Feedback informal entregue direto, com visibilidade escolhida por quem envia | Decidir se o informal passa por gestor ou RH antes de chegar (contradição aberta na #61) | #61; [questionário](../../questionario-feedback/sintese.md), P02 |
-| Gestor vê feedback recebido, autoavaliação e metas na mesma tela ao avaliar | Lembrar fatos do período na preparação da devolutiva | [Questionário](../../questionario-feedback/sintese.md), P03, P12; dor D3 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
-| Autoavaliação antes da avaliação do gestor | Colaborador trazer contexto e entregas que o gestor desconhece | [Questionário](../../questionario-feedback/sintese.md), P12 |
+| Feedback informal entregue direto, com visibilidade escolhida por quem envia | Decidir se o informal passa por gestor ou RH antes de chegar (contradição aberta na #61) | #61; [questionário](../../questionario/sintese.md), P02 |
+| Gestor vê feedback recebido, autoavaliação e metas na mesma tela ao avaliar | Lembrar fatos do período na preparação da devolutiva | [Questionário](../../questionario/sintese.md), P03, P12; dor D3 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
+| Autoavaliação antes da avaliação do gestor | Colaborador trazer contexto e entregas que o gestor desconhece | [Questionário](../../questionario/sintese.md), P12 |
 | Compartilhamento manual, por pergunta, e confirmação de que houve conversa | Definir quem libera o resultado e como registrar que a devolutiva aconteceu | RN09 da [primeira etapa](../../../../primeira-etapa/docs/requisitos/lista-geral.md) |
-| Itens de ação nas conversas, que passam para a reunião seguinte | Retomar combinados e registrar progresso | [Questionário](../../questionario-feedback/sintese.md), P05, P06; dor D4 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
-| Plano criado pelo colaborador a partir do objetivo de carreira e ativado pelo gestor | Relacionar objetivo profissional aos pontos a desenvolver | [Questionário](../../questionario-feedback/sintese.md), P11 |
+| Itens de ação nas conversas, que passam para a reunião seguinte | Retomar combinados e registrar progresso | [Questionário](../../questionario/sintese.md), P05, P06; dor D4 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
+| Plano criado pelo colaborador a partir do objetivo de carreira e ativado pelo gestor | Relacionar objetivo profissional aos pontos a desenvolver | [Questionário](../../questionario/sintese.md), P11 |
 | Fluxos sem término definido (informal, metas, plano) | Definir quando um ciclo de feedback termina; a literatura também não oferece critério comum | [Síntese da literatura](../../pesquisa-literatura/sintese.md), seção 4 |
 
 ## 9. Dúvidas para a definição do processo (#61)

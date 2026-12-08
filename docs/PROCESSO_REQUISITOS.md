@@ -87,7 +87,7 @@ Depois da entrega da primeira etapa, a professora solicitou mudanças. A equipe 
 
 | Etapa | Resultado |
 | --- | --- |
-| 3.1 Levantar | Novas [entrevistas](levantamento/entrevista-feedback/sintese.md) (#64), [questionário](levantamento/questionario-feedback/sintese.md) (#63), [pesquisa bibliográfica](levantamento/pesquisa-literatura/sintese.md) (#59) e [sistemas análogos](levantamento/sistemas-analogos/sintese.md) (#60). |
+| 3.1 Levantar | Novas [entrevistas](levantamento/entrevistas/sintese.md) (#64), [questionário](levantamento/questionario/sintese.md) (#63), [pesquisa bibliográfica](levantamento/pesquisa-literatura/sintese.md) (#59) e [sistemas análogos](levantamento/sistemas-analogos/sintese.md) (#60). |
 | 3.2 Entender o processo | [Definição do processo de feedback](modelos/processo/definicao-processo-feedback.md) (#61) e [BPMN](modelos/processo/README.md). |
 | 3.3 Organizar | Nova [lista geral](requisitos/lista-geral.md), com identificadores RF-FB, RN-FB e RNF-FB. |
 | 3.4 Produzir | Visão, especificações, casos de uso, modelos, arquitetura e rastreabilidade refeitos em `docs/`. |

@@ -51,7 +51,7 @@ O sistema não finaliza o registro formal sem plano. Contribuições dos partici
 
 ## Gatilho
 
-Gestor ou liderado propõe uma conversa formal, por exemplo a conversa trimestral relatada na [entrevista com a gestora](../levantamento/entrevista-feedback/sintese.md).
+Gestor ou liderado propõe uma conversa formal, por exemplo a conversa trimestral relatada na [entrevista com a gestora](../levantamento/entrevistas/sintese.md).
 
 ## Fluxo principal de sucesso
 

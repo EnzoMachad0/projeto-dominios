@@ -54,12 +54,12 @@ Cada contribuição é uma possibilidade para a definição do processo na [#61]
 
 | Observado no OrangeHRM | Necessidade do projeto | Fonte da necessidade |
 | --- | --- | --- |
-| Registro de fatos positivos e negativos ao longo do período, pelo supervisor e pelo colaborador | Lembrar fatos concretos do período na preparação da devolutiva | [Questionário](../../questionario-feedback/sintese.md), P03, P04, P12; dor D3 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
-| Registros separados da avaliação (T-C5) | Mostra o que evitar: o fato registrado precisa estar à mão na hora de avaliar | [Questionário](../../questionario-feedback/sintese.md), P12 |
-| Critérios fixos por cargo | Critérios comuns, mas sem espaço para perguntas individuais | [Questionário](../../questionario-feedback/sintese.md), P04, P11 |
+| Registro de fatos positivos e negativos ao longo do período, pelo supervisor e pelo colaborador | Lembrar fatos concretos do período na preparação da devolutiva | [Questionário](../../questionario/sintese.md), P03, P04, P12; dor D3 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
+| Registros separados da avaliação (T-C5) | Mostra o que evitar: o fato registrado precisa estar à mão na hora de avaliar | [Questionário](../../questionario/sintese.md), P12 |
+| Critérios fixos por cargo | Critérios comuns, mas sem espaço para perguntas individuais | [Questionário](../../questionario/sintese.md), P04, P11 |
 | Supervisor vê a autoavaliação antes de avaliar; o colaborador só vê o resultado no fim | Confrontar com a regra da primeira etapa segundo a qual cada avaliação é respondida sem acesso às demais | RN09 e RF22 da [primeira etapa](../../../../primeira-etapa/docs/requisitos/lista-geral.md) |
 | Resultado liberado automaticamente na conclusão, sem resposta do colaborador | Definir quem libera o resultado e se o colaborador pode responder ou confirmar a conversa | RN09 da [primeira etapa](../../../../primeira-etapa/docs/requisitos/lista-geral.md) |
-| Avaliação termina na nota final, sem plano nem acompanhamento | Mostra o que evitar: os combinados precisam ser registrados e retomados | [Questionário](../../questionario-feedback/sintese.md), P05, P06; dor D4 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
+| Avaliação termina na nota final, sem plano nem acompanhamento | Mostra o que evitar: os combinados precisam ser registrados e retomados | [Questionário](../../questionario/sintese.md), P05, P06; dor D4 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
 | Prazo sem efeito (T-B12) | Definir o que acontece quando uma avaliação passa do prazo | RF13 da [primeira etapa](../../../../primeira-etapa/docs/requisitos/lista-geral.md) |
 
 ## 4. Dúvidas para a definição do processo (#61)

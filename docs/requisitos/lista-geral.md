@@ -2,7 +2,7 @@
 
 **Escopo da primeira versão.** Aplicação web para preparar, registrar e acompanhar o feedback direto informal e formal, conduzir coletas de feedback 360° e manter o histórico e os planos de ação. A conversa de feedback direto e seu pedido ocorrem entre as pessoas. No 360°, as contribuições são enviadas pela aplicação.
 
-**Fontes.** [Visão do produto](../visao.md) (V) · [Processo de feedback da #61](../modelos/processo/definicao-processo-feedback.md) (P) · [Questionário](../levantamento/questionario-feedback/sintese.md) (Q) · [Entrevistas recentes](../levantamento/entrevista-feedback/sintese.md) (E) · [Pesquisa bibliográfica](../levantamento/pesquisa-literatura/sintese.md) (L) · [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md) (S) · Decisão de produto (D).
+**Fontes.** [Visão do produto](../visao.md) (V) · [Processo de feedback da #61](../modelos/processo/definicao-processo-feedback.md) (P) · [Questionário](../levantamento/questionario/sintese.md) (Q) · [Entrevistas recentes](../levantamento/entrevistas/sintese.md) (E) · [Pesquisa bibliográfica](../levantamento/pesquisa-literatura/sintese.md) (L) · [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md) (S) · Decisão de produto (D).
 
 ## 1. Requisitos funcionais
 

@@ -10,7 +10,7 @@ Definir o escopo da aplicação web de feedback com base no [levantamento da #58
 
 ### 2.1. Problema
 
-A gerente entrevistada relatou dificuldade para encontrar feedbacks anteriores, reunir evidências sobre o trabalho da equipe e verificar se as ações acordadas deram resultado. Ela também sente falta de receber feedback de quem trabalha sob sua liderança. [Questionário](levantamento/questionario-feedback/sintese.md) · [Entrevistas](levantamento/entrevista-feedback/sintese.md)
+A gerente entrevistada relatou dificuldade para encontrar feedbacks anteriores, reunir evidências sobre o trabalho da equipe e verificar se as ações acordadas deram resultado. Ela também sente falta de receber feedback de quem trabalha sob sua liderança. [Questionário](levantamento/questionario/sintese.md) · [Entrevistas](levantamento/entrevistas/sintese.md)
 
 ### 2.2. Declaração de posição do produto
 
@@ -58,4 +58,4 @@ O responsável consulta o feedback direto da organização, e gestor e colaborad
 
 ## 7. Base do levantamento
 
-A proposta usa as [duas entrevistas recentes](levantamento/entrevista-feedback/sintese.md), o [questionário](levantamento/questionario-feedback/sintese.md), a [pesquisa bibliográfica](levantamento/pesquisa-literatura/sintese.md) e a [análise do Spidergap](levantamento/sistemas-analogos/spidergap/analise.md). O questionário e a entrevista com a gerente descrevem uma mesma experiência de trabalho.
+A proposta usa as [duas entrevistas recentes](levantamento/entrevistas/sintese.md), o [questionário](levantamento/questionario/sintese.md), a [pesquisa bibliográfica](levantamento/pesquisa-literatura/sintese.md) e a [análise do Spidergap](levantamento/sistemas-analogos/spidergap/analise.md). O questionário e a entrevista com a gerente descrevem uma mesma experiência de trabalho.

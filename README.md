@@ -23,7 +23,7 @@ Os identificadores das duas etapas não se correspondem. Por exemplo, CU-01 e RF
 | Documento | Conteúdo |
 | --- | --- |
 | [Processo de requisitos](docs/PROCESSO_REQUISITOS.md) | Como a equipe levanta, organiza e valida os requisitos. |
-| [Levantamento](docs/levantamento) | [Entrevistas](docs/levantamento/entrevista-feedback/sintese.md), [questionário](docs/levantamento/questionario-feedback/sintese.md), [pesquisa bibliográfica](docs/levantamento/pesquisa-literatura/sintese.md), [sistemas análogos](docs/levantamento/sistemas-analogos/sintese.md) e [pesquisa documental](docs/levantamento/pesquisa-documental.md). |
+| [Levantamento](docs/levantamento) | [Entrevistas](docs/levantamento/entrevistas/sintese.md), [questionário](docs/levantamento/questionario/sintese.md), [pesquisa bibliográfica](docs/levantamento/pesquisa-literatura/sintese.md), [sistemas análogos](docs/levantamento/sistemas-analogos/sintese.md) e [pesquisa documental](docs/levantamento/pesquisa-documental.md). |
 | [Processo de feedback](docs/modelos/processo/definicao-processo-feedback.md), [glossário](docs/modelos/processo/conceitos-feedback.md) e [BPMN](docs/modelos/processo/README.md) | Conceitos e fluxos do feedback direto, do 360° e do plano de ação. |
 | [Visão](docs/visao.md) | Problema, escopo e perfis da aplicação web. |
 | [Lista geral](docs/requisitos/lista-geral.md), [especificação](docs/requisitos/especificacao-requisitos.md) e [suplementar](docs/requisitos/especificacao-suplementar.md) | Requisitos funcionais, não funcionais, regras de negócio e critérios de aceitação. |

@@ -14,8 +14,8 @@ A matriz liga cada requisito às suas fontes (rastreabilidade horizontal, para t
 | --- | --- |
 | V | [Visão](../visao.md) |
 | P | [Definição do processo de feedback (#61)](../modelos/processo/definicao-processo-feedback.md) |
-| Q | [Questionário](../levantamento/questionario-feedback/sintese.md) |
-| E | [Entrevistas](../levantamento/entrevista-feedback/sintese.md): E01 (professora) e E02 (gerente de operações) |
+| Q | [Questionário](../levantamento/questionario/sintese.md) |
+| E | [Entrevistas](../levantamento/entrevistas/sintese.md): E01 (professora) e E02 (gerente de operações) |
 | L | [Pesquisa bibliográfica](../levantamento/pesquisa-literatura/sintese.md) |
 | S | [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md) |
 | D | Decisão de produto registrada na lista geral |

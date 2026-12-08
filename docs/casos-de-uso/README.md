@@ -41,13 +41,13 @@ Os casos de uso são **essenciais**: descrevem a intenção do ator e a responsa
 
 | ID | Caso de uso | Ator principal | Requisitos | Nível de descrição | Arquivo |
 | --- | --- | --- | --- | --- | --- |
-| CU-FB01 | Registrar feedback direto informal | Responsável, Gestor | RF-FB02, RF-FB10 · RN-FB01 a RN-FB03, RN-FB19 | Completo | [CU-FB01](CU-FB01-registrar-feedback-informal.md) |
-| CU-FB02 | Preparar e registrar feedback direto formal | Responsável, Gestor | RF-FB03, RF-FB04, RF-FB12, RF-FB16 · RN-FB03, RN-FB12, RN-FB19 | Completo | [CU-FB02](CU-FB02-preparar-e-registrar-feedback-formal.md) |
-| CU-FB03 | Solicitar e decidir autorização de feedback direto | Gestor, Responsável | RF-FB17 · RN-FB18, RN-FB19 | Completo | [CU-FB03](CU-FB03-solicitar-e-decidir-autorizacao.md) |
-| CU-FB04 | Configurar e abrir ciclo 360° | Responsável | RF-FB05, RF-FB13, RF-FB14 · RN-FB04, RN-FB05, RN-FB13 a RN-FB15 | Completo | [CU-FB04](CU-FB04-configurar-e-abrir-ciclo-360.md) |
-| CU-FB05 | Responder ao 360° | Usuário (convidado) | RF-FB06 · RN-FB05, RN-FB06, RN-FB14 | Completo | [CU-FB05](CU-FB05-responder-ao-360.md) |
-| CU-FB06 | Revisar e compartilhar a síntese e registrar a devolutiva do 360° | Responsável | RF-FB07, RF-FB08, RF-FB15 · RN-FB07, RN-FB08, RN-FB15 a RN-FB17 | Completo | [CU-FB06](CU-FB06-revisar-compartilhar-sintese-e-registrar-devolutiva.md) |
-| CU-FB07 | Acompanhar ações do plano | Usuário (executor, verificador) | RF-FB10, RF-FB11 · RN-FB09, RN-FB11 | Completo | [CU-FB07](CU-FB07-acompanhar-acoes-do-plano.md) |
+| CU-FB01 | Registrar feedback direto informal | Responsável, Gestor | RF-FB02, RF-FB10 · RN-FB01 a RN-FB03, RN-FB19 | Completo | [CU-FB01](CU-01-registrar-feedback-informal.md) |
+| CU-FB02 | Preparar e registrar feedback direto formal | Responsável, Gestor | RF-FB03, RF-FB04, RF-FB12, RF-FB16 · RN-FB03, RN-FB12, RN-FB19 | Completo | [CU-FB02](CU-02-preparar-e-registrar-feedback-formal.md) |
+| CU-FB03 | Solicitar e decidir autorização de feedback direto | Gestor, Responsável | RF-FB17 · RN-FB18, RN-FB19 | Completo | [CU-FB03](CU-03-solicitar-e-decidir-autorizacao.md) |
+| CU-FB04 | Configurar e abrir ciclo 360° | Responsável | RF-FB05, RF-FB13, RF-FB14 · RN-FB04, RN-FB05, RN-FB13 a RN-FB15 | Completo | [CU-FB04](CU-04-configurar-e-abrir-ciclo-360.md) |
+| CU-FB05 | Responder ao 360° | Usuário (convidado) | RF-FB06 · RN-FB05, RN-FB06, RN-FB14 | Completo | [CU-FB05](CU-05-responder-ao-360.md) |
+| CU-FB06 | Revisar e compartilhar a síntese e registrar a devolutiva do 360° | Responsável | RF-FB07, RF-FB08, RF-FB15 · RN-FB07, RN-FB08, RN-FB15 a RN-FB17 | Completo | [CU-FB06](CU-06-revisar-compartilhar-sintese-e-registrar-devolutiva.md) |
+| CU-FB07 | Acompanhar ações do plano | Usuário (executor, verificador) | RF-FB10, RF-FB11 · RN-FB09, RN-FB11 | Completo | [CU-FB07](CU-07-acompanhar-acoes-do-plano.md) |
 | CU-FB08 | Consultar histórico e complementar registros | Usuário | RF-FB09, RF-FB18 · RN-FB01, RN-FB09, RN-FB10 | Resumido | Abaixo |
 | CU-FB09 | Administrar a organização | Responsável | RF-FB01, RF-FB17 · RN-FB01, RN-FB18 | Resumido | Abaixo |
 | CU-FB10 | Manter perguntas padrão e modelos de questionário | Responsável | RF-FB12, RF-FB13 · RN-FB12, RN-FB13 | Resumido | Abaixo |
