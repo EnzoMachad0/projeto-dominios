@@ -10,7 +10,7 @@ Definir o escopo da aplicação web de feedback com base no [levantamento da #58
 
 ### 2.1. Problema
 
-A gerente entrevistada relatou dificuldade para encontrar feedbacks anteriores, reunir evidências sobre o trabalho da equipe e verificar se as ações acordadas deram resultado. Ela também sente falta de receber feedback de quem trabalha sob sua liderança. [Questionário](levantamento/questionario/sintese.md) · [Entrevistas](levantamento/entrevistas/sintese.md)
+Nas empresas, o feedback se perde entre conversas e documentos soltos. Sem histórico, preparar uma conversa leva tempo, os critérios ficam vagos e a evolução da pessoa não é acompanhada. Os combinados raramente são retomados e verificados, embora a literatura mostre que o feedback só produz efeito quando a informação é usada. A equipe tem pouco espaço para dar feedback à liderança. No 360°, a autoria das respostas precisa ser protegida, e avaliações são dados pessoais sujeitos à LGPD. [Entrevistas](levantamento/entrevistas/sintese.md) · [Questionário](levantamento/questionario/sintese.md) · [Literatura](levantamento/pesquisa-literatura/sintese.md) · [Sistemas análogos](levantamento/sistemas-analogos/sintese.md) · [Pesquisa documental](levantamento/pesquisa-documental.md)
 
 ### 2.2. Declaração de posição do produto
 
@@ -58,4 +58,4 @@ O responsável consulta o feedback direto da organização, e gestor e colaborad
 
 ## 7. Base do levantamento
 
-A proposta usa as [duas entrevistas recentes](levantamento/entrevistas/sintese.md), o [questionário](levantamento/questionario/sintese.md), a [pesquisa bibliográfica](levantamento/pesquisa-literatura/sintese.md) e a [análise do Spidergap](levantamento/sistemas-analogos/spidergap/analise.md). O questionário e a entrevista com a gerente descrevem uma mesma experiência de trabalho.
+A proposta usa as [duas entrevistas](levantamento/entrevistas/sintese.md), o [questionário](levantamento/questionario/sintese.md), a [pesquisa bibliográfica](levantamento/pesquisa-literatura/sintese.md), a [análise de sistemas análogos](levantamento/sistemas-analogos/sintese.md) e a [pesquisa documental](levantamento/pesquisa-documental.md).

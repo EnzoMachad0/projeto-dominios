@@ -1,0 +1,35 @@
+%% Modelo de domínio resumido — só os conceitos centrais. Usado no resumo do projeto. Modelo completo: modelo-dominio.mmd.
+classDiagram
+    direction LR
+
+    class Organizacao
+    class Conta {
+        perfil
+    }
+    class VinculoDeGestao
+    class FeedbackDireto {
+        modalidade
+    }
+    class Ciclo360
+    class Participante360 {
+        perspectiva
+    }
+    class Resposta360
+    class Sintese360
+    class Devolutiva360
+    class PlanoDeAcao
+    class Acao
+
+    Organizacao "1" -- "*" Conta : reúne
+    Conta "1" -- "*" VinculoDeGestao : gestor e liderado
+    Conta "1" -- "*" FeedbackDireto : dá e recebe
+    FeedbackDireto "1" -- "0..1" PlanoDeAcao : gera
+    Conta "1" -- "*" Ciclo360 : é avaliada
+    Ciclo360 "1" -- "*" Participante360 : convida
+    Conta "1" -- "*" Participante360 : participa
+    Participante360 "1" -- "0..1" Resposta360 : envia
+    Ciclo360 "1" -- "*" Sintese360 : resume
+    Ciclo360 "1" -- "0..1" Devolutiva360 : discutido em
+    Devolutiva360 "1" -- "0..1" PlanoDeAcao : gera
+    PlanoDeAcao "1" -- "1..*" Acao : contém
+    Conta "1" -- "*" Acao : executa e verifica

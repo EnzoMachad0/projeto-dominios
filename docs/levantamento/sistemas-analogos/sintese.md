@@ -50,9 +50,9 @@ As decisões acima foram tomadas na [definição do processo (#61)](../../modelo
 
 | Decisão | Resposta | Requisitos |
 | --- | --- | --- |
-| Quem inicia cada modalidade e seleciona os avaliadores | O responsável ou o gestor autorizado cria o feedback direto. O responsável prepara o 360° e confirma os participantes, e a pessoa avaliada pode indicar nomes. | RF02 a RF05, RF17 · RN04, RN19 |
+| Quem inicia cada modalidade e seleciona os avaliadores | O gestor cria o feedback direto para seus liderados diretos, e o responsável, para qualquer pessoa da organização. Só o responsável prepara o 360° e confirma os participantes, e a pessoa avaliada pode indicar nomes. | RF02 a RF05 · RN04, RN19 |
 | Momento em que o gestor vê a autoavaliação | No formal, quem recebe apresenta a autoavaliação na preparação, antes da conversa. No 360°, a autoavaliação é privada e aparece separada na consulta da pessoa avaliada. | RF03 · RN05, RN07 |
-| Consulta e liberação do feedback direto | Não há liberação: os participantes e o responsável pela organização consultam o registro. | RN01 |
+| Consulta e liberação do feedback direto | Não há liberação: os participantes, o gestor imediato de quem recebeu e o responsável pela organização consultam o registro. | RN01 |
 | Prazo, encerramento, correção e liberação | A coleta do 360° encerra no prazo ou no último envio. Correções viram complementos do original. Quem conduz a devolutiva revisa a síntese e a libera. | RN06, RN08, RN10 |
-| Anonimato e tamanho mínimo de grupo | Resposta individual visível só ao autor; resultados exibidos com ao menos três notas válidas por critério e perspectiva. | RN05, RN07 · RNF09 |
+| Anonimato e tamanho mínimo de grupo | Resposta individual visível só ao autor. Par, liderado e outra perspectiva aparecem com ao menos três notas válidas por pergunta; abaixo disso, vão para o grupo "outros" ou são omitidos. As notas do gestor aparecem identificadas. | RN05, RN07 · RNF09 |
 | Origem e término do plano de ação | O plano nasce de um feedback. Termina quando todas as ações forem concluídas com evidência ou encerradas com motivo pelo verificador. | RF10, RF11 · RN11 |

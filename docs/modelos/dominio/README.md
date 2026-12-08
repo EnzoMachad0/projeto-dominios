@@ -18,6 +18,7 @@ O modelo de domínio usa a notação de classes da UML apenas com conceitos, atr
 | Arquivo | Conteúdo |
 | --- | --- |
 | [modelo-dominio.md](modelo-dominio.md) · [mmd](modelo-dominio.mmd) | Conceitos, responsabilidades e exemplos; diagrama de classes conceitual. |
+| [modelo-dominio-resumido.mmd](modelo-dominio-resumido.mmd) | Só os conceitos centrais, usado no [resumo do projeto](../../resumo-do-projeto.md). |
 | [modelo-entidade-relacionamento.md](modelo-entidade-relacionamento.md) | Entidades, chaves, restrições, sigilo e preservação. |
 | [mer-organizacao-acesso.mmd](mer-organizacao-acesso.mmd) | Organização, contas, hierarquia, autorização e catálogo. |
 | [mer-feedback-direto.mmd](mer-feedback-direto.mmd) | Feedback direto, agendamento, preparação, evidências e complementos. |
@@ -29,6 +30,7 @@ Para regenerar as exportações, a partir desta pasta:
 
 ```bash
 npx -p @mermaid-js/mermaid-cli mmdc -i modelo-dominio.mmd -o exportacoes/modelo-dominio.png -b white -s 4
+npx -p @mermaid-js/mermaid-cli mmdc -i modelo-dominio-resumido.mmd -o exportacoes/modelo-dominio-resumido.png -b white -s 3
 npx -p @mermaid-js/mermaid-cli mmdc -i mer-ciclo-360.mmd -o exportacoes/mer-ciclo-360.png -b white -s 2
 ```
 
