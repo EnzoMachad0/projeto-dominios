@@ -29,7 +29,7 @@ Os papéis abaixo são circunstanciais e não são perfis de acesso:
 
 | Papel | Quem assume | Onde aparece |
 | --- | --- | --- |
-| Registrador ou condutor | Responsável ou gestor autorizado | CU-01, CU-02, CU-11 |
+| Registrador ou condutor | Quem dá o feedback: gestor imediato de quem recebe ou responsável | CU-01, CU-02, CU-11 |
 | Participante do feedback direto | Quem dá e quem recebe | CU-02 (contribuições), CU-08 |
 | Administrador do ciclo e condutor da devolutiva | Responsável que não é a pessoa avaliada | CU-04, CU-06, CU-12 |
 | Convidado do 360° | Qualquer usuário incluído no ciclo, inclusive a pessoa avaliada | CU-05 |
@@ -73,7 +73,7 @@ Os casos de uso são **essenciais**: descrevem a intenção do ator e a responsa
 
 **CU-10 Manter perguntas padrão e modelos de questionário.** O responsável cria, altera e desativa perguntas padrão por cargo, usadas na preparação do formal (RF12). Também cria e reutiliza modelos de questionário 360°, com perguntas organizadas por competência e as perspectivas que respondem a cada uma (RF13). As alterações valem para novas preparações e novos ciclos e preservam as versões já em uso (RN12, RN13, RNF08).
 
-**CU-11 Agendar conversa de feedback direto.** O responsável ou o gestor autorizado agenda, reagenda ou cancela uma conversa, informando participantes, data e hora (RF16). A autorização para criar o feedback também permite agendar (RN20). O sistema mostra a agenda aos envolvidos. Alterações e cancelamentos ficam visíveis aos participantes, e um agendamento cancelado permanece registrado com autoria e data (RN20).
+**CU-11 Agendar conversa de feedback direto.** O gestor, com um liderado direto, ou o responsável, com qualquer pessoa da organização, agenda uma conversa informando data e hora. Só quem agendou reagenda ou cancela (RF16). Quem pode criar o feedback também pode agendá-lo (RN20). O sistema mostra a agenda aos envolvidos. Alterações e cancelamentos ficam visíveis aos participantes, e um agendamento cancelado permanece registrado com autoria e data (RN20).
 
 **CU-12 Encerrar ou cancelar ciclo 360°.** O sistema encerra o ciclo no prazo ou quando todos os participantes previstos enviam a resposta (RN06). Antes do compartilhamento da síntese, o responsável que administra o ciclo pode cancelá-lo, informando o motivo. Encerrar ou cancelar bloqueia novos envios e preserva o ciclo e as respostas recebidas (RN06).
 

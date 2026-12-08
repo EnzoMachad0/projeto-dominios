@@ -21,12 +21,10 @@ Os diagramas seguem a notação BPMN 2.0. Os arquivos `.bpmn` abrem em [bpmn.io]
 
 | Etapa | Responsável | Requisitos |
 | --- | --- | --- |
-| Conversar perto da ocorrência | Participantes | P §4 |
-| Registrar em nome dos envolvidos (entre colegas ou ascendente) | Responsável pela organização | RF02 · RN19 |
-| Verificar autonomia, solicitar e decidir a aprovação | Gestor e responsável | RF17 · RN19 |
-| Registrar o feedback dado ao liderado imediato | Gestor autorizado | RF02 · RN18, RN19 |
+| Conversar perto da ocorrência | Quem dá e quem recebe | P §4 |
+| Registrar o feedback para um liderado direto ou, se responsável, para qualquer pessoa | Gestor imediato ou responsável | RF02 · RN18, RN19 |
 | Gravar o registro e disponibilizá-lo aos participantes | Sistema | RN01, RN02, RN10 |
-| Vincular o plano quando houver ação posterior | Responsável ou gestor autorizado | RF02 · RN03 |
+| Vincular o plano quando houver ação posterior | Quem deu o feedback | RF02 · RN03 |
 
 ## Feedback direto formal
 
@@ -34,12 +32,11 @@ Os diagramas seguem a notação BPMN 2.0. Os arquivos `.bpmn` abrem em [bpmn.io]
 
 | Etapa | Responsável | Requisitos |
 | --- | --- | --- |
-| Verificar autonomia, solicitar e decidir a aprovação | Gestor e responsável | RF17 · RN19 |
-| Agendar a conversa e definir objetivo, período e critérios | Responsável ou gestor autorizado | RF03, RF16 · RN20 |
+| Agendar a conversa e definir objetivo, período e critérios | Gestor imediato ou responsável | RF03, RF16 · RN19, RN20 |
 | Sugerir as perguntas padrão do cargo | Sistema | RF12 · RN12 |
 | Acrescentar fatos, evidências e autoavaliação | Participantes | RF03 |
 | Conversar e decidir o que manter ou mudar | Participantes | P §5 |
-| Registrar o feedback e ao menos uma ação | Responsável ou gestor autorizado | RF04 · RN03 |
+| Registrar o feedback e ao menos uma ação | Quem iniciou a preparação | RF04 · RN03 |
 
 ## Feedback 360°
 

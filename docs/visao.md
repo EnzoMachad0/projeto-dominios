@@ -26,11 +26,11 @@ Define os responsáveis pelo processo de feedback e as regras de acesso aos regi
 
 | Perfil | Participação no sistema |
 | --- | --- |
-| **Responsável pela organização** | Administra usuários, perfis, cargos e vínculos. Mantém perguntas padrão por cargo, agenda e consulta feedbacks diretos da organização e define a autonomia dos gestores. Cria e configura o 360°, revisa a síntese e compartilha resultados agregados. |
-| **Gestor** | Cria, agenda e registra feedbacks diretos e planos de ação para seus liderados diretos quando tem autonomia ou aprovação. Consulta o histórico dos feedbacks em que participou e responde ao 360° quando convidado. |
-| **Colaborador** | Consulta os feedbacks em que participou. Em registros já criados, pode acrescentar fatos, fazer autoavaliação e informar o progresso das ações atribuídas. Responde ao 360° quando convidado. |
+| **Responsável pela organização** (perfil) | Administra usuários, perfis, cargos e vínculos. Mantém perguntas padrão por cargo e modelos de questionário. Cria feedback direto para qualquer pessoa da organização e consulta todo o histórico. É o único que cria e conduz o 360°, revisa a síntese e compartilha resultados agregados. |
+| **Colaborador** (perfil) | Consulta os feedbacks em que participou. Em registros já criados, pode acrescentar fatos, fazer autoavaliação e informar o progresso das ações atribuídas. Responde ao 360° quando convidado. Sem liderados, não cria feedback direto. |
+| **Gestor** (papel) | Qualquer pessoa com liderados diretos, inclusive o responsável. Cria, agenda e registra feedbacks diretos e planos de ação para seus liderados diretos, sem pedir autorização. |
 
-O vínculo de gestão admite vários níveis. Um gestor pode ter liderados diretos e também receber feedback do gestor acima. As permissões por operação estão na [lista de requisitos](requisitos/lista-geral.md#4-perfis-de-acesso).
+O vínculo de gestão admite vários níveis. O responsável pode ser o único gestor da organização ou liderar outros gestores, e um gestor pode receber feedback do gestor acima. O feedback direto sempre vai de cima para baixo. As permissões por operação estão na [lista de requisitos](requisitos/lista-geral.md#4-perfis-de-acesso).
 
 ### 3.3. Principais necessidades
 
@@ -47,8 +47,8 @@ O sistema apoia o registro, a consulta e o acompanhamento do feedback. No 360°,
 
 ### 5.1. Escopo proposto para a primeira versão
 
-1. **Feedback direto informal.** Registrar de forma breve o fato, o impacto e o que vale manter ou ajustar. Nas conversas entre colegas ou de colaborador para chefe, o responsável registra em nome dos envolvidos.
-2. **Feedback direto formal.** Agendar e preparar a conversa com objetivo, período, critérios e evidências. Os participantes podem trazer fatos sobre o trabalho, e quem recebe pode apresentar sua autoavaliação. O responsável ou o gestor autorizado registra o feedback e o plano de ação.
+1. **Feedback direto informal.** Registrar de forma breve o fato, o impacto e o que vale manter ou ajustar. Quem dá e registra é o gestor, para um liderado direto, ou o responsável, para qualquer pessoa da organização.
+2. **Feedback direto formal.** Agendar e preparar a conversa com objetivo, período, critérios e evidências. Os participantes podem trazer fatos sobre o trabalho, e quem recebe pode apresentar sua autoavaliação. Quem deu o feedback o registra com o plano de ação.
 3. **Feedback 360°.** O responsável define critérios, participantes e prazo e revisa a síntese antes de liberar os resultados agregados. Gestores e colaboradores contribuem quando convidados.
 4. **Histórico e plano de ação.** Consultar feedbacks anteriores e acompanhar as ações ligadas a eles. Registrar o resultado esperado, quem executa, quem verifica, o prazo, a data de verificação e a evidência esperada.
 

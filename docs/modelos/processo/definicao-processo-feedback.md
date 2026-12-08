@@ -6,7 +6,7 @@
 
 ## 2. Modalidades de feedback
 
-- **Feedback direto** é uma conversa entre duas pessoas. Pode ocorrer entre colegas ou entre gestor e liderado, nos dois sentidos. É **informal** quando responde a uma situação pontual e **formal** quando é planejado com objetivo, período e critérios definidos. Assuntos de desempenho individual são tratados em particular.
+- **Feedback direto** é uma conversa entre duas pessoas. Vai sempre de cima para baixo na hierarquia: do gestor para um liderado direto, ou do responsável pela organização para outra pessoa da organização. O feedback de liderados e de colegas é coletado pelo feedback 360°. É **informal** quando responde a uma situação pontual e **formal** quando é planejado com objetivo, período e critérios definidos. Assuntos de desempenho individual são tratados em particular.
 - **Feedback 360°** é um ciclo de coleta e devolutiva que reúne diferentes perspectivas sobre o trabalho da pessoa avaliada, como as do gestor, dos pares e dos liderados.
 
 [Entrevistas](../../levantamento/entrevistas/sintese.md) · [Síntese da literatura](../../levantamento/pesquisa-literatura/sintese.md)
@@ -46,7 +46,7 @@ Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modal
 
 ## 4. Processo do feedback direto informal
 
-1. **Identificar o fato.** Quem observou uma situação oferece a devolutiva. Quem quer recebê-la pode procurar alguém que tenha observado seu trabalho.
+1. **Identificar o fato.** O gestor observa uma situação no trabalho de um liderado direto e oferece a devolutiva. O responsável pela organização pode fazer o mesmo com qualquer pessoa da organização. O liderado pode pedir uma devolutiva ao gestor, mas quem a dá e a registra é o gestor.
 2. **Conversar perto da ocorrência.** Relatar o fato e o impacto, ouvir a outra pessoa e indicar o que manter ou ajustar.
 3. **Registrar e decidir se há retomada.** Priorizar um registro breve da devolutiva, mesmo quando a conversa for suficiente. Se houver uma ação posterior, definir o que será feito e como e quando o resultado será verificado.
 
@@ -54,7 +54,7 @@ Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modal
 
 ## 5. Processo do feedback direto formal
 
-1. **Preparar.** Gestor ou liderado pode propor a conversa. A dupla define objetivo, período e critérios (comportamentos ou resultados esperados). Aos critérios comuns, acrescenta perguntas ligadas às responsabilidades e aos objetivos profissionais da pessoa. Consulta o histórico e reúne evidências do período, como entregas e resultados. Quem recebe pode trazer uma autoavaliação sobre a própria atuação.
+1. **Preparar.** O gestor propõe a conversa a um liderado direto, ou o responsável pela organização a propõe a qualquer pessoa da organização. A dupla define objetivo, período e critérios (comportamentos ou resultados esperados). Aos critérios comuns, acrescenta perguntas ligadas às responsabilidades e aos objetivos profissionais da pessoa. Consulta o histórico e reúne evidências do período, como entregas e resultados. Quem recebe pode trazer uma autoavaliação sobre a própria atuação.
 2. **Conversar.** A dupla compara a atuação com os critérios, ouve as duas perspectivas e decide o que manter, desenvolver ou mudar.
 3. **Registrar e firmar o plano de ação.** Registrar a devolutiva e acordar pelo menos uma ação, mesmo quando o objetivo for manter uma prática. Definir responsáveis, prazo, evidência e data de verificação conforme a seção 7.
 4. **Acompanhar.** Na data acordada, a dupla examina evidências do trabalho posterior. Conclui as ações verificadas ou ajusta o plano e marca nova verificação.
@@ -63,7 +63,7 @@ Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modal
 
 ## 6. Processo do feedback 360°
 
-1. **Definir o ciclo.** A organização indica quem coordena a coleta e quem conduz a devolutiva. O gestor pode assumir essas funções com apoio do RH ou de um facilitador. A coordenação define o objetivo, os comportamentos a observar, o período e o prazo.
+1. **Definir o ciclo.** O responsável pela organização coordena a coleta e conduz a devolutiva. A coordenação define o objetivo, os comportamentos a observar, o período e o prazo.
 2. **Selecionar e orientar quem contribui.** Convidar pessoas que tenham observado a atuação sob diferentes perspectivas. A pessoa avaliada pode indicar nomes e fazer uma autoavaliação. Antes da coleta, informar quem pode consultar contribuições individuais, quem recebe a síntese e quais autorias serão apresentadas ou protegidas.
 3. **Coletar e encerrar.** Cada pessoa avalia os comportamentos com critérios e escala comuns e pode acrescentar exemplos para contextualizar a avaliação. Quando faltar base para avaliar um comportamento, registra que teve pouca ou nenhuma oportunidade de observá-lo e deixa o item sem nota. A coordenação acompanha pendências e encerra a coleta no prazo ou quando todas as contribuições chegarem.
 4. **Revisar e compartilhar a síntese.** Quem conduz a devolutiva compara as perspectivas e indica quais comparações ficaram sem evidência suficiente. Antes de compartilhar com a pessoa avaliada, verifica se o tamanho de um grupo ou o teor de um comentário permite identificar uma autoria protegida. Conforme o risco, agrupa respostas de perspectivas comparáveis ou omite o grupo ou comentário.

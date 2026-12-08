@@ -55,7 +55,7 @@ O cancelamento é possível até o compartilhamento da síntese (RN06). Depois d
 ### CO01 — `registrarInformal(dados)`
 
 - **Referências:** CU-01; RF02; RN02, RN19.
-- **Pré-condições:** registrador autenticado; responsável pela organização ou gestor autorizado para o destinatário e a modalidade INFORMAL.
+- **Pré-condições:** registrador autenticado; registrador é o gestor imediato do destinatário ou o responsável pela organização (RN19).
 - **Pós-condições:** criado FEEDBACK_DIRETO com `modalidade = INFORMAL`, `situacao = REGISTRADO`, origem, destinatário e registrador; se usada, a solicitação passa a UTILIZADA.
 
 ### CO02 — `registrarConversa(idFeedback, dados, plano)`

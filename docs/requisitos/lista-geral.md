@@ -63,21 +63,26 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF01.8 | O sistema deve permitir que o usuário saia do sistema, encerrando sua sessão. | D | Essencial | Proposto |
 | RF01.9 | O sistema deve permitir que o usuário recupere o acesso à própria conta por meio do e-mail cadastrado nela. | D | Essencial | Proposto |
 | **RF02** | **Registro do feedback direto informal** | | | |
-| RF02.1 | O sistema deve permitir registrar um feedback informal, conforme as permissões da RN19. | P §4 · E · D | Essencial | Proposto |
-| RF02.2 | O sistema deve identificar, em cada feedback informal, quem deu e quem recebeu o feedback. | P §3 · D | Essencial | Proposto |
-| RF02.3 | O sistema deve permitir vincular um plano de ação a um feedback informal. | P §§4, 7 | Essencial | Proposto |
+| RF02.1 | O sistema deve permitir que um gestor registre um feedback informal para um liderado direto seu, conforme a RN19.2. | P §4 · E · D | Essencial | Proposto |
+| RF02.2 | O sistema deve permitir que o responsável registre um feedback informal para qualquer pessoa da sua organização, conforme a RN19.1. | D | Essencial | Proposto |
+| RF02.3 | O sistema deve recusar o registro de um feedback informal quando quem registra não é o responsável nem o gestor imediato de quem recebe, conforme a RN19.3. | D | Essencial | Proposto |
+| RF02.4 | O sistema deve identificar, em cada feedback informal, quem deu e quem recebeu o feedback. | P §3 · D | Essencial | Proposto |
+| RF02.5 | O sistema deve permitir que quem deu o feedback informal vincule a ele um plano de ação. | P §§4, 7 | Essencial | Proposto |
 | **RF03** | **Preparação do feedback direto formal** | | | |
-| RF03.1 | O sistema deve permitir iniciar a preparação de um feedback formal, conforme as permissões da RN19. | P §5 · D | Essencial | Proposto |
-| RF03.2 | O sistema deve registrar na preparação o objetivo, o período e os critérios da conversa. | P §5 | Essencial | Proposto |
-| RF03.3 | O sistema deve mostrar aos participantes da preparação o objetivo, o período e os critérios registrados. | P §5 | Essencial | Proposto |
-| RF03.4 | O sistema deve mostrar aos participantes da preparação o histórico de quem recebe o feedback, conforme as RN01 e RN09. | P §5 · Q | Essencial | Proposto |
-| RF03.5 | O sistema deve sugerir na preparação as perguntas padrão do cargo de quem recebe o feedback, conforme a RN12. | Q · D | Essencial | Proposto |
-| RF03.6 | O sistema deve permitir que os participantes acrescentem à preparação perguntas específicas para aquela conversa. | P §5 | Essencial | Proposto |
-| RF03.7 | O sistema deve permitir que os participantes acrescentem fatos à preparação. | P §5 | Essencial | Proposto |
-| RF03.8 | O sistema deve permitir que quem recebe o feedback registre uma autoavaliação na preparação. | P §5 | Essencial | Proposto |
+| RF03.1 | O sistema deve permitir que um gestor inicie a preparação de um feedback formal para um liderado direto seu, conforme a RN19.2. | P §5 · D | Essencial | Proposto |
+| RF03.2 | O sistema deve permitir que o responsável inicie a preparação de um feedback formal para qualquer pessoa da sua organização, conforme a RN19.1. | D | Essencial | Proposto |
+| RF03.3 | O sistema deve recusar o início de uma preparação formal quando quem a inicia não é o responsável nem o gestor imediato de quem recebe, conforme a RN19.3. | D | Essencial | Proposto |
+| RF03.4 | O sistema deve registrar na preparação o objetivo, o período e os critérios da conversa. | P §5 | Essencial | Proposto |
+| RF03.5 | O sistema deve mostrar aos participantes da preparação o objetivo, o período e os critérios registrados. | P §5 | Essencial | Proposto |
+| RF03.6 | O sistema deve mostrar aos participantes da preparação o histórico de quem recebe o feedback, conforme as RN01 e RN09. | P §5 · Q | Essencial | Proposto |
+| RF03.7 | O sistema deve sugerir na preparação as perguntas padrão do cargo de quem recebe o feedback, conforme a RN12. | Q · D | Essencial | Proposto |
+| RF03.8 | O sistema deve permitir que os participantes acrescentem à preparação perguntas específicas para aquela conversa. | P §5 | Essencial | Proposto |
+| RF03.9 | O sistema deve permitir que os participantes acrescentem fatos à preparação. | P §5 | Essencial | Proposto |
+| RF03.10 | O sistema deve permitir que quem recebe o feedback registre uma autoavaliação na preparação. | P §5 | Essencial | Proposto |
 | **RF04** | **Registro do feedback direto formal** | | | |
-| RF04.1 | O sistema deve permitir registrar o feedback formal ao concluir a conversa, conforme as permissões da RN19. | P §5 · D | Essencial | Proposto |
-| RF04.2 | O sistema deve permitir registrar o plano de ação no mesmo registro do feedback formal, conforme a RN03. | P §§5, 7 | Essencial | Proposto |
+| RF04.1 | O sistema deve permitir que quem iniciou a preparação registre o feedback formal ao concluir a conversa. | P §5 · D | Essencial | Proposto |
+| RF04.2 | O sistema deve recusar o registro de um feedback formal por quem não iniciou a preparação. | D | Essencial | Proposto |
+| RF04.3 | O sistema deve permitir que quem registra o feedback formal registre o plano de ação no mesmo registro, conforme a RN03. | P §§5, 7 | Essencial | Proposto |
 | **RF05** | **Preparação e abertura do ciclo 360°** | | | |
 | RF05.1 | O sistema deve permitir que o responsável crie um ciclo 360°, conforme a RN19.6, informando pessoa avaliada, objetivo, período observado e data e hora de encerramento. | P §6 · D | Essencial | Proposto |
 | RF05.2 | O sistema deve permitir que o administrador do ciclo associe ao ciclo um questionário, conforme o RF13. | P §6 · S | Essencial | Proposto |
@@ -86,6 +91,7 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF05.5 | O sistema deve permitir que a pessoa avaliada indique nomes de possíveis participantes antes da abertura. | P §6 | Importante | Proposto |
 | RF05.6 | O sistema deve permitir que o administrador do ciclo inclua a autoavaliação da pessoa avaliada no ciclo. | P §6 · S | Essencial | Proposto |
 | RF05.7 | O sistema deve permitir que o administrador do ciclo abra o ciclo, conforme as RN04 e RN05. | P §6 · D | Essencial | Proposto |
+| RF05.8 | O sistema deve recusar a criação de um ciclo 360° por uma conta sem o perfil Responsável pela organização, conforme a RN19.6. | P §6 · D | Essencial | Proposto |
 | **RF06** | **Coleta das respostas do 360°** | | | |
 | RF06.1 | Quando o ciclo for aberto, o sistema deve disponibilizar o questionário a cada participante. | P §6 · S | Essencial | Pendente (PV-05) |
 | RF06.2 | Quando o ciclo for aberto, o sistema deve informar a cada participante quem poderá consultar sua resposta e quem receberá a síntese. | P §6 · DOC | Essencial | Proposto |
@@ -150,10 +156,12 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF15.5 | O sistema deve sugerir prioridades de desenvolvimento ao administrador do ciclo, conforme a RN17. | S · D | Importante | Pendente (PV-10) |
 | RF15.6 | O sistema deve permitir que o administrador do ciclo altere a seleção e a ordem dos destaques sugeridos antes do compartilhamento. | S · D | Importante | Proposto |
 | **RF16** | **Agenda do feedback direto** | | | |
-| RF16.1 | O sistema deve permitir agendar uma conversa de feedback direto informando participantes, data e hora, conforme a RN20. | P §§4–5 · D | Importante | Proposto |
-| RF16.2 | O sistema deve permitir reagendar uma conversa de feedback direto, conforme a RN20. | D | Importante | Proposto |
-| RF16.3 | O sistema deve permitir cancelar o agendamento de uma conversa de feedback direto, conforme a RN20. | D | Importante | Proposto |
-| RF16.4 | O sistema deve mostrar a cada participante as conversas agendadas de que participa. | P §5 · D | Importante | Proposto |
+| RF16.1 | O sistema deve permitir que um gestor agende uma conversa de feedback direto com um liderado direto seu, informando data e hora, conforme a RN20. | P §§4–5 · D | Importante | Proposto |
+| RF16.2 | O sistema deve permitir que o responsável agende uma conversa de feedback direto com qualquer pessoa da sua organização, informando data e hora, conforme a RN20. | D | Importante | Proposto |
+| RF16.3 | O sistema deve recusar um agendamento quando quem agenda não é o responsável nem o gestor imediato de quem recebe o feedback. | D | Importante | Proposto |
+| RF16.4 | O sistema deve permitir que quem agendou a conversa a reagende, conforme a RN20. | D | Importante | Proposto |
+| RF16.5 | O sistema deve permitir que quem agendou a conversa cancele o agendamento, conforme a RN20. | D | Importante | Proposto |
+| RF16.6 | O sistema deve mostrar a cada participante as conversas agendadas de que participa. | P §5 · D | Importante | Proposto |
 | **RF17** | **Removido na versão 0.3.** O gestor passou a criar feedback direto para seus liderados diretos sem autorização (RN19.2), e o fluxo de solicitação e aprovação deixou de existir. O identificador não será reutilizado. | | | |
 | **RF18** | **Histórico da organização** | | | |
 | RF18.1 | O sistema deve permitir que o responsável consulte os feedbacks formais e informais da sua organização. | V §6 · D | Essencial | Proposto |
@@ -321,7 +329,7 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | **RN19** | **Quem cria feedback direto e ciclo 360°** | | | |
 | RN19.1 | O responsável pode criar feedback direto para qualquer pessoa da sua organização. | D | Essencial | Proposto |
 | RN19.2 | Um gestor pode criar feedback direto para seus liderados diretos sem solicitar autorização. | D | Essencial | Proposto |
-| RN19.3 | Um colaborador que é gestor só pode criar feedback direto para seus liderados diretos. | D | Essencial | Proposto |
+| RN19.3 | Fora do perfil Responsável, o feedback direto só vai de cima para baixo na hierarquia: quem cria é o gestor imediato de quem recebe. | D | Essencial | Proposto |
 | RN19.4 | Um colaborador sem liderados diretos não pode criar feedback direto. | D | Essencial | Proposto |
 | RN19.5 | Quem cria um feedback direto é quem dá o feedback. | D | Essencial | Proposto |
 | RN19.6 | Somente o responsável pode criar um ciclo 360°. | P §6 · D | Essencial | Proposto |

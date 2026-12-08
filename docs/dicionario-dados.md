@@ -103,7 +103,7 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | situacao | ENUM | Sim | EM_PREPARACAO, REGISTRADO, CANCELADO. |
 | id_origem | UUID | Sim | FK CONTA: quem deu o feedback. |
 | id_destinatario | UUID | Sim | FK CONTA: quem recebeu. Diferente da origem. |
-| id_registrador | UUID | Sim | FK CONTA: responsável ou gestor autorizado (RN19). |
+| id_registrador | UUID | Sim | FK CONTA: igual a `id_origem`, pois quem cria o feedback é quem o dá (RN19.5). Deve ser o gestor imediato de `id_destinatario` ou um responsável (RN19). |
 | id_solicitacao | UUID | Cond. | FK SOLICITACAO_AUTORIZACAO aprovada, única. Obrigatória para gestor sem autonomia. |
 | objetivo | TEXT | Cond. | Obrigatório no FORMAL. |
 | periodo_inicio, periodo_fim | DATE | Cond. | Obrigatórios no FORMAL; início ≤ fim. |
@@ -354,12 +354,12 @@ Termos da aplicação em ordem alfabética. Termos do processo, como feedback, o
 | Contribuição | Fato ou autoavaliação acrescentado por um participante à preparação do formal. | CONTRIBUICAO | — |
 | Destaque | Ponto forte ou prioridade selecionado na síntese. | DESTAQUE | — |
 | Executor e verificador | Papéis de uma ação: quem executa e quem confere o resultado. | `ACAO.id_executor`, `ACAO.id_verificador` | "Responsável pela ação", ambíguo. |
-| Gestor autorizado | Gestor com autonomia, ou com solicitação aprovada para aquele destinatário e modalidade. | CONTA, SOLICITACAO_AUTORIZACAO | — |
+| Gestor | Papel, e não perfil: conta com ao menos um liderado direto vigente, inclusive o responsável (RN18). | VINCULO_GESTAO | "Perfil gestor". |
 | Liderado imediato | Pessoa cujo vínculo de gestão vigente aponta para o gestor. | VINCULO_GESTAO | "Subordinado". |
 | Modo de avaliação | Forma de comparar o desempenho no 360°: apenas atual, referência única ou atual × desejado. | `CICLO_360.modo_avaliacao` | — |
 | Observação insuficiente | Indicação de que o participante não teve oportunidade de observar o comportamento. Conta como resposta, mas não gera nota. | `ITEM_RESPOSTA.sem_observacao` | "Não se aplica". |
 | Perspectiva | Grupo de relação de trabalho de um participante do 360°: autoavaliação, gestor, par, liderado ou outra. | `PARTICIPANTE_360.perspectiva` | "Papel", que tem outro sentido. |
-| Registrador | Quem grava um feedback direto: responsável ou gestor autorizado. Pode ser diferente de quem deu o feedback. | `FEEDBACK_DIRETO.id_registrador` | "Autor", ambíguo. |
+| Registrador | Quem grava um feedback direto. É sempre quem deu o feedback: o gestor imediato de quem recebe ou o responsável (RN19). | `FEEDBACK_DIRETO.id_registrador` | "Autor", ambíguo. |
 | Responsável pela organização | Perfil que administra a organização e conduz o 360°. | `CONTA.perfil = RESPONSAVEL` | "RH" como perfil; "responsável da organização". |
 | Síntese | Resultado agregado de um ciclo 360°, revisado antes do compartilhamento. | SINTESE_360 | "Relatório individual". |
 | Solicitação de autorização | Pedido do gestor sem autonomia para criar um feedback direto específico. | SOLICITACAO_AUTORIZACAO | — |
