@@ -6,6 +6,8 @@
 | Situação | Proposta. Os requisitos aguardam validação ([pauta](../validacao/pauta-validacao-stakeholder.md)). |
 | Requisitos | [Lista geral](../requisitos/lista-geral.md) e [especificação](../requisitos/especificacao-requisitos.md) |
 
+A matriz trabalha no nível do requisito pai (RF01, RN01, RNF01...). Os filhos, as fontes de cada filho e os pontos pendentes estão na [lista geral](../requisitos/lista-geral.md).
+
 A matriz liga cada requisito às suas fontes (rastreabilidade horizontal, para trás) e aos artefatos que o atendem (rastreabilidade vertical, para a frente): casos de uso, processo BPMN, componentes da arquitetura, entidades do MER e critérios de aceitação.
 
 ## 1. Fontes
@@ -114,5 +116,5 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 
 - Todos os RF têm ao menos um caso de uso e um critério de aceitação.
 - Todas as RN têm ao menos um caso de uso e uma restrição no MER ou no projeto.
-- Os pontos sem decisão estão na [pauta de validação](../validacao/pauta-validacao-stakeholder.md) (PV-01 a PV-09).
+- Os pontos sem decisão estão na [pauta de validação](../validacao/pauta-validacao-stakeholder.md) (PV-01 a PV-11).
 - A rastreabilidade da primeira etapa está no [registro congelado](../../primeira-etapa/docs/rastreabilidade/matriz-rastreabilidade.md).

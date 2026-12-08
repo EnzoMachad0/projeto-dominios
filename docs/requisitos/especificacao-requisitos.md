@@ -105,7 +105,7 @@ Os usuários são pessoas da organização que participam do processo de feedbac
 
 ### 3.2. Requisitos funcionais
 
-Os requisitos funcionais RF01 a RF18 e as regras de negócio RN01 a RN20 estão na [lista geral](lista-geral.md), com fonte, prioridade e situação. Os fluxos abaixo mostram como eles se combinam. Os passos detalhados, alternativas e exceções estão nos [casos de uso](../casos-de-uso/README.md).
+Os requisitos funcionais RF01 a RF18 e as regras de negócio RN01 a RN20 estão na [lista geral](lista-geral.md). Cada um é um requisito pai dividido em filhos singulares e verificáveis (RF01.1, RF01.2...), cada filho com fonte, prioridade e situação. Os fluxos abaixo mostram como eles se combinam. Os passos detalhados, alternativas e exceções estão nos [casos de uso](../casos-de-uso/README.md).
 
 #### 3.2.1. Feedback direto informal
 

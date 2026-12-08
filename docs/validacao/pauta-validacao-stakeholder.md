@@ -2,7 +2,7 @@
 
 Versão 0.1 — 8 de dezembro de 2026. Situação: **pauta preparada, reunião não realizada**.
 
-Atende à etapa 3.5 do [processo de requisitos](../PROCESSO_REQUISITOS.md) e à seção 4 da [especificação](../requisitos/especificacao-requisitos.md#4-validação). A validação deve registrar a versão do requisito avaliado, a evidência e a decisão do stakeholder. Os pontos PV-01 a PV-09 são citados nos casos de uso, nos modelos e na pesquisa documental.
+Atende à etapa 3.5 do [processo de requisitos](../PROCESSO_REQUISITOS.md) e à seção 4 da [especificação](../requisitos/especificacao-requisitos.md#4-validação). A validação deve registrar a versão do requisito avaliado, a evidência e a decisão do stakeholder. Os pontos PV-01 a PV-11 são citados nos casos de uso, nos modelos e na pesquisa documental.
 
 ## Objetivo
 
@@ -27,6 +27,8 @@ Confirmar com o stakeholder o processo de feedback da [definição da #61](../mo
 | PV-07 | Autenticação multifator para responsáveis e metas de recuperação (perda máxima e tempo de restauração) são exigidas? | Lacunas A02 e A05 da arquitetura | RF01 · RNF05, RNF06 |
 | PV-08 | Os requisitos de LGPD levantados na pesquisa documental e ausentes da lista geral devem entrar? Por exemplo: aviso de privacidade, canal do encarregado, requisições de titulares, retenção e anonimização, exportação de dados e uso em celular. | [Pesquisa documental](../levantamento/pesquisa-documental.md#5-requisitos-candidatos) | Candidatos marcados como "não incorporado" |
 | PV-09 | A resposta ao 360° pode ser salva como rascunho antes do envio final? | [CU-05](../casos-de-uso/CU-05-responder-ao-360.md) | RF06 · RN06 |
+| PV-10 | Quantas perguntas o sistema sugere como pontos fortes e como prioridades de desenvolvimento? Nenhuma fonte define a quantidade. | [Lista geral](../requisitos/lista-geral.md), RN17 | RF15.4, RF15.5 · RN17.1 a RN17.3 |
+| PV-11 | Além da pessoa avaliada, quem pode receber a síntese do 360°? Por exemplo, o gestor imediato da pessoa avaliada. | [Lista geral](../requisitos/lista-geral.md), RN08 | RF07.6 · RN08 |
 
 ## Roteiro
 
@@ -35,7 +37,7 @@ Confirmar com o stakeholder o processo de feedback da [definição da #61](../mo
 | 1 | Abertura | 3 min | Objetivo da reunião e forma de registro | — |
 | 2 | Processo de feedback | 10 min | Os fluxos informal, formal, 360° e plano de ação dos BPMN correspondem ao esperado? | PV-02, PV-04 |
 | 3 | Quem registra o feedback direto | 8 min | Autonomia do gestor, aprovação e registro pelo colaborador | PV-01, PV-02, PV-03 |
-| 4 | 360° | 10 min | Escala, modos de comparação, mínimo de três notas válidas, revisão e compartilhamento da síntese; rascunho da resposta | PV-09 |
+| 4 | 360° | 10 min | Escala, modos de comparação, mínimo de três notas válidas, destaques sugeridos, destinatários da síntese; rascunho da resposta | PV-09, PV-10, PV-11 |
 | 5 | Notificações e implantação | 6 min | E-mail, cadastro da organização, segurança e recuperação | PV-05, PV-06, PV-07 |
 | 6 | Privacidade | 8 min | Requisitos de LGPD da pesquisa documental | PV-08 |
 | 7 | Encerramento | 5 min | Ler o que foi decidido e confirmar | — |
@@ -55,6 +57,8 @@ Preencher durante a reunião. Só marcar como **Validado** o que o stakeholder c
 | PV-07 | | | Sim / Não / Parcial |
 | PV-08 | | | Sim / Não / Parcial |
 | PV-09 | | | Sim / Não / Parcial |
+| PV-10 | | | Sim / Não / Parcial |
+| PV-11 | | | Sim / Não / Parcial |
 
 ## Depois da reunião
 

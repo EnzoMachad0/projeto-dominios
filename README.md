@@ -31,7 +31,7 @@ Os identificadores se repetem nas duas pastas com significados diferentes: RF01 
 | [Modelo de domínio e MER](docs/modelos/dominio/README.md) e [dicionário de dados](docs/dicionario-dados.md) | Conceitos, entidades, restrições e glossário. |
 | [Arquitetura C4](docs/modelos/arquitetura/README.md) e [modelo de projeto](docs/modelos/projeto/README.md) | Containers, componentes, decisões, estados, sequências, classes e [padrões de projeto](docs/modelos/projeto/padroes-de-projeto.md). |
 | [Matriz de rastreabilidade](docs/rastreabilidade/matriz-rastreabilidade.md) | Fontes, requisitos e artefatos. |
-| [Pauta de validação](docs/validacao/pauta-validacao-stakeholder.md) | Pontos PV-01 a PV-09 a decidir com o stakeholder. |
+| [Pauta de validação](docs/validacao/pauta-validacao-stakeholder.md) | Pontos PV-01 a PV-11 a decidir com o stakeholder. |
 | [Auditoria ISO](docs/auditoria/auditoria-conformidade-iso.md) | Achados AA01 a AA11 sobre a documentação vigente. |
 | [Protótipo](docs/prototipos/README.md) | Inventário das telas a produzir. |
 
