@@ -1,55 +1,62 @@
 # Pauta de validação com o stakeholder
 
-**Primeira etapa.** Esta pauta integra a documentação original.
+Versão 0.1 — 8 de dezembro de 2026. Situação: **pauta preparada, reunião não realizada**.
 
-Os códigos de entrevista E01 e E02, quando usados neste documento, identificam os registros da primeira etapa, que foram retirados da árvore atual.
-
-Atende à issue #25 e à etapa 3.5 do [processo de requisitos](../PROCESSO_REQUISITOS.md). Autoria: Luiz Augusto Vaz. Situação: **pauta não utilizada**. A validação ocorreu nas entrevistas E01 e E02, conforme registro da equipe em 23/11/2026; as decisões estão na [lista geral](../requisitos/lista-geral.md) (versão 0.3, seção 7) e no registro da E02.
+Atende à etapa 3.5 do [processo de requisitos](../PROCESSO_REQUISITOS.md) e à seção 4 da [especificação](../requisitos/especificacao-requisitos.md#4-validação). A validação deve registrar a versão do requisito avaliado, a evidência e a decisão do stakeholder. Os pontos PV-01 a PV-09 são citados nos casos de uso, nos modelos e na pesquisa documental.
 
 ## Objetivo
 
-Confirmar com o responsável pelo negócio o escopo da primeira versão, as prioridades e as decisões pendentes, e registrar o que for validado. Duração sugerida: 45 minutos.
+Confirmar com o stakeholder o processo de feedback da [definição da #61](../modelos/processo/definicao-processo-feedback.md), os [requisitos](../requisitos/lista-geral.md) e as decisões pendentes, e registrar o que for validado. Duração sugerida: 50 minutos.
 
 ## Antes da reunião
 
-- Enviar ao stakeholder, com antecedência, o [documento de visão](../visao.md) e os diagramas do [processo de negócio](../modelos/processo/README.md).
+- Enviar com antecedência a [visão](../visao.md), os [BPMN do processo](../modelos/processo/README.md) e a [lista de requisitos](../requisitos/lista-geral.md).
 - Definir quem conduz e quem registra. O registrador anota as respostas com as palavras do stakeholder.
-- Levar a [lista geral](../requisitos/lista-geral.md) aberta, para atualizar a coluna "Situação" depois.
-- Pedir autorização para gravar, se houver gravação, como nas entrevistas.
+- Levar os [critérios de aceitação](../requisitos/especificacao-requisitos.md#36-critérios-de-aceitação) para conferir com exemplos.
+
+## Pontos de validação
+
+| ID | Ponto | Origem | Itens afetados |
+| --- | --- | --- | --- |
+| PV-01 | Uma aprovação concedida ao gestor expira se não for utilizada? Em quanto tempo? | [CU-FB03](../casos-de-uso/CU-FB03-solicitar-e-decidir-autorizacao.md) | RF-FB17 · RN-FB19 |
+| PV-02 | O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início do BPMN? O gestor também precisa de autonomia ou aprovação para registrar um informal dado ao liderado? | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF-FB02 a RF-FB04 · RN-FB19 |
+| PV-03 | O colaborador pode registrar sozinho um feedback informal que deu ou recebeu? Hoje o registro depende do responsável ou do gestor autorizado. | [CU-FB01](../casos-de-uso/CU-FB01-registrar-feedback-informal.md) | RF-FB02 · RN-FB19 |
+| PV-04 | No 360°, a conversa de devolutiva deve ter uma etapa própria do condutor, além do registro? | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF-FB08 |
+| PV-05 | Convidados do 360° e responsáveis por ações recebem convites e lembretes por e-mail, ou basta mostrar as pendências na aplicação? | Lacuna A01 da [arquitetura](../modelos/arquitetura/README.md#7-lacunas-e-pontos-a-confirmar) | RF-FB06, RF-FB11 |
+| PV-06 | Quem cadastra a organização e seu responsável inicial? | Lacuna A07 da arquitetura | RF-FB01 · RN-FB01 |
+| PV-07 | Autenticação multifator para responsáveis e metas de recuperação (perda máxima e tempo de restauração) continuam exigidas? | Lacunas A02 e A05 da arquitetura | RF-FB01 · RNF-FB05, RNF-FB06 |
+| PV-08 | Os requisitos de LGPD consolidados na primeira etapa e ausentes da lista atual devem voltar? Por exemplo: aviso de privacidade, canal do encarregado, requisições de titulares, retenção e anonimização, exportação de dados e uso em celular. | [Pesquisa documental](../levantamento/pesquisa-documental.md#5-requisitos-candidatos) | Candidatos marcados como "não incorporado" |
+| PV-09 | A resposta ao 360° pode ser salva como rascunho antes do envio final? | [CU-FB05](../casos-de-uso/CU-FB05-responder-ao-360.md) | RF-FB06 · RN-FB06 |
 
 ## Roteiro
 
-| # | Tema | Tempo | O que perguntar | Itens afetados |
+| # | Tema | Tempo | O que perguntar | Pontos |
 | --- | --- | --- | --- | --- |
-| 1 | Abertura | 3 min | Objetivo da reunião e como as respostas serão registradas | — |
-| 2 | Processo atual | 7 min | O processo atual do BPMN corresponde ao que acontece? As dores D1 a D6 são as principais? | BPMN, visão 2.1 |
-| 3 | Escopo das modalidades | 8 min | A primeira versão deve ter coleta recíproca, 360°, autoavaliação e feedback informal? | RF10, RF17, RF20, RF22, RN15 |
-| 4 | Liberação dos resultados (PV03, PV04) | 7 min | Quem vê o quê, e quando, em cada modalidade? A reciprocidade obriga os dois a responder? | RN09, RN15 |
-| 5 | Anonimato (C02) | 5 min | As avaliações devem ser identificadas ou anônimas? Em quais modalidades? | RN-DOC-02, RN-DOC-03, RNF16 |
-| 6 | Retenção de dados (C01, PV05) | 5 min | Nada é excluído, ou os dados devem ser anonimizados ao fim de um prazo? Qual prazo? | RN12, RF-DOC-07, RF-DOC-08 |
-| 7 | Plano de ação | 5 min | Quem cria, quem acompanha, com que frequência há verificação? | RF18, RN13, RN14 |
-| 8 | Prioridades | 3 min | Os itens marcados como Essenciais são mesmo essenciais? | Lista geral, seções 3 a 5 |
-| 9 | Encerramento | 2 min | Ler em voz alta o que foi decidido e confirmar | — |
+| 1 | Abertura | 3 min | Objetivo da reunião e forma de registro | — |
+| 2 | Processo de feedback | 10 min | Os fluxos informal, formal, 360° e plano de ação dos BPMN correspondem ao esperado? | PV-02, PV-04 |
+| 3 | Quem registra o feedback direto | 8 min | Autonomia do gestor, aprovação e registro pelo colaborador | PV-01, PV-02, PV-03 |
+| 4 | 360° | 10 min | Escala, modos de comparação, mínimo de três notas válidas, revisão e compartilhamento da síntese; rascunho da resposta | PV-09 |
+| 5 | Notificações e implantação | 6 min | E-mail, cadastro da organização, segurança e recuperação | PV-05, PV-06, PV-07 |
+| 6 | Privacidade | 8 min | Requisitos de LGPD da primeira etapa | PV-08 |
+| 7 | Encerramento | 5 min | Ler o que foi decidido e confirmar | — |
 
 ## Registro das respostas
 
 Preencher durante a reunião. Só marcar como **Validado** o que o stakeholder confirmar explicitamente.
 
-| # | Pergunta | Resposta do stakeholder | Decisão | Validado? |
-| --- | --- | --- | --- | --- |
-| 2 | Processo atual e dores | | | Sim / Não / Parcial |
-| 3 | Modalidades na primeira versão | | | Sim / Não / Parcial |
-| 4 | Liberação dos resultados | | | Sim / Não / Parcial |
-| 5 | Anonimato | | | Sim / Não / Parcial |
-| 6 | Retenção de dados | | | Sim / Não / Parcial |
-| 7 | Plano de ação | | | Sim / Não / Parcial |
-| 8 | Prioridades | | | Sim / Não / Parcial |
-
-Dados da reunião: data, duração, forma (presencial ou videochamada), participantes da equipe e função genérica do stakeholder. Nome e contato ficam no registro restrito, como nas entrevistas.
+| Ponto | Resposta do stakeholder | Decisão | Validado? |
+| --- | --- | --- | --- |
+| PV-01 | | | Sim / Não / Parcial |
+| PV-02 | | | Sim / Não / Parcial |
+| PV-03 | | | Sim / Não / Parcial |
+| PV-04 | | | Sim / Não / Parcial |
+| PV-05 | | | Sim / Não / Parcial |
+| PV-06 | | | Sim / Não / Parcial |
+| PV-07 | | | Sim / Não / Parcial |
+| PV-08 | | | Sim / Não / Parcial |
+| PV-09 | | | Sim / Não / Parcial |
 
 ## Depois da reunião
 
-1. Atualizar a coluna "Situação" da [lista geral](../requisitos/lista-geral.md) e da [matriz](../rastreabilidade/matriz-rastreabilidade.md) com o que foi validado.
-2. Resolver ou registrar de novo os conflitos C01 e C02 e as pendências PV03, PV04 e PV05.
-3. Ajustar o BPMN, a visão e a especificação conforme as respostas.
-4. Abrir um PR com as mudanças, citando este registro como fonte.
+- Atualizar a [lista geral](../requisitos/lista-geral.md) e os casos de uso afetados.
+- Registrar a decisão de cada ponto nesta pauta e na [matriz de rastreabilidade](../rastreabilidade/matriz-rastreabilidade.md).
