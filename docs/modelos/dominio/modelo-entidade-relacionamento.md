@@ -38,6 +38,7 @@ Fonte: [mer-plano-auditoria.mmd](mer-plano-auditoria.mmd). EVIDENCIA aparece res
 | --- | --- | --- | --- |
 | ORGANIZACAO | Organização usuária e prazo de retenção | Organização; Privacidade | RN01 · RF19 |
 | CONTA | Pessoa, perfil, cargo, situação e aviso de privacidade | Organização; Privacidade | RF01, RF19 |
+| CREDENCIAL, RECUPERACAO_ACESSO | *Hash* da senha e *tokens* de recuperação (AD11) | Autenticação | RF01 · RNF06 |
 | CARGO | Cargos da organização | Organização | RF01, RF12 |
 | VINCULO_GESTAO | A quem cada pessoa se reporta, com vigência | Organização | RF01 · RN18 |
 | PERGUNTA_PADRAO | Perguntas por cargo para o formal | Roteiros e questionários | RF12 · RN12 |
@@ -62,6 +63,8 @@ Fonte: [mer-plano-auditoria.mmd](mer-plano-auditoria.mmd). EVIDENCIA aparece res
 ### Organização e acesso
 
 - `CONTA.email` é único. `CONTA.perfil` ∈ {RESPONSAVEL, COLABORADOR}. Não há perfil de gestor: é gestor quem aparece como `id_gestor` em um VINCULO_GESTAO vigente (RN18).
+- Conta anônima (`anonima` verdadeiro): sem e-mail, sem cargo, sem credencial e sem vínculo de gestão. É criada só pela anonimização (AD10).
+- CREDENCIAL: no máximo uma por conta. RECUPERACAO_ACESSO: o *token* vale uma vez e até `expira_em`.
 - `CONTA.id_cargo`, quando informado, aponta para um cargo da mesma organização.
 - VINCULO_GESTAO: liderado e gestor são contas distintas da mesma organização. Cada liderado tem no máximo um vínculo vigente (`fim` nulo). A hierarquia vigente não forma ciclos (RN18).
 
@@ -99,5 +102,5 @@ Fonte: [mer-plano-auditoria.mmd](mer-plano-auditoria.mmd). EVIDENCIA aparece res
 
 - O vínculo entre RESPOSTA_360 e a conta passa por PARTICIPANTE_360. Ele só é lido pelo componente Respostas 360°, para impedir um segundo envio e mostrar a resposta ao autor. A síntese lê apenas agregados (AD06, lacuna A04 da arquitetura).
 - Nenhuma entidade é excluída no uso operacional. Contas são desativadas, ciclos e agendamentos são cancelados, e correções viram COMPLEMENTO (RN06, RN10, RN20).
-- Registros cujo prazo de retenção venceu são anonimizados, não excluídos: as referências a contas viram códigos e `anonimizado_em` é preenchido (RN21).
+- Registros cujo prazo de retenção venceu são anonimizados, não excluídos: as referências a contas passam para contas anônimas substitutas, uma por pessoa e por registro, os textos livres viram um aviso de remoção e `anonimizado_em` é preenchido. As chaves estrangeiras continuam válidas (RN21, AD10).
 - EVENTO_AUDITORIA é somente inclusão e não guarda conteúdo de feedbacks, respostas ou exemplos (RNF06, AD03, AD04).

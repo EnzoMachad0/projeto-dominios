@@ -20,7 +20,9 @@ sequenceDiagram
     RepR-->>UoW: notas
     UoW->>Calc: gerar(ciclo, notas)
     Calc->>Calc: média das notas válidas por pergunta e perspectiva
-    Calc->>Calc: omitir resultados com menos de 3 notas válidas (RN07)
+    Calc->>Calc: par, liderado e outra com menos de 3 notas válidas vão para o grupo OUTROS (RN07.3, RN07.4)
+    Calc->>Calc: omitir OUTROS abaixo de 3 notas válidas (RN07.5)
+    Calc->>Calc: notas do gestor identificadas, sem mínimo (RN07.7)
     Calc->>Calc: nota da competência = média das médias publicáveis (RN16)
     Calc->>Mod: diferenca(resultado) conforme o modo do ciclo (RN15)
     Mod-->>Calc: diferença ou nada (APENAS_ATUAL)

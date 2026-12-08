@@ -10,7 +10,7 @@ Este documento detalha os requisitos da aplicação web de feedback: o contexto 
 
 ### 1.2. Escopo
 
-A aplicação web apoia o registro e o acompanhamento de feedbacks diretos e conduz a coleta de respostas do 360°. O pedido de feedback direto e a conversa acontecem entre as pessoas. A solicitação de autorização para um gestor criar um registro é uma operação administrativa do sistema.
+A aplicação web apoia o registro e o acompanhamento de feedbacks diretos e conduz a coleta de respostas do 360°. O pedido de feedback direto e a conversa acontecem entre as pessoas. O sistema registra a conversa e define, pela hierarquia, quem pode criar cada registro, sem etapa de autorização.
 
 O objetivo é permitir que a organização recupere feedbacks anteriores, prepare conversas com evidências, ouça diferentes perspectivas sem expor a autoria das respostas do 360° e verifique se as ações acordadas deram resultado ([visão](../visao.md), seção 2).
 
@@ -76,7 +76,7 @@ Os usuários são pessoas da organização que participam do processo de feedbac
 
 - **Plataforma:** aplicação web para as versões estáveis do Chrome e do Firefox, sem aplicativo móvel (RNF03). O uso em celular depende do PV-08.
 - **Segurança:** comunicação por HTTPS e autorização verificada no servidor em cada operação (RNF06).
-- **Privacidade:** tratamento de dados pessoais conforme a LGPD. A resposta individual do 360° é privada, e a síntese só é exibida com ao menos três notas válidas por critério e perspectiva (RN05, RN07).
+- **Privacidade:** tratamento de dados pessoais conforme a LGPD. A resposta individual do 360° é privada, e, na síntese, as perspectivas de par, liderado e outra só aparecem com ao menos três notas válidas por pergunta. Abaixo disso, as notas vão para o grupo "outros" ou são omitidas, e as notas do gestor aparecem identificadas (RN05, RN07).
 - **Separação entre organizações:** nenhum dado é consultado fora da organização a que pertence (RN01).
 - **Tecnologia:** linguagem, framework e hospedagem ainda não foram definidos ([decisão AD05 da arquitetura](../modelos/arquitetura/README.md#6-decisões-arquiteturais-propostas)).
 

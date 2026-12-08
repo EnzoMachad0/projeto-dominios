@@ -91,6 +91,7 @@ flowchart TB
         WEB["<b>Aplicação web</b><br/>[Container: interface no navegador<br/>— tecnologia a definir]<br/><br/>Telas em português, operáveis por teclado,<br/>com foco visível e erros que indicam<br/>o que corrigir sem perder o preenchido"]
         API["<b>API da aplicação</b><br/>[Container: servidor de aplicação<br/>— tecnologia a definir]<br/><br/>Regras de negócio; autorização no servidor<br/>por organização, perfil, vínculo de gestão<br/>e participação; transações; síntese do 360°"]
         DB[("<b>Banco de dados</b><br/>[Container: banco relacional]<br/><br/>Organizações, contas, feedbacks, ciclos 360°,<br/>respostas, sínteses, planos e auditoria;<br/>correções sem sobrescrever o original")]
+        JOB["<b>Tarefas agendadas</b><br/>[Container: processo em segundo plano<br/>— tecnologia a definir]<br/><br/>Encerra ciclos com prazo vencido e<br/>anonimiza registros com retenção vencida"]
         LOG["<b>Logs técnicos</b><br/>[Container: armazenamento de logs]<br/><br/>Erros e operação, sem conteúdo<br/>de feedbacks nem de respostas"]
     end
 
@@ -102,6 +103,7 @@ flowchart TB
     WEB -- "Chama operações<br/>[JSON/HTTPS]" --> API
     API -- "Lê e grava em transação<br/>[SQL]" --> DB
     API -- "Registra eventos técnicos" --> LOG
+    JOB -- "Executa os mesmos serviços de domínio<br/>em transação [SQL]" --> DB
     DB -- "Cópia periódica" --> BKP
     API -- "Envia recuperação de acesso" --> EMAIL
     API -. "Valida identidade [OIDC]" .-> IDP
@@ -112,7 +114,7 @@ flowchart TB
     classDef optional fill:#999999,stroke:#6b6b6b,color:#ffffff,stroke-dasharray:5 5
     classDef infra fill:#999999,stroke:#6b6b6b,color:#ffffff
     class USERS person
-    class WEB,API,DB,LOG container
+    class WEB,API,DB,LOG,JOB container
     class EMAIL external
     class IDP optional
     class BKP infra
@@ -122,10 +124,11 @@ flowchart TB
 | Container | Responsabilidade | Não faz | Rastreabilidade |
 | --- | --- | --- | --- |
 | Aplicação web | Apresenta as telas; informa quem verá cada registro; indica o campo e o que corrigir quando há erro. | Não decide permissões nem calcula a síntese. | RNF03, RNF04 |
-| API da aplicação | Executa todas as regras de negócio e verifica a autorização em cada requisição. | Não guarda estado de sessão que impeça mais de uma instância (proposta). | RF01 a RF18; RN01 a RN20; RNF05, RNF06 |
+| API da aplicação | Executa todas as regras de negócio e verifica a autorização em cada requisição. | Não guarda estado de sessão que impeça mais de uma instância (proposta). | RF01 a RF19; RN01 a RN22; RNF05, RNF06 |
 | Banco de dados | Persiste os dados de cada organização e os eventos de auditoria. Desativa contas e cancela ciclos e agendamentos em vez de excluí-los. | Não é acessado diretamente pela aplicação web nem por usuários. | RN06, RN10, RN20; RNF05 |
+| Tarefas agendadas | Encerra os ciclos cujo prazo venceu e anonimiza os registros cujo prazo de retenção venceu, usando os mesmos serviços de domínio da API. | Não atende usuários nem decide permissões. | RN06, RN21; RF19.7; AD09 |
 | Logs técnicos | Guarda erros e métricas de operação. | Não registra o conteúdo de feedbacks, respostas, exemplos nem comentários. | RNF06 |
-| Backup | Cópia periódica em local separado, com restauração do histórico, das respostas e dos planos testada. | Não é réplica em tempo real. | RNF05; lacuna A05 |
+| Backup | Cópia periódica em local separado, com restauração do histórico, das respostas e dos planos testada. Depois de uma restauração, a anonimização é reexecutada antes de liberar o acesso (AD10). | Não é réplica em tempo real. | RNF05, RN21; lacuna A05 |
 
 ## 5. Nível 3 — Componentes da API
 
@@ -209,17 +212,21 @@ Registradas no formato curto de *Architecture Decision Record*. Todas estão **p
 | AD06 | As respostas individuais do 360° ficam em um componente próprio. A Síntese lê apenas valores agregados, e nenhuma consulta de outra pessoa retorna uma resposta individual. | A resposta é privada até para o responsável (RN05). Isolar o acesso reduz o risco de vazamento por uma consulta nova. | Guardar as respostas junto do ciclo e confiar só em filtros nas consultas. | RN05, RN07, RN08; RNF06, RNF09 |
 | AD07 | Todo registro guarda a organização a que pertence, e a Política de acesso a verifica em cada operação. | Os dados de organizações diferentes não podem se misturar (RN01). Um banco compartilhado é suficiente para o volume previsto. | Um banco por organização: mais caro de operar, sem exigência nos requisitos. | RN01; RNF06 |
 | AD08 | Abrir um ciclo 360° ou preparar uma conversa formal copia as perguntas em uso; os modelos continuam editáveis. | Alterações no catálogo valem só para novas preparações e novos ciclos. | Referenciar o modelo vivo e controlar versões por data. | RN12, RN13; RNF08 |
+| AD09 | O encerramento por prazo e a anonimização rodam num processo de tarefas agendadas, com o mesmo código de domínio da API e o mesmo banco. A API também recusa envios depois de `encerra_em`, mesmo que a tarefa atrase. | Nenhum usuário dispara essas operações, e as regras não podem ficar duplicadas. | Encerrar o ciclo só quando alguém o acessar: não resolve a anonimização e deixa a síntese pendente. | RN06, RN21; RF19.7 |
+| AD10 | Na anonimização, as referências a contas do registro passam para contas substitutas anônimas, uma por pessoa e por registro, e os textos livres são trocados por um aviso de remoção. Eventos de auditoria mantêm só metadados e não são anonimizados. Depois de restaurar um backup, a anonimização é reexecutada. | Preserva as chaves estrangeiras e os agregados sem permitir ligar dois registros anonimizados à mesma pessoa. Textos livres podem citar nomes. | Trocar as chaves por códigos soltos: quebraria a integridade e obrigaria a tornar opcionais dezenas de colunas. | RF19.7; RN21.3, RN21.4; RNF06.7 |
+| AD11 | A autenticação é própria, com senha guardada só como *hash* e recuperação por *token* de uso único enviado por e-mail. O provedor de identidade fica como alternativa futura. | Atende ao RF01 sem depender de sistema externo. | Exigir provedor externo: depende de cada organização ter um. | RF01; RNF06 |
+| AD12 | A organização e seu primeiro responsável são cadastrados na implantação, por um comando administrativo fora da aplicação web. Depois disso, o responsável cadastra as demais contas (CU-09). | Nenhum requisito pede autosserviço de cadastro, e um perfil acima das organizações ampliaria o risco de acesso cruzado. | Perfil de administrador da plataforma dentro da aplicação. | RN01; RNF06 |
 
 ## 7. Lacunas e pontos a confirmar
 
 | ID | Ponto | Encaminhamento |
 | --- | --- | --- |
 | A01 | O RF01 pede recuperação de acesso, o que exige um canal como o e-mail. Nenhum requisito pede convite ou lembrete por e-mail para o 360° ou para ações vencidas; o RF11 só pede mostrar as pendências na aplicação. | Resolvido pela equipe em 08/12/2026 com a RN22.1: avisos só na aplicação, e-mail só para recuperação. Confirmar no PV-05. |
-| A02 | Autenticação própria ou provedor de identidade externo. Nenhum requisito pede segundo fator de autenticação (PV-07). | Decidir junto com a tecnologia. |
+| A02 | Autenticação própria ou provedor de identidade externo. Nenhum requisito pede segundo fator de autenticação (PV-07). | Proposta da equipe em 08/12/2026 (AD11): autenticação própria. O segundo fator segue no PV-07. |
 | A03 | Integração com sistemas de RH. | Nenhum requisito a pede; fora dos diagramas. |
 | A04 | Como guardar o vínculo entre a resposta do 360° e seu autor. Ele é necessário para impedir um segundo envio e para o autor consultar a própria resposta, mas não pode ser exposto a outros perfis. | Detalhar no modelo de dados (AD06). |
 | A05 | O RNF05 pede restauração demonstrada, sem meta de perda máxima nem de tempo de restauração. | Confirmar com o stakeholder se há metas, por exemplo 24 h de perda máxima e 4 h de restauração. |
-| A06 | A RN01 diz que a organização indica um responsável inicial, mas nenhum requisito descreve quem cadastra a organização no sistema. | Confirmar se o cadastro é feito fora da aplicação ou por um perfil administrativo. |
+| A06 | A RN01 diz que a organização indica um responsável inicial, mas nenhum requisito descreve quem cadastra a organização no sistema. | Proposta da equipe em 08/12/2026 (AD12): cadastro na implantação, fora da aplicação. Confirmar no PV-06. |
 
 ## 8. Arquivos
 

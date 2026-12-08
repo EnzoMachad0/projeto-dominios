@@ -1,6 +1,6 @@
 # Padrões de projeto
 
-Versão 0.1 — 8 de dezembro de 2026. Situação: **proposta para revisão da equipe**.
+Versão 0.2 — 8 de dezembro de 2026. Situação: **proposta para revisão da equipe**.
 
 Este documento diz quais padrões de projeto o sistema adota e por quê, sempre a partir de um requisito. Os padrões aparecem nos [diagramas de classes e de sequência](README.md) e se encaixam nos componentes da [visão arquitetural C4](../arquitetura/README.md). Como a tecnologia ainda não foi escolhida, os padrões são descritos de forma independente de linguagem.
 
@@ -21,8 +21,8 @@ Este documento diz quais padrões de projeto o sistema adota e por quê, sempre 
 | Padrão | Onde | Motivo | Requisitos |
 | --- | --- | --- | --- |
 | Strategy | `EstrategiaDeComparacao` com `ApenasAtual`, `ReferenciaUnica` e `AtualDesejado` | Cada modo do 360° calcula a diferença de um jeito e é escolhido por ciclo. | RF14, RN15 |
-| State (por enumeração com guardas) | Transições de FeedbackDireto, SolicitacaoAutorizacao, Ciclo360, Sintese360 e Acao | As operações permitidas dependem da situação. Os diagramas de estado documentam as guardas. Classes de estado separadas seriam excessivas para o número de estados. | RN06, RN08, RN11, RN19 |
-| Template Method | `CalculadoraDeSintese.gerar`: agregar, omitir, calcular competência, comparar, sugerir destaques | A ordem dos passos é fixa e só a comparação varia. | RN07, RN15 a RN17 |
+| State (por enumeração com guardas) | Transições de FeedbackDireto, Ciclo360, Sintese360 e Acao | As operações permitidas dependem da situação. Os diagramas de estado documentam as guardas. Classes de estado separadas seriam excessivas para o número de estados. | RN03, RN06, RN08, RN11 |
+| Template Method | `CalculadoraDeSintese.gerar`: agregar, reunir no grupo "outros" as perspectivas abaixo do mínimo, omitir, calcular competência, comparar, sugerir destaques | A ordem dos passos é fixa e só a comparação varia. | RN07, RN15 a RN17 |
 | Prototype (cópia) | Abertura do ciclo e preparação formal copiam as perguntas | As versões em uso ficam fixas e os modelos continuam editáveis. | RN12, RN13; AD08 |
 
 ## 3. Arquiteturais e de persistência
@@ -40,11 +40,11 @@ Este documento diz quais padrões de projeto o sistema adota e por quê, sempre 
 
 | Padrão | Motivo da não adoção |
 | --- | --- |
-| Observer ou eventos de domínio assíncronos | O encerramento ao último envio cabe na mesma transação. Notificações por e-mail ainda não têm requisito (PV-05). |
+| Observer ou eventos de domínio assíncronos | O encerramento ao último envio cabe na mesma transação. Os avisos ficam só na aplicação, sem envio de e-mail (RN22.1). |
 | Microsserviços | Exigiriam transações distribuídas sem ganho para o volume previsto (AD01). |
 | Classes de estado (State com polimorfismo) | Os ciclos de vida têm poucos estados. Enumerações com guardas são suficientes e mais simples de testar. |
 
 ## 5. Pontos que dependem de decisão
 
-- Agendador para o encerramento por prazo, dependente da tecnologia (AD05).
+- Tecnologia do processo de tarefas agendadas que executa o encerramento por prazo e a anonimização (AD09).
 - Armazenamento do vínculo entre resposta e autor (lacuna A04 da arquitetura).

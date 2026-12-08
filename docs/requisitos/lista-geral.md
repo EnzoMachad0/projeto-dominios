@@ -355,6 +355,7 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | RN21.1 | A consulta e a exportação dos próprios dados não incluem respostas 360° de outras pessoas nem a identidade de quem respondeu. | DOC | Essencial | Proposto |
 | RN21.2 | O prazo de retenção conta a partir da data do registro do feedback ou do encerramento do ciclo 360°. | DOC · D | Essencial | Proposto |
 | RN21.3 | A anonimização substitui a identificação das pessoas por um código sem relação com elas e preserva os resultados agregados. | DOC · D | Essencial | Proposto |
+| RN21.4 | Na anonimização, os textos livres do registro são substituídos por um aviso de remoção, porque podem citar pessoas. | DOC · D | Essencial | Proposto |
 | **RN22** | **Avisos** | | | |
 | RN22.1 | O sistema avisa sobre pendências apenas na própria aplicação. O e-mail é usado somente para a recuperação de acesso. | D | Essencial | Proposto |
 

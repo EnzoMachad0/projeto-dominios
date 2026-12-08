@@ -36,7 +36,7 @@ npx -p @mermaid-js/mermaid-cli mmdc -i mer-ciclo-360.mmd -o exportacoes/mer-cicl
 
 | Conceito (domínio) | Entidades (MER) | Requisitos | Casos de uso |
 | --- | --- | --- | --- |
-| Organização, Conta, Cargo, Vínculo de gestão | ORGANIZACAO, CONTA, CARGO, VINCULO_GESTAO | RF01 · RN01, RN18 | CU-09, CU-13 |
+| Organização, Conta, Cargo, Vínculo de gestão | ORGANIZACAO, CONTA, CREDENCIAL, RECUPERACAO_ACESSO, CARGO, VINCULO_GESTAO | RF01 · RN01, RN18 | CU-09, CU-13 |
 | Prazo de retenção, Anonimização | `ORGANIZACAO.prazo_retencao_meses`, `CONTA.aviso_privacidade_visto_em`, `anonimizado_em` | RF19 · RN21 | CU-14 |
 | Pergunta padrão | PERGUNTA_PADRAO | RF12 · RN12 | CU-10, CU-02 |
 | Modelo de questionário, Competência, Pergunta 360° | MODELO_QUESTIONARIO, COMPETENCIA, PERGUNTA_MODELO, PERGUNTA_CICLO | RF13 · RN13 | CU-10, CU-04 |

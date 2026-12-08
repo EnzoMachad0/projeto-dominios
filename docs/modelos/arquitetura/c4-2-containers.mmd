@@ -8,6 +8,7 @@ flowchart TB
         WEB["<b>Aplicação web</b><br/>[Container: interface no navegador<br/>— tecnologia a definir]<br/><br/>Telas em português, operáveis por teclado,<br/>com foco visível e erros que indicam<br/>o que corrigir sem perder o preenchido"]
         API["<b>API da aplicação</b><br/>[Container: servidor de aplicação<br/>— tecnologia a definir]<br/><br/>Regras de negócio; autorização no servidor<br/>por organização, perfil, vínculo de gestão<br/>e participação; transações; síntese do 360°"]
         DB[("<b>Banco de dados</b><br/>[Container: banco relacional]<br/><br/>Organizações, contas, feedbacks, ciclos 360°,<br/>respostas, sínteses, planos e auditoria;<br/>correções sem sobrescrever o original")]
+        JOB["<b>Tarefas agendadas</b><br/>[Container: processo em segundo plano<br/>— tecnologia a definir]<br/><br/>Encerra ciclos com prazo vencido e<br/>anonimiza registros com retenção vencida"]
         LOG["<b>Logs técnicos</b><br/>[Container: armazenamento de logs]<br/><br/>Erros e operação, sem conteúdo<br/>de feedbacks nem de respostas"]
     end
 
@@ -19,6 +20,7 @@ flowchart TB
     WEB -- "Chama operações<br/>[JSON/HTTPS]" --> API
     API -- "Lê e grava em transação<br/>[SQL]" --> DB
     API -- "Registra eventos técnicos" --> LOG
+    JOB -- "Executa os mesmos serviços de domínio<br/>em transação [SQL]" --> DB
     DB -- "Cópia periódica" --> BKP
     API -- "Envia recuperação de acesso" --> EMAIL
     API -. "Valida identidade [OIDC]" .-> IDP
@@ -29,7 +31,7 @@ flowchart TB
     classDef optional fill:#999999,stroke:#6b6b6b,color:#ffffff,stroke-dasharray:5 5
     classDef infra fill:#999999,stroke:#6b6b6b,color:#ffffff
     class USERS person
-    class WEB,API,DB,LOG container
+    class WEB,API,DB,LOG,JOB container
     class EMAIL external
     class IDP optional
     class BKP infra

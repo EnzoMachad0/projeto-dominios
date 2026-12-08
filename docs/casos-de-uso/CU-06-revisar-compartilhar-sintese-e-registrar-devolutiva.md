@@ -54,7 +54,7 @@ O ciclo é encerrado.
    1. calcula a média das notas válidas por pergunta e perspectiva, sem contar "não tive oportunidade de observar" (RN07);
    2. calcula a nota de cada competência pela média simples das médias publicáveis de suas perguntas (RN16);
    3. calcula a diferença em relação ao esperado conforme o modo do ciclo (RN15);
-   4. omite o resultado que não tem ao menos três notas válidas e registra o motivo (RN07);
+   4. reúne no grupo "outros" as notas de par, liderado ou outra perspectiva que não alcançam três notas válidas na pergunta, omite o grupo "outros" que também fica abaixo do mínimo, registra o motivo e mostra as notas do gestor identificadas, sem mínimo (RN07.3 a RN07.5, RN07.7);
    5. sugere pontos fortes e prioridades (RN17).
 2. O condutor abre a síntese para revisão.
 3. O sistema apresenta os resultados, os itens omitidos com o motivo e os destaques sugeridos. Não apresenta respostas individuais.
@@ -69,7 +69,7 @@ O ciclo é encerrado.
 
 ## Extensões (fluxos alternativos)
 
-- **1a. Uma perspectiva tem menos de três notas válidas em um critério.** O resultado é omitido. Na revisão, o condutor pode reunir perspectivas comparáveis se o agrupamento proteger a autoria e as mesmas notas não aparecerem em outro grupo (RN07).
+- **1a. Uma perspectiva de par, liderado ou outra tem menos de três notas válidas em uma pergunta.** Suas notas vão para o grupo "outros". Se o grupo também ficar abaixo de três notas válidas, o resultado é omitido, e a síntese indica a omissão por falta de base (RN07.4, RN07.5).
 - **5a. Um comentário pode identificar quem respondeu.** O condutor o omite ou o redige de outra forma (processo, seção 6).
 - **7a. A proteção da autoria não pode ser aplicada, por exemplo por um agrupamento que expõe notas.** O sistema muda a síntese para **BLOQUEADA**, mantém o conteúdo restrito e informa a causa. O condutor volta ao passo 4 (RNF09).
 - **7b. Um gestor ou colaborador tenta liberar a síntese.** O sistema recusa (CA08).

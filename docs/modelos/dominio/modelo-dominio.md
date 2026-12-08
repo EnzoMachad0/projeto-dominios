@@ -8,7 +8,7 @@ O domínio é o processo de feedback nas empresas, conforme a [definição do pr
 
 Os termos de negócio, como feedback, origem, destinatário, fato, impacto e mensagem, estão no [glossário de conceitos](../processo/conceitos-feedback.md). Esta seção descreve como eles aparecem no sistema.
 
-**Organização** reúne as contas, os cargos e todos os registros. Nenhuma informação é compartilhada entre organizações (RN01). Ela guarda o **prazo de retenção** definido pelo responsável. Vencido o prazo, o registro é anonimizado, e os resultados agregados se mantêm (RF19, RN21).
+**Organização** reúne as contas, os cargos e todos os registros. Nenhuma informação é compartilhada entre organizações (RN01). Ela guarda o **prazo de retenção** definido pelo responsável. Vencido o prazo, o registro é anonimizado: as pessoas passam a ser representadas por contas anônimas substitutas, os textos livres são removidos, e os resultados agregados se mantêm (RF19, RN21).
 
 **Conta** é a pessoa cadastrada, com um único perfil de acesso: Responsável pela organização ou Colaborador (RN01.7). **Gestor** é um papel, e não um perfil: é gestor quem tem liderados diretos, inclusive o responsável (RN18). Outros papéis, como quem dá, quem recebe, convidado, executor e verificador, também são circunstanciais.
 
@@ -60,6 +60,6 @@ Os exemplos reproduzem os casos da [definição do processo](../processo/definic
 
 ## Limites e decisões propostas
 
-- O cadastro da própria organização não tem requisito (lacuna A06 da [arquitetura](../arquitetura/README.md)). O modelo assume que ele é feito fora da aplicação.
+- O cadastro da própria organização não tem requisito. A equipe propõe fazê-lo na implantação, fora da aplicação (AD12 e lacuna A06 da [arquitetura](../arquitetura/README.md)).
 - O vínculo entre resposta e autor é necessário para impedir um segundo envio, mas nunca é exposto a outros perfis (AD06, lacuna A04).
 - Não há conceitos para os requisitos de LGPD que ficaram fora do RF19, como o registro de requisições de titulares (ponto PV-08 da [pauta de validação](../../validacao/pauta-validacao-stakeholder.md)).

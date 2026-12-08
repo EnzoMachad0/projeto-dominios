@@ -102,7 +102,7 @@ O contrato `decidir(idSolicitacao, decisao)` foi removido com o fluxo de aprova�
 
 - **Referências:** CU-14; RF19.7; RN21.2, RN21.3.
 - **Pré-condições:** organização com `prazo_retencao_meses` definido.
-- **Pós-condições:** cada feedback direto e cada ciclo 360° cujo prazo venceu, contado do registro ou do encerramento, tem as referências a contas trocadas por códigos e `anonimizado_em` preenchido; resultados agregados preservados; evento REGISTRO_ANONIMIZADO criado.
+- **Pós-condições:** cada feedback direto e cada ciclo 360° cujo prazo venceu, contado do registro ou do encerramento, tem as referências a contas redirecionadas para contas substitutas anônimas, os textos livres trocados pelo aviso de remoção e `anonimizado_em` preenchido; resultados agregados preservados; evento REGISTRO_ANONIMIZADO criado.
 
 ## 4. Diagramas de sequência
 
@@ -152,10 +152,9 @@ Os componentes Organização (CU-09), Roteiros e questionários (CU-10) e Autent
 
 ## 6. Limites
 
-- O encerramento por prazo depende de um agendador de tarefas, cuja tecnologia não foi escolhida.
+- O encerramento por prazo e a anonimização rodam no processo de tarefas agendadas (AD09), cuja tecnologia não foi escolhida. Se a tarefa atrasar, o envio de resposta continua recusado depois de `encerra_em` (CO05).
 - A forma de guardar o vínculo entre resposta e autor (lacuna A04 da arquitetura) está representada por `RepositorioRespostas`, que é o único a lê-lo.
 - Avisos de pendência ficam só na aplicação, e o e-mail só serve para recuperar o acesso (RN22.1, PV-05 da [pauta de validação](../../validacao/pauta-validacao-stakeholder.md)).
-- A anonimização por prazo (CO10) depende do mesmo agendador de tarefas do encerramento por prazo.
 
 ## 7. Exportar imagens
 

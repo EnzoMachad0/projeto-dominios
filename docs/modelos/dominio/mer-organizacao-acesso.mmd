@@ -3,6 +3,8 @@ erDiagram
     ORGANIZACAO ||--o{ CONTA : reune
     ORGANIZACAO ||--o{ CARGO : define
     CARGO |o--o{ CONTA : ocupado_por
+    CONTA ||--o| CREDENCIAL : autentica
+    CONTA ||--o{ RECUPERACAO_ACESSO : recupera
     CONTA ||--o{ VINCULO_GESTAO : liderado
     CONTA ||--o{ VINCULO_GESTAO : gestor
     CARGO ||--o{ PERGUNTA_PADRAO : orienta
@@ -22,11 +24,24 @@ erDiagram
         uuid id_organizacao FK
         uuid id_cargo FK "opcional"
         string nome
-        string email UK
+        string email UK "nulo se anonima"
         enum perfil
         boolean ativa
+        boolean anonima
         datetime aviso_privacidade_visto_em
         datetime desativada_em
+    }
+    CREDENCIAL {
+        uuid id_conta PK
+        string hash_senha
+        datetime atualizada_em
+    }
+    RECUPERACAO_ACESSO {
+        uuid id PK
+        uuid id_conta FK
+        string hash_token
+        datetime expira_em
+        datetime usado_em
     }
     CARGO {
         uuid id PK

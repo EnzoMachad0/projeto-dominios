@@ -3,7 +3,7 @@ stateDiagram-v2
     [*] --> EM_PREPARACAO : criar ciclo [administrador diferente da pessoa avaliada]
     EM_PREPARACAO --> EM_PREPARACAO : editar questionário, modo e participantes
     EM_PREPARACAO --> ABERTO : abrir [2 ou mais perspectivas de outras pessoas, prazo futuro] / fixar perguntas, escala, prazo e participantes
-    ABERTO --> ABERTO : receber resposta [participante sem envio, antes do prazo]
+    ABERTO --> ABERTO : receber resposta [participante sem envio, antes do prazo] ou prorrogar prazo [nova data posterior]
     ABERTO --> ENCERRADO : prazo vencido ou último envio / gerar síntese em revisão
     ENCERRADO --> COMPARTILHADO : compartilhar síntese revisada [proteção da autoria aplicada]
     EM_PREPARACAO --> CANCELADO : cancelar com motivo

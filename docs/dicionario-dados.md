@@ -10,7 +10,7 @@ Este documento tem duas partes: o **dicionário de dados**, que define os atribu
 
 Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma consulta cruza organizações (RN01).
 
-**Anonimização.** Quando o prazo de retenção da organização vence para um feedback direto ou um ciclo 360°, as referências a contas desse registro e de seus filhos são trocadas por códigos gerados, sem relação com as pessoas, e `anonimizado_em` é preenchido. Os resultados agregados são preservados (RF19.7, RN21.2, RN21.3).
+**Anonimização.** Quando o prazo de retenção da organização vence para um feedback direto ou um ciclo 360°, as referências a contas desse registro e de seus filhos passam para **contas substitutas anônimas**, uma por pessoa e por registro, cujo nome é um código gerado. Os textos livres são trocados por um aviso de remoção, e `anonimizado_em` é preenchido. Os resultados agregados são preservados, e os eventos de auditoria mantêm só metadados (RF19.7, RN21.2 a RN21.4, AD10 da [arquitetura](modelos/arquitetura/README.md)).
 
 ## ORGANIZACAO
 
@@ -28,12 +28,33 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | id | UUID | Sim | Chave primária. |
 | id_organizacao | UUID | Sim | FK ORGANIZACAO. |
 | id_cargo | UUID | Não | FK CARGO da mesma organização. |
-| nome | VARCHAR(150) | Sim | Nome da pessoa. |
-| email | VARCHAR(254) | Sim | Único. Identificador de acesso. |
+| nome | VARCHAR(150) | Sim | Nome da pessoa. Na conta anônima, código gerado sem relação com a pessoa. |
+| email | VARCHAR(254) | Cond. | Único. Identificador de acesso. Nulo apenas na conta anônima. |
 | perfil | ENUM | Sim | RESPONSAVEL, COLABORADOR (RN01.7). O papel de gestor vem de VINCULO_GESTAO, não do perfil (RN18). |
 | ativa | BOOLEAN | Sim | Só contas ativas entram e operam. |
+| anonima | BOOLEAN | Sim | Verdadeiro na conta substituta criada pela anonimização. Nunca entra, não aparece em listas de seleção e não recebe perfil de responsável (AD10). |
 | aviso_privacidade_visto_em | TIMESTAMPTZ | Cond. | Preenchido quando o aviso de privacidade é apresentado no primeiro uso (RF19.1). |
 | desativada_em | TIMESTAMPTZ | Cond. | Preenchido na desativação. A conta continua identificada no histórico (RN10). |
+
+## CREDENCIAL
+
+Proposta da AD11 da arquitetura: autenticação própria.
+
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id_conta | UUID | Sim | PK e FK CONTA não anônima. |
+| hash_senha | VARCHAR(255) | Sim | Só o *hash* com sal; a senha nunca é gravada (RNF06). |
+| atualizada_em | TIMESTAMPTZ | Sim | Instante da última troca de senha. |
+
+## RECUPERACAO_ACESSO
+
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_conta | UUID | Sim | FK CONTA ativa. |
+| hash_token | VARCHAR(255) | Sim | *Hash* do *token* enviado por e-mail; o *token* não é gravado. |
+| expira_em | TIMESTAMPTZ | Sim | Prazo de validade do *token*. |
+| usado_em | TIMESTAMPTZ | Cond. | Preenchido no uso. Um *token* usado ou vencido não vale mais (RF01). |
 
 ## CARGO
 
