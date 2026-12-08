@@ -27,8 +27,8 @@ A [síntese dos sistemas análogos](../levantamento/sistemas-analogos/sintese.md
 
 ## 2. Requisitos funcionais × fontes
 
-| Requisito | V | P | Q | E | L | S | D |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Requisito | V | P | Q | E | L | S | DOC | D |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RF01 | X | X | | | | | X |
 | RF02 | | X | | X | | | X |
 | RF03 | | X | X | | | | X |
@@ -47,6 +47,7 @@ A [síntese dos sistemas análogos](../levantamento/sistemas-analogos/sintese.md
 | RF16 | | X | | | | | X |
 | RF17 | | | | | | | X |
 | RF18 | X | | | | | | X |
+| RF19 | | | | | | | X | |
 
 ## 3. Requisitos funcionais × artefatos
 
@@ -59,8 +60,8 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 | RF03 | CU-02 | Formal | Feedback direto, Roteiros e questionários | FEEDBACK_DIRETO, PERGUNTA_PREPARACAO, CONTRIBUICAO, EVIDENCIA | CA03 |
 | RF04 | CU-02 | Formal | Feedback direto, Planos de ação | FEEDBACK_DIRETO, PLANO_ACAO, ACAO | CA03 |
 | RF05 | CU-04 | 360° | Ciclos 360° | CICLO_360, PARTICIPANTE_360, PERGUNTA_CICLO | CA06 |
-| RF06 | CU-05, CU-12 | 360° | Ciclos 360°, Respostas 360° | PARTICIPANTE_360, RESPOSTA_360, ITEM_RESPOSTA | CA06 |
-| RF07 | CU-06 | 360° | Síntese e devolutiva | SINTESE_360, RESULTADO_SINTESE, DESTINATARIO_SINTESE | CA08 |
+| RF06 | CU-05, CU-12 | 360° | Ciclos 360°, Respostas 360° | PARTICIPANTE_360, RESPOSTA_360, ITEM_RESPOSTA | CA06, CA11 |
+| RF07 | CU-06 | 360° | Síntese e devolutiva | SINTESE_360, RESULTADO_SINTESE, DESTINATARIO_SINTESE | CA08, CA11 |
 | RF08 | CU-06 | 360° | Síntese e devolutiva, Planos de ação | DEVOLUTIVA_360, PLANO_ACAO | CA09 |
 | RF09 | CU-07, CU-08 | Plano de ação | Histórico, Feedback direto | EVIDENCIA, COMPLEMENTO | CA05, CA09 |
 | RF10 | CU-01, CU-02, CU-06, CU-07 | Plano de ação | Planos de ação | PLANO_ACAO, ACAO | CA09 |
@@ -72,6 +73,7 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 | RF16 | CU-11, CU-02 | Formal | Feedback direto | AGENDAMENTO | CA04 |
 | RF17 | CU-03, CU-09 | Informal, Formal | Autonomia e aprovações | CONTA, SOLICITACAO_AUTORIZACAO | CA04 |
 | RF18 | CU-08 | — | Histórico | Consultas sobre FEEDBACK_DIRETO, PLANO_ACAO e SINTESE_360 | CA05 |
+| RF19 | — | — | Organização | CONTA e registros anonimizados | CA10 |
 
 ## 4. Regras de negócio × artefatos
 
@@ -82,8 +84,8 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 | RN03 | CU-01, CU-02, CU-06 | FORMAL registrado exige PLANO_ACAO | CO02; estado do feedback direto | CA02, CA03 |
 | RN04 | CU-04 | UQ em PARTICIPANTE_360; administrador ≠ avaliado | CO04 | CA06, CA08 |
 | RN05 | CU-04, CU-05, CU-06 | RESPOSTA_360 de acesso restrito | RepositorioRespostas; AD06 | CA06, CA08 |
-| RN06 | CU-05, CU-12 | UQ em RESPOSTA_360; envio antes de `encerra_em` | CO05, CO06; estado do ciclo | CA06 |
-| RN07 | CU-06 | `RESULTADO_SINTESE.omitido` | CalculadoraDeSintese | CA07 |
+| RN06 | CU-05, CU-12 | UQ em RESPOSTA_360; envio antes de `encerra_em` | CO05, CO06; estado do ciclo | CA06, CA11 |
+| RN07 | CU-06 | `RESULTADO_SINTESE.omitido` | CalculadoraDeSintese | CA07, CA11 |
 | RN08 | CU-06 | SINTESE_360 em versões; DESTINATARIO_SINTESE | CO07; VerificadorDeProtecao | CA08 |
 | RN09 | CU-07, CU-08 | Acesso por item | PoliticaDeAcesso | CA05, CA09 |
 | RN10 | CU-08, CU-09 | COMPLEMENTO; contas desativadas, não excluídas | Registro somente de inclusão | CA09 |
@@ -97,12 +99,14 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 | RN18 | CU-01, CU-03, CU-09 | VINCULO_GESTAO sem ciclos | Hierarquia | CA01 |
 | RN19 | CU-01, CU-02, CU-03 | SOLICITACAO_AUTORIZACAO; `id_solicitacao` | CO01, CO03; estado da solicitação | CA02, CA04 |
 | RN20 | CU-11 | AGENDAMENTO preservado | Estado do feedback direto | CA04 |
+| RN21 | — | Prazo de retenção da organização | PoliticaDeAcesso | CA10 |
+| RN22 | CU-05, CU-10 | — | Sem envio de e-mail além da recuperação de acesso | CA11 |
 
 ## 5. Requisitos não funcionais × artefatos
 
 | Requisito | Característica ISO/IEC 25010 | Onde é atendido | Verificação |
 | --- | --- | --- | --- |
-| RNF01 | Adequação funcional | Todos os casos de uso | CA01 a CA09 |
+| RNF01 | Adequação funcional | Todos os casos de uso | CA01 a CA11 |
 | RNF02 | Eficiência de desempenho | AD01; CU-01, CU-05 | [Suplementar](../requisitos/especificacao-suplementar.md) |
 | RNF03 | Compatibilidade | Container Aplicação web | Suplementar |
 | RNF04 | Capacidade de interação | Requisitos especiais dos casos de uso | Suplementar |
@@ -114,7 +118,7 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 
 ## 6. Cobertura
 
-- Todos os RF têm ao menos um caso de uso e um critério de aceitação.
-- Todas as RN têm ao menos um caso de uso e uma restrição no MER ou no projeto.
+- Todos os RF têm ao menos um critério de aceitação. Todos têm caso de uso, exceto o RF19, incluído em 08/12/2026 e ainda sem caso de uso nem entidade própria no MER.
+- Todas as RN têm ao menos uma restrição no MER ou no projeto. Todas têm caso de uso, exceto a RN21, na mesma situação do RF19.
 - Os pontos sem decisão estão na [pauta de validação](../validacao/pauta-validacao-stakeholder.md) (PV-04 a PV-12).
 - A rastreabilidade da primeira etapa está no [registro congelado](../../primeira-etapa/docs/rastreabilidade/matriz-rastreabilidade.md).

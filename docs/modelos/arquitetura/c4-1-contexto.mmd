@@ -7,7 +7,7 @@ flowchart TB
 
     SIS["<b>Aplicação web de feedback</b><br/>[Sistema de software]<br/><br/>Registra o feedback direto informal e formal,<br/>conduz a coleta do 360° e acompanha os<br/>planos de ação, separando os dados<br/>de cada organização"]
 
-    EMAIL["<b>Serviço de e-mail</b><br/>[Sistema externo]<br/><br/>Recuperação de acesso; convites<br/>e lembretes a confirmar"]
+    EMAIL["<b>Serviço de e-mail</b><br/>[Sistema externo]<br/><br/>Recuperação de acesso"]
     IDP["<b>Provedor de identidade</b><br/>[Sistema externo — opcional]<br/><br/>Autenticação, se não for<br/>feita pelo próprio sistema"]
 
     RESP -- "Administra a organização, conduz<br/>o 360° e consulta o histórico<br/>[HTTPS]" --> SIS
@@ -15,7 +15,6 @@ flowchart TB
     COLAB -- "Consulta seus feedbacks, registra<br/>progresso; responde ao 360°<br/>[HTTPS]" --> SIS
 
     SIS -- "Envia recuperação de acesso<br/>[SMTP/API]" --> EMAIL
-    SIS -. "Envia convites e lembretes<br/>(a confirmar)" .-> EMAIL
     SIS -. "Delega autenticação<br/>[OIDC]" .-> IDP
 
     classDef person fill:#08427b,stroke:#052e56,color:#ffffff

@@ -22,7 +22,7 @@ A classificação segue as nove características de qualidade do produto da [ISO
 
 ## 3. Privacidade e integridade dos registros
 
-O responsável consulta os feedbacks diretos da própria organização. Os colaboradores, gestores ou não, consultam os registros diretos em que participaram. A autorização também se aplica a evidências, ações e complementos associados. No 360°, cada autor tem acesso à própria resposta, e os demais consultam apenas a síntese agregada que lhes foi autorizada. A mesma proteção se aplica a novas versões da síntese.
+O responsável consulta os feedbacks diretos da própria organização. Os colaboradores, gestores ou não, consultam os registros diretos em que participaram. O gestor também consulta os feedbacks diretos recebidos pelos liderados diretos atuais, inclusive os anteriores ao vínculo, mas não os de liderados indiretos. O prazo de retenção é definido pelo responsável, e registros vencidos são anonimizados (RF19, RN21). A autorização também se aplica a evidências, ações e complementos associados. No 360°, cada autor tem acesso à própria resposta, e os demais consultam apenas a síntese agregada que lhes foi autorizada. A mesma proteção se aplica a novas versões da síntese.
 
 Correções preservam o registro original com data e autoria. O [levantamento documental](../levantamento/pesquisa-documental.md) reúne questões de privacidade e retenção que devem ser avaliadas para a implantação. A lista geral define a política funcional da versão atual.
 

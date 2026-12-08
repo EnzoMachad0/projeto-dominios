@@ -54,7 +54,7 @@ O sistema apoia o registro, a consulta e o acompanhamento do feedback. No 360°,
 
 ## 6. Confidencialidade e histórico
 
-O responsável consulta o feedback direto da organização, e gestor e colaborador consultam os registros em que participaram. No 360°, cada resposta individual fica disponível a quem a enviou, e o responsável consulta somente os resultados agregados de outras pessoas. Correções e complementos entram no histórico com data e autoria, preservando o registro original.
+O responsável consulta o feedback direto da organização, e gestor e colaborador consultam os registros em que participaram. O gestor também consulta o histórico de feedback direto dos liderados diretos atuais e recebe a síntese do 360° deles. No 360°, cada resposta individual fica disponível a quem a enviou, e o responsável consulta somente os resultados agregados de outras pessoas. Correções e complementos entram no histórico com data e autoria, preservando o registro original.
 
 ## 7. Base do levantamento
 

@@ -1,6 +1,6 @@
 # Lista geral de requisitos
 
-Versão 0.3 — 8 de dezembro de 2026. Situação: **proposta, aguardando validação com o stakeholder** ([pauta de validação](../validacao/pauta-validacao-stakeholder.md)).
+Versão 0.4 — 8 de dezembro de 2026. Situação: **proposta, aguardando validação com o stakeholder** ([pauta de validação](../validacao/pauta-validacao-stakeholder.md)).
 
 **Escopo da primeira versão.** Aplicação web para preparar, registrar e acompanhar o feedback direto informal e formal, conduzir coletas de feedback 360° e manter o histórico e os planos de ação. A conversa de feedback direto e seu pedido ocorrem entre as pessoas. No 360°, as contribuições são enviadas pela aplicação.
 
@@ -93,7 +93,7 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF05.7 | O sistema deve permitir que o administrador do ciclo abra o ciclo, conforme as RN04 e RN05. | P §6 · D | Essencial | Proposto |
 | RF05.8 | O sistema deve recusar a criação de um ciclo 360° por uma conta sem o perfil Responsável pela organização, conforme a RN19.6. | P §6 · D | Essencial | Proposto |
 | **RF06** | **Coleta das respostas do 360°** | | | |
-| RF06.1 | Quando o ciclo for aberto, o sistema deve disponibilizar o questionário a cada participante. | P §6 · S | Essencial | Pendente (PV-05) |
+| RF06.1 | Quando o ciclo for aberto, o sistema deve mostrar o questionário pendente na tela inicial de cada participante, conforme a RN22.1. | P §6 · S | Essencial | Proposto |
 | RF06.2 | Quando o ciclo for aberto, o sistema deve informar a cada participante quem poderá consultar sua resposta e quem receberá a síntese. | P §6 · DOC | Essencial | Proposto |
 | RF06.3 | O sistema deve aceitar, em cada pergunta atribuída à perspectiva do participante, uma nota da escala do ciclo ou a indicação de observação insuficiente. | P §6 · S | Essencial | Proposto |
 | RF06.4 | O sistema deve permitir que o participante acrescente um exemplo opcional a cada pergunta. | P §6 | Importante | Proposto |
@@ -101,14 +101,15 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF06.6 | O sistema deve mostrar ao administrador do ciclo quais participantes ainda não enviaram resposta, sem mostrar o conteúdo das respostas enviadas. | P §6 · D | Essencial | Proposto |
 | RF06.7 | O sistema deve encerrar a coleta automaticamente, conforme a RN06. | P §6 · D | Essencial | Proposto |
 | RF06.8 | O sistema deve permitir que o administrador do ciclo cancele o ciclo informando o motivo, conforme a RN06. | P §6 · D | Essencial | Proposto |
+| RF06.9 | O sistema deve permitir que o administrador do ciclo prorrogue a data e hora de encerramento da coleta, conforme a RN06.6. | S · D | Importante | Proposto |
 | **RF07** | **Revisão e compartilhamento da síntese do 360°** | | | |
 | RF07.1 | Quando a coleta for encerrada, o sistema deve gerar a síntese agregada, conforme as RN07, RN15 e RN16. | P §6 · S | Essencial | Proposto |
 | RF07.2 | O sistema deve permitir que o administrador do ciclo registre a revisão da síntese. | P §6 · L | Essencial | Proposto |
 | RF07.3 | O sistema deve permitir que o administrador do ciclo registre na síntese as comparações que ficaram sem evidência suficiente. | P §6 · L | Essencial | Proposto |
 | RF07.4 | O sistema deve permitir que o administrador do ciclo omita da síntese um comentário ou exemplo de participante. | P §6 · DOC | Essencial | Proposto |
 | RF07.5 | O sistema deve permitir que o administrador do ciclo escreva comentários próprios na síntese. | P §6 · D | Importante | Proposto |
-| RF07.6 | O sistema deve permitir que o administrador do ciclo selecione os destinatários da síntese, conforme a RN08. | P §6 · D | Essencial | Pendente (PV-11) |
-| RF07.7 | O sistema deve permitir que o administrador do ciclo compartilhe a síntese revisada com os destinatários selecionados, conforme a RN08. | P §6 · S | Essencial | Proposto |
+| RF07.6 | O sistema deve definir como destinatários da síntese a pessoa avaliada e seu gestor imediato, conforme a RN08.7. | P §6 · D | Essencial | Proposto |
+| RF07.7 | O sistema deve permitir que o administrador do ciclo compartilhe a síntese revisada com seus destinatários, conforme a RN08. | P §6 · S | Essencial | Proposto |
 | **RF08** | **Devolutiva do 360°** | | | |
 | RF08.1 | O sistema deve permitir que o administrador do ciclo registre a devolutiva do 360°. | P §6 · L | Essencial | Pendente (PV-04) |
 | RF08.2 | O sistema deve permitir registrar na devolutiva os pontos fortes discutidos. | P §6 · L | Essencial | Proposto |
@@ -125,8 +126,8 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF10.1 | O sistema deve permitir vincular uma ou mais ações ao feedback que as motivou. | P §7 · Q | Essencial | Proposto |
 | RF10.2 | O sistema deve registrar, para cada ação, o que fazer, o resultado esperado, o executor, o verificador, o prazo de execução, a data de verificação e a evidência esperada. | P §7 · Q | Essencial | Proposto |
 | **RF11** | **Acompanhamento das ações** | | | |
-| RF11.1 | O sistema deve mostrar a cada executor suas ações pendentes e vencidas, distinguindo umas das outras. | P §7 · Q | Essencial | Pendente (PV-05) |
-| RF11.2 | O sistema deve mostrar a cada verificador suas verificações pendentes e vencidas, distinguindo umas das outras. | P §7 · Q | Essencial | Pendente (PV-05) |
+| RF11.1 | O sistema deve mostrar na tela inicial de cada executor suas ações pendentes e vencidas, distinguindo umas das outras, conforme a RN22.1. | P §7 · Q | Essencial | Proposto |
+| RF11.2 | O sistema deve mostrar na tela inicial de cada verificador suas verificações pendentes e vencidas, distinguindo umas das outras, conforme a RN22.1. | P §7 · Q | Essencial | Proposto |
 | RF11.3 | O sistema deve permitir que o executor registre o progresso de uma ação. | P §7 · Q | Essencial | Proposto |
 | RF11.4 | O sistema deve permitir que o executor registre evidências de uma ação, conforme os RF09.3 e RF09.4. | P §7 · Q | Essencial | Proposto |
 | RF11.5 | O sistema deve permitir que o verificador registre a conclusão de uma ação, conforme a RN11. | P §7 · L | Essencial | Proposto |
@@ -167,6 +168,14 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF18.1 | O sistema deve permitir que o responsável consulte os feedbacks formais e informais da sua organização. | V §6 · D | Essencial | Proposto |
 | RF18.2 | O sistema deve permitir que o responsável consulte os planos de ação da sua organização. | V §6 · D | Essencial | Proposto |
 | RF18.3 | O sistema deve permitir que o responsável consulte as sínteses agregadas dos ciclos 360° da sua organização, conforme a RN05. | V §6 · D | Essencial | Proposto |
+| **RF19** | **Privacidade e dados pessoais** | | | |
+| RF19.1 | O sistema deve apresentar o aviso de privacidade antes do primeiro uso de cada conta. | DOC | Essencial | Proposto |
+| RF19.2 | O sistema deve manter o aviso de privacidade acessível em todas as telas depois do primeiro uso. | DOC | Essencial | Proposto |
+| RF19.3 | O sistema deve permitir que o usuário consulte os dados pessoais que o sistema mantém sobre ele, conforme a RN21.1. | DOC | Essencial | Proposto |
+| RF19.4 | O sistema deve permitir que o usuário exporte os próprios dados em formato estruturado de uso comum, conforme a RN21.1. | DOC | Importante | Proposto |
+| RF19.5 | O sistema deve permitir que quem recebeu um feedback direto registre uma contestação, como complemento vinculado ao registro original (RN10). | DOC | Essencial | Proposto |
+| RF19.6 | O sistema deve permitir que o responsável defina o prazo de retenção dos registros da sua organização, conforme a RN21.2. | DOC | Essencial | Proposto |
+| RF19.7 | Quando o prazo de retenção de um registro vencer, o sistema deve anonimizá-lo, conforme a RN21.3. | DOC | Essencial | Proposto |
 
 ## 2. Requisitos não funcionais
 
@@ -200,9 +209,9 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | RNF06.1 | Segurança / confidencialidade | Toda comunicação entre o navegador e o servidor deve usar HTTPS. | DOC · D | Essencial | Proposto |
 | RNF06.2 | Segurança / confidencialidade | Em testes com cada operação, inclusive por link direto, o servidor deve recusar o acesso de um usuário sem o perfil ou o vínculo exigidos pelas RN01, RN09, RN18 e RN19. | V §6 · DOC · D | Essencial | Proposto |
 | RNF06.3 | Segurança / confidencialidade | Em testes com duas organizações, nenhum usuário deve consultar dados da organização a que não pertence. | DOC · D | Essencial | Proposto |
-| RNF06.4 | Segurança / confidencialidade | Em testes com dois níveis de gestão, cada gestor só deve consultar os feedbacks diretos de que é participante. | D | Essencial | Proposto |
+| RNF06.4 | Segurança / confidencialidade | Em testes com dois níveis de gestão, cada gestor só deve consultar os feedbacks diretos de que é participante e os recebidos por seus liderados diretos atuais. | D | Essencial | Proposto |
 | RNF06.5 | Segurança / confidencialidade | Em testes com contas de cada perfil, apenas o autor deve consultar sua resposta individual do 360°. | S · DOC | Essencial | Proposto |
-| RNF06.6 | Segurança / confidencialidade | Em testes com sínteses compartilhadas, nenhuma síntese deve exibir o nome do autor de uma nota, comentário ou exemplo. | S · DOC | Essencial | Proposto |
+| RNF06.6 | Segurança / confidencialidade | Em testes com sínteses compartilhadas, nenhuma síntese deve exibir o nome do autor de uma nota, comentário ou exemplo, salvo as notas da perspectiva de gestor (RN07.7). | S · DOC | Essencial | Proposto |
 | RNF06.7 | Segurança / responsabilização | Cada alteração de perfil ou de vínculo de gestão e cada compartilhamento de síntese deve gerar um evento de auditoria com data, hora e conta responsável. | DOC · D | Essencial | Proposto |
 | RNF06.8 | Segurança / confidencialidade | Nenhum evento de auditoria deve conter o conteúdo de respostas 360°. | DOC · D | Essencial | Proposto |
 | **RNF07** | **Testabilidade das regras sensíveis** | | | | |
@@ -230,9 +239,11 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | RN01.2 | Somente contas ativas podem executar operações no sistema. | DOC · D | Essencial | Proposto |
 | RN01.3 | Um usuário só acessa dados da organização à qual sua conta pertence. | DOC · D | Essencial | Proposto |
 | RN01.4 | O responsável pode consultar todos os feedbacks diretos da sua organização. | V §6 · D | Essencial | Proposto |
-| RN01.5 | Um colaborador só pode consultar os feedbacks diretos de que é participante. | V §6 · P §7 | Essencial | Proposto |
+| RN01.5 | Um colaborador só pode consultar os feedbacks diretos de que é participante e os previstos na RN01.8. | V §6 · P §7 | Essencial | Proposto |
 | RN01.6 | O participante de um feedback direto mantém o acesso a ele após mudança de vínculo de gestão. | V §6 · D | Essencial | Proposto |
 | RN01.7 | Toda conta tem exatamente um perfil: Responsável pela organização ou Colaborador. | D | Essencial | Proposto |
+| RN01.8 | Um gestor pode consultar todos os feedbacks diretos recebidos por seus liderados diretos atuais, inclusive os registrados antes de ele se tornar gestor deles. | P §5 · V §2.1 · D | Essencial | Proposto |
+| RN01.9 | Um gestor não consulta feedbacks diretos de liderados indiretos, salvo como participante. | D | Essencial | Proposto |
 | **RN02** | **Conteúdo do feedback** | | | |
 | RN02.1 | Todo feedback registrado contém data da devolutiva, origem, destinatário, fato e contexto, impacto e mensagem. | P §3 · E | Essencial | Proposto |
 | RN02.2 | Todo feedback registrado indica se a mensagem contém pontos positivos, construtivos ou ambos. | P §3 · E | Essencial | Proposto |
@@ -250,32 +261,35 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | RN04.3 | Um ciclo só pode ser aberto com participantes de ao menos duas perspectivas além da autoavaliação. | P §6 · L | Essencial | Proposto |
 | RN04.4 | Quando a pessoa avaliada tem liderados diretos, o ciclo só pode ser aberto com ao menos um participante na perspectiva de liderado. | V §2.1 · P §6 · E | Essencial | Proposto |
 | RN04.5 | A pessoa avaliada não pode ser administradora do próprio ciclo. | P §6 · D | Essencial | Proposto |
+| RN04.6 | Um responsável só pode ser pessoa avaliada de um 360° quando a organização tem outro responsável para administrar o ciclo. | D | Essencial | Proposto |
 | **RN05** | **Sigilo das respostas do 360°** | | | |
-| RN05.1 | Após a abertura, participantes, perspectivas, critérios, escala, prazo e regras de acesso do ciclo não podem ser alterados. | P §6 · S | Essencial | Proposto |
+| RN05.1 | Após a abertura, participantes, perspectivas, critérios, escala e regras de acesso do ciclo não podem ser alterados, e o prazo só pode ser prorrogado conforme a RN06.6. | P §6 · S | Essencial | Proposto |
 | RN05.2 | O administrador do ciclo não acessa o conteúdo das respostas individuais. | V §6 · P §6 · DOC | Essencial | Proposto |
 | RN05.3 | A pessoa avaliada não pode saber quais participantes enviaram resposta. | P §6 · S | Essencial | Proposto |
-| RN05.4 | Uma resposta individual, incluindo autoavaliação e exemplos, só pode ser consultada por quem a enviou, em qualquer perfil. | V §6 · P §6 · S · DOC | Essencial | Proposto |
+| RN05.4 | Uma resposta individual, incluindo autoavaliação e exemplos, só pode ser consultada por quem a enviou, em qualquer perfil. A única exceção são as notas da perspectiva de gestor, exibidas na síntese conforme a RN07.7. | V §6 · P §6 · S · DOC | Essencial | Proposto |
 | **RN06** | **Envio, encerramento e cancelamento da coleta** | | | |
 | RN06.1 | Cada participante envia uma única resposta por ciclo, que não pode ser alterada após o envio. | P §6 · DOC | Essencial | Pendente (PV-09) |
 | RN06.2 | A coleta encerra na data e hora de encerramento do ciclo ou quando todos os participantes enviam resposta, o que ocorrer primeiro. | P §6 · D | Essencial | Proposto |
 | RN06.3 | O ciclo só pode ser cancelado antes do compartilhamento da síntese, com registro do motivo. | P §6 · D | Essencial | Proposto |
 | RN06.4 | Após o encerramento ou o cancelamento, o ciclo não aceita novas respostas. | P §6 · D | Essencial | Proposto |
 | RN06.5 | O encerramento e o cancelamento preservam o registro do ciclo e as respostas já recebidas. | DOC · D | Essencial | Proposto |
+| RN06.6 | O prazo da coleta só pode ser prorrogado antes do encerramento, para uma data e hora posteriores à atual, e pode ser prorrogado mais de uma vez. | S · D | Importante | Proposto |
 | **RN07** | **Cálculo e proteção da síntese** | | | |
 | RN07.1 | A síntese apresenta, para cada pergunta e perspectiva, a média das notas válidas. | P §6 · S | Essencial | Proposto |
 | RN07.2 | A indicação de observação insuficiente conta como resposta enviada e não entra na média. | P §6 · S | Essencial | Proposto |
-| RN07.3 | Um resultado só é exibido quando há ao menos três participantes com nota válida naquela pergunta e perspectiva. | S · DOC · D | Essencial | Proposto |
-| RN07.4 | O administrador do ciclo pode agrupar duas ou mais perspectivas em um único resultado, desde que o grupo atenda à RN07.3 e suas notas não sejam exibidas também em outro grupo. | P §6 · D | Essencial | Proposto |
-| RN07.5 | Um resultado que não atende à RN07.3 é omitido, e a síntese indica que houve omissão por falta de base. | P §6 · DOC | Essencial | Proposto |
+| RN07.3 | Nas perspectivas de par, liderado e outra, um resultado só é exibido quando há ao menos três participantes com nota válida naquela pergunta e perspectiva. | S · DOC · D | Essencial | Proposto |
+| RN07.4 | Quando uma perspectiva de par, liderado ou outra não alcança o mínimo da RN07.3 em uma pergunta, suas notas nessa pergunta passam para um grupo "outros", que reúne todas as perspectivas nessa situação. | S · DOC · D | Essencial | Proposto |
+| RN07.5 | Quando o grupo "outros" também não alcança o mínimo da RN07.3, o resultado é omitido, e a síntese indica que houve omissão por falta de base. | P §6 · DOC | Essencial | Proposto |
 | RN07.6 | A autoavaliação não entra nas médias das demais perspectivas e é exibida separadamente apenas à pessoa avaliada. | P §6 · S | Essencial | Proposto |
+| RN07.7 | As notas da perspectiva de gestor são exibidas na síntese identificadas como do gestor, sem o mínimo da RN07.3. | S · D | Essencial | Proposto |
 | **RN08** | **Compartilhamento da síntese** | | | |
 | RN08.1 | A síntese só pode ser compartilhada depois de revisada pelo administrador do ciclo. | P §6 · L | Essencial | Proposto |
 | RN08.2 | Os destinatários consultam apenas a versão compartilhada da síntese. | P §6 · DOC | Essencial | Proposto |
-| RN08.3 | A versão compartilhada não exibe respostas individuais nem nomes de participantes. | P §6 · DOC | Essencial | Proposto |
+| RN08.3 | A versão compartilhada não exibe respostas individuais nem nomes de participantes, salvo a perspectiva de gestor (RN07.7). | P §6 · DOC | Essencial | Proposto |
 | RN08.4 | A versão compartilhada só exibe os comentários e exemplos mantidos na revisão. | P §6 · DOC | Essencial | Proposto |
 | RN08.5 | Após o compartilhamento, a coleta do ciclo não pode ser reaberta. | P §6 · D | Essencial | Proposto |
 | RN08.6 | Correções da síntese e comparações entre versões seguem as RN07 e RN08. | DOC · D | Essencial | Proposto |
-| RN08.7 | A pessoa avaliada está sempre entre os destinatários da síntese compartilhada. | P §6 · D | Essencial | Proposto |
+| RN08.7 | Os destinatários da síntese são a pessoa avaliada e seu gestor imediato vigente no momento do compartilhamento. | P §6 · D | Essencial | Proposto |
 | **RN09** | **Acesso a ações, complementos e evidências** | | | |
 | RN09.1 | Quem tem acesso a um feedback tem acesso às ações, complementos e evidências vinculados a ele. | P §7 · D | Essencial | Proposto |
 | RN09.2 | O executor e o verificador de uma ação que não são participantes do feedback de origem consultam apenas a ação, seu resultado esperado, sua evidência esperada e seus registros de progresso e verificação. | P §7 · D | Essencial | Proposto |
@@ -337,8 +351,14 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | RN20.1 | Quem pode criar um feedback direto pode agendar e reagendar a conversa correspondente. | D | Importante | Proposto |
 | RN20.2 | Alterações e cancelamentos de um agendamento ficam visíveis aos participantes. | D | Importante | Proposto |
 | RN20.3 | Um agendamento cancelado permanece registrado com a conta que cancelou e a data. | D | Importante | Proposto |
+| **RN21** | **Privacidade e retenção** | | | |
+| RN21.1 | A consulta e a exportação dos próprios dados não incluem respostas 360° de outras pessoas nem a identidade de quem respondeu. | DOC | Essencial | Proposto |
+| RN21.2 | O prazo de retenção conta a partir da data do registro do feedback ou do encerramento do ciclo 360°. | DOC · D | Essencial | Proposto |
+| RN21.3 | A anonimização substitui a identificação das pessoas por um código sem relação com elas e preserva os resultados agregados. | DOC · D | Essencial | Proposto |
+| **RN22** | **Avisos** | | | |
+| RN22.1 | O sistema avisa sobre pendências apenas na própria aplicação. O e-mail é usado somente para a recuperação de acesso. | D | Essencial | Proposto |
 
-A privacidade das respostas individuais no 360° é obrigatória. O mínimo de três notas válidas por grupo e pergunta é o parâmetro inicial proposto para reduzir a identificação indireta. [Processo da #61](../modelos/processo/definicao-processo-feedback.md#6-processo-do-feedback-360) · [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md#6-confidencialidade-segurança-e-limites)
+A privacidade das respostas individuais no 360° é obrigatória. O mínimo de três notas válidas por grupo e pergunta é o parâmetro inicial proposto para reduzir a identificação indireta. A perspectiva de gestor é exibida identificada (RN07.7), e grupos abaixo do mínimo são reunidos em "outros" (RN07.4). [Processo da #61](../modelos/processo/definicao-processo-feedback.md#6-processo-do-feedback-360) · [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md#6-confidencialidade-segurança-e-limites)
 
 ## 4. Perfis de acesso
 
@@ -350,11 +370,11 @@ Resumo das regras RN01, RN09, RN18 e RN19. "Gestor" é um papel: vale para qualq
 | Manter perguntas padrão e modelos de questionário | Na própria organização | — | — |
 | Criar, agendar e registrar feedback direto e seu plano | Para qualquer pessoa da organização (RN19.1) | Para seus liderados diretos, sem autorização (RN19.2, RN19.3) | — (RN19.4) |
 | Receber feedback direto | Sim | Sim, do seu gestor imediato ou do responsável | Sim, do seu gestor imediato ou do responsável |
-| Consultar feedback direto e histórico | Na própria organização (RN01.4) | Quando participou (RN01.5) | Quando participou (RN01.5) |
+| Consultar feedback direto e histórico | Na própria organização (RN01.4) | Quando participou e os recebidos por seus liderados diretos atuais (RN01.8) | Quando participou (RN01.5) |
 | Contribuir em feedback direto já criado | Acrescentar fatos e apresentar autoavaliação ao receber | Acrescentar fatos e apresentar autoavaliação ao receber | Acrescentar fatos e apresentar autoavaliação ao receber |
 | Acompanhar ações do plano | Consultar os planos da organização e atuar como executor ou verificador | Atuar como executor ou verificador das ações atribuídas | Atuar como executor ou verificador das ações atribuídas |
 | Configurar, abrir e cancelar o 360° | Na própria organização (RN19.6, RN04, RN06). A coleta encerra no prazo ou após o último envio | — | — |
-| Revisar, compartilhar e consultar sínteses 360° | Na própria organização, conforme RN05 e RN08 | Consultar a própria síntese após o compartilhamento | Consultar a própria síntese após o compartilhamento |
+| Revisar, compartilhar e consultar sínteses 360° | Na própria organização, conforme RN05 e RN08 | Consultar a própria síntese e a dos liderados diretos após o compartilhamento (RN08.7) | Consultar a própria síntese após o compartilhamento |
 | Responder ao 360° | Quando convidado | Quando convidado | Quando convidado |
 
 O feedback de liderados para gestores e entre colegas é coletado pelo 360°, nas perspectivas de liderado e de par (RN04.4).

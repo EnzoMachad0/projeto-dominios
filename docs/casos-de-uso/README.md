@@ -52,7 +52,7 @@ Os casos de uso são **essenciais**: descrevem a intenção do ator e a responsa
 | CU-09 | Administrar a organização | Responsável | RF01, RF17 · RN01, RN18 | Resumido | Abaixo |
 | CU-10 | Manter perguntas padrão e modelos de questionário | Responsável | RF12, RF13 · RN12, RN13 | Resumido | Abaixo |
 | CU-11 | Agendar conversa de feedback direto | Responsável, Gestor | RF16 · RN19, RN20 | Resumido | Abaixo |
-| CU-12 | Encerrar ou cancelar ciclo 360° | Responsável | RF06 · RN06 | Resumido | Abaixo |
+| CU-12 | Prorrogar, encerrar ou cancelar ciclo 360° | Responsável | RF06 · RN06 | Resumido | Abaixo |
 | CU-13 | Autenticar-se | Usuário | RF01 · RNF06 | Resumido | Abaixo |
 
 ## Relacionamentos
@@ -75,6 +75,6 @@ Os casos de uso são **essenciais**: descrevem a intenção do ator e a responsa
 
 **CU-11 Agendar conversa de feedback direto.** O gestor, com um liderado direto, ou o responsável, com qualquer pessoa da organização, agenda uma conversa informando data e hora. Só quem agendou reagenda ou cancela (RF16). Quem pode criar o feedback também pode agendá-lo (RN20). O sistema mostra a agenda aos envolvidos. Alterações e cancelamentos ficam visíveis aos participantes, e um agendamento cancelado permanece registrado com autoria e data (RN20).
 
-**CU-12 Encerrar ou cancelar ciclo 360°.** O sistema encerra o ciclo no prazo ou quando todos os participantes previstos enviam a resposta (RN06). Antes do compartilhamento da síntese, o responsável que administra o ciclo pode cancelá-lo, informando o motivo. Encerrar ou cancelar bloqueia novos envios e preserva o ciclo e as respostas recebidas (RN06).
+**CU-12 Prorrogar, encerrar ou cancelar ciclo 360°.** Enquanto a coleta está aberta, o responsável que administra o ciclo pode prorrogar o prazo para uma data posterior, mais de uma vez (RN06.6). O sistema encerra o ciclo no prazo ou quando todos os participantes previstos enviam a resposta (RN06). Antes do compartilhamento da síntese, o responsável que administra o ciclo pode cancelá-lo, informando o motivo. Encerrar ou cancelar bloqueia novos envios e preserva o ciclo e as respostas recebidas (RN06).
 
 **CU-13 Autenticar-se.** O usuário entra, sai e recupera o acesso à conta (RF01). Somente contas ativas entram. O sistema aplica a autorização por organização, perfil, vínculo de gestão e participação em cada operação (RNF06).

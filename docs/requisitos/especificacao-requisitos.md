@@ -56,10 +56,11 @@ A aplicação é um sistema novo e independente, usado pelo navegador. Ela não 
 | --- | --- |
 | Administrar contas, perfis, cargos, hierarquia de gestão e perguntas padrão | RF01, RF12 |
 | Agendar, preparar e registrar feedback direto informal e formal | RF02 a RF04, RF16 |
-| Preparar e abrir o 360° e acompanhar a coleta até o encerramento, com questionário e modo de comparação | RF05, RF06, RF13, RF14 |
+| Preparar e abrir o 360°, acompanhar a coleta e prorrogar o prazo até o encerramento, com questionário e modo de comparação | RF05, RF06, RF13, RF14 |
 | Gerar, revisar e compartilhar a síntese do 360° e registrar a devolutiva | RF07, RF08, RF15 |
 | Registrar e acompanhar planos de ação | RF10, RF11 |
 | Consultar o histórico autorizado e registrar correções e complementos | RF09, RF18 |
+| Apresentar o aviso de privacidade, permitir consultar e exportar os próprios dados e aplicar a retenção | RF19 |
 
 ### 2.3. Características dos usuários
 
@@ -67,7 +68,7 @@ A aplicação é um sistema novo e independente, usado pelo navegador. Ela não 
 | --- | --- |
 | Responsável pela organização (perfil) | Administra contas, perfis, cargos, hierarquia, perguntas padrão e modelos de questionário. Cria feedback direto para qualquer pessoa da organização e consulta todo o histórico dela. É o único que cria, conduz e cancela ciclos 360°. |
 | Colaborador (perfil) | Consulta os feedbacks em que participou. Pode acrescentar fatos, apresentar autoavaliação em um feedback já criado e registrar progresso ou evidências das ações atribuídas. Responde ao 360° quando convidado. Sem liderados, não cria feedback direto. |
-| Gestor (papel) | Qualquer conta com liderados diretos, inclusive o responsável. Cria, agenda e registra feedback direto e plano de ação para seus liderados diretos, sem autorização. Pode ser liderado de outro gestor. |
+| Gestor (papel) | Qualquer conta com liderados diretos, inclusive o responsável. Cria, agenda e registra feedback direto e plano de ação para seus liderados diretos, sem autorização. Consulta o histórico de feedback direto dos liderados diretos atuais, inclusive o anterior ao vínculo, e recebe a síntese do 360° deles. Pode ser liderado de outro gestor. |
 
 Os usuários são pessoas da organização que participam do processo de feedback. Nenhum perfil exige conhecimento técnico. A autorização considera organização, perfil, vínculo de gestão e participação. Como o papel de gestor vem da hierarquia, as mesmas regras atendem a organizações com um único gestor ou com vários níveis de gestão. Respostas individuais do 360° ficam disponíveis apenas para quem as enviou. [Matriz de perfis de acesso](lista-geral.md#4-perfis-de-acesso)
 
@@ -82,13 +83,13 @@ Os usuários são pessoas da organização que participam do processo de feedbac
 ### 2.5. Suposições e dependências
 
 - A organização e seu responsável inicial já estão cadastrados quando o sistema começa a ser usado. Quem faz esse cadastro ainda não foi definido (PV-06).
-- A recuperação de acesso depende de um serviço de e-mail. Convites e lembretes por e-mail dependem de decisão (PV-05).
+- A recuperação de acesso depende de um serviço de e-mail. Convites, pendências e prazos são avisados só na aplicação (RN22.1), proposta da equipe a confirmar no PV-05.
 - As conversas de feedback acontecem fora do sistema, que registra seu preparo, resultado e acompanhamento.
 - Os requisitos marcados como **Pendente** na lista geral dependem dos pontos da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
 
 ### 2.6. Requisitos adiados
 
-- Requisitos de LGPD levantados na pesquisa documental e não incorporados, como aviso de privacidade, canal do encarregado, requisições de titulares, retenção e anonimização (PV-08).
+- Requisitos de LGPD levantados na pesquisa documental e não incorporados ao RF19 e à RN21, como canal do encarregado, registro de requisições de titulares e relatório das operações de tratamento (PV-08).
 - Autenticação multifator e metas de perda máxima de dados e de tempo de restauração (PV-07).
 - Integração com sistemas de RH (lacuna A03 da arquitetura).
 
@@ -104,7 +105,7 @@ Os usuários são pessoas da organização que participam do processo de feedbac
 
 ### 3.2. Requisitos funcionais
 
-Os requisitos funcionais RF01 a RF18 e as regras de negócio RN01 a RN20 estão na [lista geral](lista-geral.md). Cada um é um requisito pai dividido em filhos singulares e verificáveis (RF01.1, RF01.2...), cada filho com fonte, prioridade e situação. Os fluxos abaixo mostram como eles se combinam. Os passos detalhados, alternativas e exceções estão nos [casos de uso](../casos-de-uso/README.md).
+Os requisitos funcionais RF01 a RF19 e as regras de negócio RN01 a RN22 estão na [lista geral](lista-geral.md). Cada um é um requisito pai dividido em filhos singulares e verificáveis (RF01.1, RF01.2...), cada filho com fonte, prioridade e situação. Os fluxos abaixo mostram como eles se combinam. Os passos detalhados, alternativas e exceções estão nos [casos de uso](../casos-de-uso/README.md).
 
 #### 3.2.1. Feedback direto informal
 
@@ -122,8 +123,8 @@ Os requisitos funcionais RF01 a RF18 e as regras de negócio RN01 a RN20 estão 
 #### 3.2.3. Feedback 360°
 
 1. O responsável prepara o ciclo, define participantes, prazo e perguntas por competência e escolhe a escala e o modo de avaliação. Ao avaliar liderança, inclui os liderados que puderam observar o trabalho. Se o responsável for avaliado, outro responsável conduz o ciclo.
-2. Cada convidado envia sua resposta antes do prazo. A opção de observação insuficiente fica fora da média. A coleta termina no prazo ou após o último envio, e pode ser cancelada antes do compartilhamento.
-3. O sistema gera a síntese por pergunta, competência e perspectiva. O cálculo usa o modo escolhido e os limites de agregação da lista geral. O responsável revisa os destaques e libera a síntese aos destinatários autorizados.
+2. Cada convidado envia sua resposta antes do prazo, que o administrador pode prorrogar enquanto a coleta está aberta. A opção de observação insuficiente fica fora da média. A coleta termina no prazo ou após o último envio, e pode ser cancelada antes do compartilhamento.
+3. O sistema gera a síntese por pergunta, competência e perspectiva. O cálculo usa o modo escolhido e os limites de agregação da lista geral. O resultado de um grupo abaixo do mínimo passa para o grupo "outros", e as notas do gestor aparecem identificadas. O responsável revisa os destaques e libera a síntese à pessoa avaliada e ao gestor imediato dela.
 4. O responsável registra a devolutiva e as prioridades discutidas. Vincula um plano quando houver ações a executar ou verificar.
 
 #### 3.2.4. Histórico e planos de ação
@@ -158,6 +159,8 @@ Aplicam-se os critérios RNF01 a RNF09 da [lista geral](lista-geral.md#2-requisi
 | CA07 | Avaliar a mesma pergunta com e sem referência esperada, incluindo resposta sem observação e grupo abaixo do mínimo. | A síntese calcula pelo modo escolhido, exclui notas ausentes e omite o resultado que não tem base suficiente ou possa expor autoria. | RF13 a RF15 · RN07, RN13 a RN17 |
 | CA08 | Consultar uma resposta individual como responsável e tentar liberar a síntese como gestor. | A resposta fica acessível ao autor. A liberação exige o responsável autorizado e revisão dos resultados agregados. | RF07 · RN04, RN05, RN08 · RNF06, RNF09 |
 | CA09 | Registrar a devolutiva do 360°, corrigir um feedback anterior e retomar uma ação sem evidência suficiente. | Prioridades e ações ficam vinculadas. A correção preserva o original. A ação requer nova verificação ou encerramento motivado. | RF08 a RF11 · RN09 a RN11 |
+| CA10 | Um colaborador consulta e exporta os próprios dados. O responsável define o prazo de retenção, e um feedback ultrapassa esse prazo. | A exportação não inclui respostas 360° de outras pessoas nem quem as enviou. O feedback vencido é anonimizado, e os resultados agregados se mantêm. | RF19 · RN21 |
+| CA11 | Prorrogar o prazo de um ciclo aberto e de um ciclo encerrado. Gerar a síntese de um ciclo com dois pares e uma nota do gestor. Consultar as pendências de um convidado. | Só a prorrogação do ciclo aberto é aceita. As notas dos pares vão para o grupo "outros" ou são omitidas, e a nota do gestor aparece identificada. As pendências aparecem na aplicação, sem e-mail. | RF06, RF07 · RN06, RN07, RN22 |
 
 ## 4. Validação
 

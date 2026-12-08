@@ -47,7 +47,7 @@ flowchart TB
 
     SIS["<b>Aplicação web de feedback</b><br/>[Sistema de software]<br/><br/>Registra o feedback direto informal e formal,<br/>conduz a coleta do 360° e acompanha os<br/>planos de ação, separando os dados<br/>de cada organização"]
 
-    EMAIL["<b>Serviço de e-mail</b><br/>[Sistema externo]<br/><br/>Recuperação de acesso; convites<br/>e lembretes a confirmar"]
+    EMAIL["<b>Serviço de e-mail</b><br/>[Sistema externo]<br/><br/>Recuperação de acesso"]
     IDP["<b>Provedor de identidade</b><br/>[Sistema externo — opcional]<br/><br/>Autenticação, se não for<br/>feita pelo próprio sistema"]
 
     RESP -- "Administra a organização, conduz<br/>o 360° e consulta o histórico<br/>[HTTPS]" --> SIS
@@ -55,7 +55,6 @@ flowchart TB
     COLAB -- "Consulta seus feedbacks, registra<br/>progresso; responde ao 360°<br/>[HTTPS]" --> SIS
 
     SIS -- "Envia recuperação de acesso<br/>[SMTP/API]" --> EMAIL
-    SIS -. "Envia convites e lembretes<br/>(a confirmar)" .-> EMAIL
     SIS -. "Delega autenticação<br/>[OIDC]" .-> IDP
 
     classDef person fill:#08427b,stroke:#052e56,color:#ffffff
@@ -74,7 +73,7 @@ flowchart TB
 | Gestor | Pessoa | Cria, agenda e registra feedback direto e planos para seus liderados diretos, com autonomia ou aprovação. Pode ser liderado de outro gestor. | RF02 a RF04, RF16, RF17; RN18, RN19 | Proposto |
 | Colaborador | Pessoa | Consulta os feedbacks em que participou, acrescenta fatos e autoavaliação e informa o progresso das ações atribuídas. | RF03, RF09, RF11 | Proposto |
 | Aplicação web de feedback | Sistema | Objeto desta especificação. Qualquer perfil responde ao 360° quando convidado. | [Visão](../../visao.md), seções 2 e 5 | Proposto |
-| Serviço de e-mail | Externo | Recuperação de acesso. Convites e lembretes ainda sem requisito. | RF01; lacuna A01 | Recuperação proposta; convites a confirmar |
+| Serviço de e-mail | Externo | Recuperação de acesso. Convites e lembretes ficam só na aplicação (RN22.1). | RF01 · RN22 | Proposto |
 | Provedor de identidade | Externo | Alternativa à autenticação própria. | Lacuna A02 | Opcional |
 
 A integração com sistemas de RH não aparece no diagrama porque nenhum requisito a pede (lacuna A03).
@@ -215,7 +214,7 @@ Registradas no formato curto de *Architecture Decision Record*. Todas estão **p
 
 | ID | Ponto | Encaminhamento |
 | --- | --- | --- |
-| A01 | O RF01 pede recuperação de acesso, o que exige um canal como o e-mail. Nenhum requisito pede convite ou lembrete por e-mail para o 360° ou para ações vencidas; o RF11 só pede mostrar as pendências na aplicação. | Confirmar com o stakeholder. Se confirmado, criar o requisito e marcar a relação como proposta. |
+| A01 | O RF01 pede recuperação de acesso, o que exige um canal como o e-mail. Nenhum requisito pede convite ou lembrete por e-mail para o 360° ou para ações vencidas; o RF11 só pede mostrar as pendências na aplicação. | Resolvido pela equipe em 08/12/2026 com a RN22.1: avisos só na aplicação, e-mail só para recuperação. Confirmar no PV-05. |
 | A02 | Autenticação própria ou provedor de identidade externo. Nenhum requisito pede segundo fator de autenticação (PV-07). | Decidir junto com a tecnologia. |
 | A03 | Integração com sistemas de RH. | Nenhum requisito a pede; fora dos diagramas. |
 | A04 | Como guardar o vínculo entre a resposta do 360° e seu autor. Ele é necessário para impedir um segundo envio e para o autor consultar a própria resposta, mas não pode ser exposto a outros perfis. | Detalhar no modelo de dados (AD06). |
