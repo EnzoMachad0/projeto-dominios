@@ -1,5 +1,7 @@
 # Processo de negócio (BPMN)
 
+**Processo vigente.** A [definição da #61](definicao-processo-feedback.md) descreve os fluxos usados pela [visão](../../reformulacao/visao-reformulada.md) e pelos [requisitos vigentes](../../reformulacao/lista-geral-reformulada.md). Os diagramas e as tabelas abaixo registram a primeira etapa e aguardam revisão.
+
 Atende ao item "Entendimento do processo de negócio de avaliação (principais dores) — na notação de BPMN" do enunciado e à issue #10. Autoria: Luiz Augusto Vaz. Situação: **proposta para validação com o stakeholder (#25)**.
 
 Os diagramas seguem a notação BPMN 2.0 (OMG). Os arquivos `.bpmn` abrem e podem ser editados em [bpmn.io](https://demo.bpmn.io) ou no Camunda Modeler; os `.svg` são a visualização dos mesmos modelos.

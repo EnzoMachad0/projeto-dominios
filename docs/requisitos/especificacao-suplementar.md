@@ -1,5 +1,7 @@
 # Especificação suplementar
 
+**Primeira etapa.** Este documento integra a documentação original. A [versão reformulada](../reformulacao/especificacao-suplementar-reformulada.md) acompanha o processo de feedback da #61.
+
 Versão 0.2 — 23 de novembro de 2026. Situação: validada nas entrevistas E01 e E02.
 
 ## 1. Objetivo e referência

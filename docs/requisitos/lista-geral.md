@@ -1,86 +1,195 @@
 # Lista geral de requisitos
 
-**Escopo da primeira versão.** Aplicação web para preparar, registrar e acompanhar o feedback direto informal e formal, conduzir coletas de feedback 360° e manter o histórico e os planos de ação. A conversa de feedback direto e seu pedido ocorrem entre as pessoas. No 360°, as contribuições são enviadas pela aplicação.
+**Primeira etapa.** Este documento integra a documentação original. A [versão reformulada](../reformulacao/lista-geral-reformulada.md) acompanha o processo de feedback da #61.
 
-**Fontes.** [Visão do produto](../visao.md) (V) · [Processo de feedback da #61](../modelos/processo/definicao-processo-feedback.md) (P) · [Questionário](../levantamento/questionario-feedback/sintese.md) (Q) · [Entrevistas recentes](../levantamento/entrevista-feedback/sintese.md) (E) · [Pesquisa bibliográfica](../levantamento/pesquisa-literatura/sintese.md) (L) · [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md) (S) · Decisão de produto (D).
+Os códigos de entrevista E01 e E02, quando usados neste documento, identificam os registros da primeira etapa, que foram retirados da árvore atual.
 
-## 1. Requisitos funcionais
+Versão 0.3 — 23 de novembro de 2026. Lista única de requisitos funcionais (RF), não funcionais (RNF) e regras de negócio (RN), conforme a etapa 3.3 do [processo de requisitos](../PROCESSO_REQUISITOS.md). O detalhamento está na [especificação de requisitos](especificacao-requisitos.md) e na [especificação suplementar](especificacao-suplementar.md).
 
-| ID | O sistema deve | Base |
+## 1. Fontes
+
+| Código | Fonte | Situação |
 | --- | --- | --- |
-| RF-FB01 | Permitir que o responsável da organização cadastre, ative e desative contas, atribua os perfis Responsável pela organização, Gestor e Colaborador, cadastre e atribua cargos e mantenha a hierarquia de gestão. Permitir ao usuário entrar, sair e recuperar o acesso à conta. | V §§3, 6 · P §6 · D |
-| RF-FB02 | Permitir que o responsável ou o gestor autorizado registre uma conversa informal sobre um fato pontual e vincule um plano quando houver ação posterior. Identificar quem deu, quem recebeu e quem registrou o feedback. Disponibilizar o registro conforme a RN-FB01. | P §§3–4, 7 · E · D |
-| RF-FB03 | Permitir que o responsável ou o gestor autorizado inicie a preparação formal. Dar à dupla acesso ao objetivo, ao período, aos critérios, ao histórico autorizado e às evidências. Sugerir as perguntas padrão do cargo de quem recebe e permitir acrescentar perguntas específicas para a conversa. Os participantes podem acrescentar fatos, e quem recebe pode apresentar sua autoavaliação. | P §5 · Q · D |
-| RF-FB04 | Permitir que o responsável ou o gestor autorizado registre o feedback formal e seu plano de ação ao concluir a conversa, conforme as RN-FB03 e RN-FB19. | P §§5, 7 · D |
-| RF-FB05 | Permitir que o responsável da organização prepare e abra o 360° com pessoa avaliada, objetivo, período observado, data e hora de encerramento, questionário, critérios, escala numérica comum, participantes por relação de trabalho e regras de acesso. A seleção contempla feedback ascendente para quem exerce liderança, conforme a RN-FB04. A pessoa avaliada pode indicar nomes e fazer autoavaliação quando prevista. | P §6 · Q · S · D |
-| RF-FB06 | Na abertura, disponibilizar a cada participante o questionário e as regras de acesso e sigilo da autoria. Por critério, aceitar nota na escala definida ou indicação de observação insuficiente, com exemplo opcional. Mostrar à coordenação quem ainda deve responder, com acesso restrito à pendência, e encerrar a coleta conforme a RN-FB06. | P §6 · S · D |
-| RF-FB07 | Após o encerramento, preparar a síntese agregada por critério e perspectiva. Permitir ao responsável da organização revisar os resultados, indicar limites da comparação, redigir ou omitir comentários da síntese e compartilhar a versão revisada com os destinatários autorizados. | P §6 · L · S · D |
-| RF-FB08 | Permitir ao responsável da organização registrar a devolutiva do 360°, os pontos fortes e as prioridades discutidas. Vincular um plano de ação quando houver ações a executar ou verificar depois. | P §§6–7 · L · D |
-| RF-FB09 | Permitir a consulta do histórico autorizado por pessoa, modalidade e período, com acesso às evidências e ações vinculadas. Aceitar evidências descritas no registro ou referenciadas em documentos existentes e acrescentar correções ou complementos conforme a RN-FB10. | P §7 · Q · E |
-| RF-FB10 | Vincular ações ao feedback que as motivou. Para cada ação, registrar o que fazer, o resultado esperado, quem executa, quem verifica, o prazo de execução, a data de verificação e a evidência esperada. | P §7 · Q |
-| RF-FB11 | Mostrar a cada responsável suas ações e verificações pendentes e vencidas. Permitir que o executor registre progresso e evidências e que o verificador registre a conclusão, o ajuste com nova data ou o encerramento motivado, conforme a RN-FB11. | P §7 · Q · L |
-| RF-FB12 | Permitir que o responsável da organização crie, atualize e desative perguntas padrão por cargo para orientar a preparação do feedback formal. | Q · D |
-| RF-FB13 | Permitir que o responsável pela organização crie e reutilize modelos de questionário 360°. Antes de abrir um ciclo, pode montar o questionário do zero ou copiar um modelo, organizar perguntas por competência e adaptar a redação, a ordem e os grupos aos quais cada pergunta se aplica. | P §6 · S · D |
-| RF-FB14 | Permitir que o responsável pela organização escolha, antes da coleta, entre avaliar só o desempenho atual, comparar o atual com uma referência única que ele define ou pedir a cada respondente as notas atual e desejada. Apresentar a escala e as opções correspondentes no questionário. | S · D |
-| RF-FB15 | Apresentar no relatório 360° as médias por pergunta e por competência, separadas por perspectiva. Quando houver nível esperado, mostrar a diferença em relação ao desempenho atual. Sugerir pontos fortes e prioridades de desenvolvimento para revisão de quem conduz a devolutiva. | P §6 · S · D |
-| RF-FB16 | Permitir que o responsável e o gestor autorizado agendem, reagendem e cancelem conversas de feedback direto, informando participantes, data e hora. Mostrar a agenda aos envolvidos. | P §§4–5 · D |
-| RF-FB17 | Permitir que o responsável defina a autonomia de cada gestor. Se a criação depender de autorização, permitir que o gestor envie uma solicitação, que o responsável aprove ou recuse e que as partes consultem a decisão. | D |
-| RF-FB18 | Permitir que o responsável consulte o histórico de feedbacks formais e informais da organização, incluindo seus planos de ação, e as sínteses agregadas dos ciclos 360°. | V §6 · D |
+| E01 | Entrevista com o stakeholder e esclarecimentos posteriores. | Realizada — oral, sem gravação; registro em resumo anotado |
+| E02 | Entrevista com a professora da disciplina, em 20/10/2026. | Realizada — oral, sem gravação e sem anotação das respostas |
+| Q01, Q02 | Questionários de levantamento. | **Pendentes** |
+| SA | [Análise do sistema análogo Culture Amp](../levantamento/sistemas-analogos/culture-amp/analise.md). | Realizada |
+| DOC | [Pesquisa documental sobre LGPD e ISO/IEC 25010](../levantamento/pesquisa-documental.md). | Realizada |
+| ENU | Enunciado da disciplina (`trabalho_da_disciplina_de_domnio.pdf`). | Consultado |
 
-## 2. Requisitos não funcionais
+A versão 0.2 incorporou a síntese das entrevistas (identificadores locais `SIN-*`) e a análise do sistema análogo (SA). A versão 0.3 registra a validação: todos os requisitos desta lista foram confirmados nas entrevistas E01 e E02, conforme registro da equipe em 23/11/2026, e as decisões tomadas resolveram os conflitos C01 e C02 e as pendências PV03, PV04, PV05 e PV07 (seção 7). A seção 9 registra a correspondência entre os identificadores locais e os desta lista. Quando Q01 e Q02 forem concluídos, seus requisitos devem ser incorporados com os mesmos identificadores, quando confirmarem um item existente, ou com novos identificadores na sequência.
 
-Os critérios abaixo cobrem as nove características do modelo de qualidade de produto da [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html). As metas numéricas e os navegadores de referência são parâmetros iniciais de homologação propostos para o projeto.
+## 2. Convenções
 
-| ID | Característica | Critério de aceitação |
-| --- | --- | --- |
-| RNF-FB01 | Adequação funcional | Os testes de aceitação reproduzem os exemplos informal e formal do processo #61 e um 360° encerrado no prazo com respostas pendentes. Verificar o informal sem plano, o formal com perguntas do cargo, plano e evidência, e a síntese do 360° com feedback ascendente e observação insuficiente. |
-| RNF-FB02 | Eficiência de desempenho | Em homologação, com 20 usuários simultâneos e 1.000 registros no histórico, salvar um feedback, enviar uma resposta 360° e consultar o histórico retornam em até 2 segundos no percentil 95 de cada operação. |
-| RNF-FB03 | Compatibilidade | Os três fluxos funcionam nas versões estáveis usadas na homologação do Chrome e do Firefox, sem extensões. Um registro gravado em um navegador pode ser consultado no outro com os mesmos dados e permissões. |
-| RNF-FB04 | Capacidade de interação | Os fluxos principais podem ser executados por teclado, com foco visível e campos rotulados. Em caso de erro de preenchimento, indicar o campo e o que corrigir, preservando as demais entradas. |
-| RNF-FB05 | Confiabilidade | Em caso de falha de gravação ou repetição do envio, preservar o último estado confirmado e impedir respostas duplicadas ou publicações parciais. Demonstrar a restauração do histórico, das respostas e dos planos a partir de uma cópia de segurança. |
-| RNF-FB06 | Segurança da informação | Usar HTTPS e verificar no servidor o perfil e o vínculo com o registro em cada operação, inclusive no acesso por link direto. Testar restrições entre organizações, entre níveis de gestão e em criações que dependam de aprovação. Testar que só o próprio autor consulta sua resposta individual no 360° e que a síntese não vincula contribuições a autores. Registrar alterações de permissões, decisões de aprovação e publicações com data e responsável, preservando o sigilo das respostas. |
-| RNF-FB07 | Manutenibilidade | Manter testes automatizados para autorização, encerramento da coleta, cálculo das notas válidas, proteção de grupos pequenos e conclusão de ações. Cobrir também o cálculo por competência e as duas formas de comparação com o nível esperado. Os testes devem ser executáveis sem dados reais de colaboradores. |
-| RNF-FB08 | Flexibilidade | Atualizar perguntas padrão por cargo e ajustar critérios, escala e prazo de um novo ciclo pela aplicação, sem alteração de código. Preservar o conteúdo dos registros formais e dos ciclos já abertos. |
-| RNF-FB09 | Segurança operacional | Se faltar revisão ou não for possível aplicar as regras de proteção de autoria, bloquear o compartilhamento da síntese, manter o conteúdo restrito e informar a causa a quem conduz a devolutiva. |
+- **Identificadores:** estáveis; um identificador removido não é reutilizado. Requisitos da pesquisa documental mantêm o sufixo `DOC` de sua origem.
+- **Prioridade:** **Essencial** (sem ele a primeira versão não atende ao objetivo), **Importante** (agrega valor relevante, mas admite solução provisória) e **Desejável** (pode ficar para versão futura). A prioridade é uma proposta da equipe e precisa ser discutida com o stakeholder.
+- **Situação:** **Validado** (confirmado explicitamente pelo stakeholder; a fonte da confirmação aparece entre parênteses), **Proposto** (levantado, aguardando validação) e **Pendente** (depende de decisão registrada). Na versão 0.3, todos os itens estão validados.
 
-## 3. Regras de negócio
+## 3. Requisitos funcionais
 
-| ID | Regra |
-| --- | --- |
-| RN-FB01 | A organização indica um responsável inicial. Cada operação exige conta ativa e autorização na organização. O responsável consulta os feedbacks diretos da sua organização. Gestor e colaborador consultam os feedbacks diretos em que participaram, inclusive após mudança de vínculo. No 360°, aplicar o sigilo da RN-FB05 a todos os perfis. |
-| RN-FB02 | Todo feedback registrado identifica data da devolutiva, origem, destinatário, fato e contexto, impacto e mensagem. Indicar se a mensagem contém pontos positivos, construtivos ou ambos e o que vale manter ou mudar. No direto, a origem é a pessoa que deu o feedback. No 360°, a origem é apresentada por perspectiva, conforme os limites de agregação da RN-FB07. |
-| RN-FB03 | O informal pode ocorrer entre colegas ou entre gestor e liderado, em qualquer direção. Priorizar o registro mesmo quando a conversa for suficiente. Gestor e liderado podem dar ou receber feedback formal. Para finalizar o registro da conversa, o responsável ou gestor autorizado registra ao menos uma ação, inclusive para manter uma prática. No informal e no 360°, o plano é necessário quando houver ação que exija execução ou verificação posterior. |
-| RN-FB04 | O responsável da organização confirma os participantes antes de abrir o 360°. Cada observador conhece o trabalho da pessoa avaliada e contribui em um único grupo de relação. A coleta prevê ao menos duas perspectivas de outras pessoas. Quando a pessoa avaliada exerce liderança, incluir os liderados que tiveram oportunidade de observar sua atuação. Quando o responsável é avaliado, outro responsável da organização administra o ciclo, revisa e libera a síntese. |
-| RN-FB05 | Ao abrir o 360°, fixar participantes, critérios, escala, prazo e regras de acesso. O responsável que administra o ciclo acompanha pendências sem acessar o conteúdo das respostas, e a pessoa avaliada não vê quem respondeu. A resposta individual, inclusive a autoavaliação e os exemplos, é privada e fica disponível apenas a quem a enviou. Após o encerramento, o responsável revisa a síntese agregada. |
-| RN-FB06 | A coleta aceita um envio final por participante antes de vencer o prazo. Encerra no prazo ou assim que todos os participantes previstos enviarem suas respostas. O responsável que administra o ciclo pode cancelá-lo antes do compartilhamento, informando o motivo. Encerrar ou cancelar bloqueia novos envios e preserva o registro do ciclo e as respostas já recebidas. |
-| RN-FB07 | A síntese apresenta médias de notas válidas por critério e perspectiva. Observação insuficiente conta como resposta enviada e fica fora da média. Exibir o resultado somente com ao menos três observadores com notas válidas naquele critério. A revisão pode reunir perspectivas comparáveis se o agrupamento proteger a autoria e as mesmas notas não aparecerem em outro grupo. Se faltar base ou houver risco de identificação, omitir o resultado e indicar a limitação. A autoavaliação aparece separadamente na consulta privada da pessoa avaliada. |
-| RN-FB08 | Quem conduz a devolutiva revisa a síntese agregada antes de compartilhá-la. Os destinatários consultam apenas a versão liberada, sem respostas individuais, nomes de respondentes ou exemplos que permitam identificá-los. Após o compartilhamento, a coleta permanece encerrada. Aplicar a mesma proteção a correções e à comparação entre versões. |
-| RN-FB09 | O acesso a registros, ações, complementos e evidências respeita a autorização de cada item. Um responsável pelo plano consulta apenas os dados necessários à ação que lhe foi atribuída, conforme a confidencialidade do feedback de origem. |
-| RN-FB10 | Preservar o registro original com a autoria e a data do registro. Correções ou complementos ficam vinculados ao original, com autoria e data próprias. A desativação de conta mantém sua identificação no histórico autorizado. |
-| RN-FB11 | Uma ação só é concluída quando o verificador registra evidência compatível com o resultado esperado. Se faltar evidência ou resultado, registrar se houve oportunidade e apoio, ajustar a ação, o apoio ou o prazo e marcar nova verificação. Se a ação deixar de ser pertinente, registrar o motivo do encerramento. O plano termina quando todas as ações forem concluídas ou encerradas. |
-| RN-FB12 | As perguntas padrão são selecionadas pelo cargo de quem recebe o feedback formal. A dupla pode complementar o roteiro para aquela conversa. Alterações no catálogo valem para novas preparações e preservam as perguntas já vinculadas a uma conversa. |
-| RN-FB13 | Cada pergunta do 360° avalia um comportamento observável e pertence a uma competência. A coordenação decide quais perspectivas podem responder a cada pergunta. A versão usada no ciclo, incluindo escala e referências, fica fixa após a abertura. Alterações no modelo valem para novos ciclos. |
-| RN-FB14 | A escala padrão de desempenho vai de 1 a 5: muito abaixo do esperado, abaixo do esperado, dentro do esperado, acima do esperado e muito acima do esperado. A escala escolhida deve ser comum às perspectivas do ciclo. A opção “não tive oportunidade de observar” fica disponível em cada pergunta e não gera nota. |
-| RN-FB15 | No modo de referência única, a coordenação define uma nota esperada por pergunta antes da coleta. A diferença é a nota esperada menos a média das notas atuais válidas. No modo atual × desejado, a diferença é a média de (nota desejada − nota atual) entre respostas com o par completo. Ambos os cálculos seguem o mínimo e a privacidade da RN-FB07. No modo apenas atual, mostrar a média atual. |
-| RN-FB16 | Por perspectiva, calcular a nota da competência pela média simples das médias publicáveis de suas perguntas. Para comparar uma competência entre perspectivas, usar o mesmo conjunto de perguntas publicáveis em cada uma. Se faltar base comum, sinalizar a limitação. Resultados omitidos por privacidade não entram em nenhum resumo exibido. |
-| RN-FB17 | Sugerir como pontos fortes os itens com maiores médias atuais e, como prioridades, os itens com maiores diferenças positivas em relação ao esperado. Quando o ciclo avalia só o desempenho atual, as menores médias orientam as sugestões de melhoria. Quem conduz a devolutiva pode ajustar a seleção e a ordem dos destaques antes de publicar, preservando as notas calculadas. |
-| RN-FB18 | O vínculo de gestão identifica a quem cada pessoa se reporta, dentro da organização e sem ciclos. Um gestor pode ser liderado de outro gestor. A autorização de criação do gestor se aplica aos liderados diretos. Quando recebe feedback do gestor acima, participa como pessoa avaliada e mantém as permissões que já tem sobre seus próprios liderados. |
-| RN-FB19 | O responsável pode criar feedbacks diretos da organização e registrar informais ascendentes ou entre colegas em nome dos envolvidos. O gestor pode registrar o feedback direto que dá a um liderado imediato se tiver autonomia ou autorização. A solicitação registra gestor, destinatário, modalidade e situação. A decisão registra o responsável e a data. Quando exigida, a aprovação vale para um feedback e seu agendamento. Alterar destinatário ou modalidade exige nova aprovação. |
-| RN-FB20 | A autorização para criar o feedback também permite agendar ou reagendar a conversa correspondente. Alterações e cancelamentos ficam visíveis aos participantes. Um agendamento cancelado permanece registrado com autoria e data. |
+| ID | Descrição resumida | Fonte | Prioridade | Situação |
+| --- | --- | --- | --- | --- |
+| RF01 | Autenticar contas ativas e verificar perfil e escopo em cada operação. | E01, DOC | Essencial | Validado (E01, E02) |
+| RF02 | RH mantém usuários (nome, cargo, time, perfil, e-mail), sem exclusão física. | E01 | Essencial | Validado (E01, E02) |
+| RF03 | RH mantém times (nome, setor, gestor), sem exclusão física. | E01 | Essencial | Validado (E01, E02) |
+| RF04 | RH mantém relações de trabalho simétricas, sem autorrelação nem duplicatas. | E01 | Essencial | Validado (E01, E02) |
+| RF05 | RH mantém parâmetros com pergunta, grupo e tipo de avaliação (`score`). | E01 | Essencial | Validado (E01, E02) |
+| RF06 | RH mantém grupos de parâmetros com título e descrição. | E01 | Essencial | Validado (E01, E02) |
+| RF07 | RH remaneja parâmetros entre grupos sem alterar coletas publicadas. | E01 | Importante | Validado (E01, E02) |
+| RF08 | RH (toda a organização) e gestor (times sob sua responsabilidade) configuram coletas: modalidade, período, questionário e participantes. | E01 | Essencial | Validado (E01, E02) |
+| RF09 | Abrir a coleta publica cópia imutável do questionário e congela os participantes. | E01 | Essencial | Validado (E01, E02) |
+| RF10 | Nas coletas recíprocas, gerar as avaliações nos dois sentidos para cada par, sem duplicatas; a autoavaliação é tratada no RF22. | E01 | Essencial | Validado (E01, E02) |
+| RF11 | Avaliador mantém respostas em rascunho dentro do período da coleta. | E01 | Essencial | Validado (E01, E02) |
+| RF12 | Avaliador envia o questionário completo; depois do envio, as respostas ficam imutáveis. | E01 | Essencial | Validado (E01, E02) |
+| RF13 | RH e gestor, no escopo da RN14, acompanham, encerram e cancelam coletas, cancelando pendências no encerramento. | E01 | Essencial | Validado (E01, E02) |
+| RF14 | Consultar histórico individual com filtros, respeitando permissões. | E01, ENU | Essencial | Validado (E01, E02) |
+| RF15 | Analisar resultados por usuário: médias normalizadas, proporções de Sim/Não e evolução. | E01, ENU | Essencial | Validado (E01, E02) |
+| RF16 | Registrar eventos de auditoria das mudanças administrativas e transições de estado. | E01, DOC, SA | Importante | Validado (E01, E02) |
+| RF17 | Avaliação 360°: o responsável seleciona o avaliado e os participantes por papel (gestor, colegas, subordinados e o próprio avaliado). | E01, ENU, SA | Essencial | Validado (E01, E02) |
+| RF18 | Plano de ação vinculado a um feedback, com metas, ações, responsáveis, prazos e pontos de verificação, e registro do progresso. | E01, ENU, SA | Essencial | Validado (E01, E02) |
+| RF19 | Classificar cada feedback como formal ou informal e como positivo ou construtivo, em eixos independentes. | E01, ENU | Essencial | Validado (E01, E02) |
+| RF20 | Registrar feedback informal motivado por um evento, sem abrir uma coleta. | E01, ENU | Essencial | Validado (E01, E02) |
+| RF21 | Registrar o contexto do feedback: fato motivador, impactos, data, emissor, receptor e conteúdo, com questionário opcional. | E01 | Essencial | Validado (E01, E02) |
+| RF22 | Autoavaliação: o colaborador avalia a si mesmo, isoladamente ou como parte de um 360°. | E01 | Essencial | Validado (E01, E02) |
+| RF-DOC-01 | Aviso de privacidade antes do primeiro uso e sempre acessível. | DOC | Essencial | Validado (E01, E02) |
+| RF-DOC-02 | Contato do encarregado ou canal do titular em local de destaque. | DOC | Importante | Validado (E01, E02) |
+| RF-DOC-03 | Titular consulta os dados mantidos sobre ele. | DOC | Importante | Validado (E01, E02) |
+| RF-DOC-04 | Registrar requisições de titulares e alertar sobre o prazo de 15 dias. | DOC | Desejável | Validado (E01, E02) |
+| RF-DOC-05 | Corrigir dados cadastrais inexatos. | DOC | Essencial | Validado (E01, E02) — atendido por RF02 |
+| RF-DOC-06 | Titular registra contestação de feedback recebido, sem alterar o original. | DOC | Desejável | Validado (E01, E02) |
+| RF-DOC-07 | Anonimizar de forma irreversível, ou bloquear, dados pessoais ao fim do prazo de retenção ou a pedido do titular (RN12). | DOC | Importante | Validado (E01, E02) |
+| RF-DOC-08 | Configurar prazo de retenção e sinalizar registros vencidos para anonimização. | DOC | Importante | Validado (E01, E02) |
+| RF-DOC-09 | Exportar dados do titular em formato estruturado. | DOC | Desejável | Validado (E01, E02) |
+| RF-DOC-10 | Registrar e revogar consentimento, quando for a base legal. | DOC | Desejável | Validado (E01, E02) |
+| RF-DOC-11 | Informar compartilhamentos com terceiros. | DOC | Desejável | Validado (E01, E02) |
+| RF-DOC-12 | Relatório das operações de tratamento. | DOC | Desejável | Validado (E01, E02) |
+| RF-DOC-13 | Listar titulares afetados em incidente. | DOC | Desejável | Validado (E01, E02) |
+| RF-DOC-14 | Orientar o avaliador a não incluir dados sensíveis em comentários. | DOC | Importante | Validado (E01, E02) |
 
-A privacidade das respostas individuais no 360° é obrigatória. O mínimo de três notas válidas por grupo e critério é o parâmetro inicial proposto para reduzir a identificação indireta. [Processo da #61](../modelos/processo/definicao-processo-feedback.md#6-processo-do-feedback-360) · [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md#6-confidencialidade-segurança-e-limites)
+## 4. Regras de negócio
 
-## 4. Perfis de acesso
+| ID | Descrição resumida | Fonte | Prioridade | Situação |
+| --- | --- | --- | --- | --- |
+| RN01 | Reciprocidade (coletas recíprocas): cada par gera dois sentidos, criados e cancelados na mesma transação. | E01 | Essencial | Validado (E01, E02) |
+| RN02 | Unicidade de avaliação por coleta, avaliador e receptor, e de resposta por pergunta; avaliador e receptor só coincidem na autoavaliação. | E01 | Essencial | Validado (E01, E02) |
+| RN03 | Elegibilidade: usuários e times ativos; relação de trabalho no modo PARES. | E01 | Essencial | Validado (E01, E02) |
+| RN04 | Composição: parâmetro com um grupo atual; sem repetição na mesma coleta. | E01 | Essencial | Validado (E01, E02) |
+| RN05 | Preservação: a abertura congela questionário, modo e pares. | E01 | Essencial | Validado (E01, E02) |
+| RN06 | Tipo de avaliação: valores aceitos conforme `ESCALA_0_10`, `ESCALA_0_5` ou `BOOLEANO`. | E01 | Essencial | Validado (E01, E02) |
+| RN07 | Estados da coleta e transições permitidas. | E01 | Essencial | Validado (E01, E02) |
+| RN08 | Estados da avaliação; feedback herda o estado. | E01 | Essencial | Validado (E01, E02) |
+| RN09 | Independência e liberação: cada avaliação é respondida sem acesso às demais; em todas as modalidades, o resultado só fica visível ao avaliado depois de liberado pelo gestor ou pelo RH, no escopo da RN14. | E01 | Essencial | Validado (E01, E02) — PV03 e PV04 resolvidas |
+| RN10 | Fórmulas de cálculo dos indicadores. | E01, DOC | Essencial | Validado (E01, E02) |
+| RN11 | Comparabilidade entre coletas. | E01 | Importante | Validado (E01, E02) |
+| RN12 | Não há exclusão física de dados no uso operacional; ao fim do prazo de retenção, os dados pessoais são anonimizados de forma irreversível. | E01 | Essencial | Validado (E01, E02) — conflito C01 resolvido |
+| RN13 | Ciclo de desenvolvimento: o plano de ação sucede o feedback que o motivou e antecede o feedback que avalia seus resultados; é opcional quando não há ação acordada. | E01 | Essencial | Validado (E01, E02) |
+| RN14 | Escopo de atuação: o gestor cria e acompanha avaliações e planos dos times sob sua responsabilidade; o RH atua em toda a organização. | E01 | Essencial | Validado (E01, E02) |
+| RN15 | Regras por modalidade: recíproca (pares ou times) com dois sentidos; 360° com atribuições por papel, sem reciprocidade; autoavaliação com avaliador igual ao receptor; feedback informal sem coleta. A liberação segue a RN09 e a identificação do avaliador, a RN-DOC-02. | E01 | Essencial | Validado (E01, E02) |
+| RN16 | Feedback baseado em fatos: o registro descreve fatos e impactos, sem verificação automática da veracidade pelo sistema. | E01 | Importante | Validado (E01, E02) |
+| RN-DOC-01 | Cada dado coletado deve ter finalidade definida. | DOC | Essencial | Validado (E01, E02) |
+| RN-DOC-02 | Identificação do avaliador por modalidade: nas coletas recíprocas e no 360°, o avaliador não é identificado ao avaliado, exceto a resposta do gestor direto no 360°; no feedback informal, o emissor é identificado. | DOC | Importante | Validado (E01, E02) |
+| RN-DOC-03 | Número mínimo de respondentes para exibir resultados anônimos. | DOC | Importante | Validado (E01, E02) |
+| RN-DOC-04 | Dados usados apenas para as finalidades informadas. | DOC | Essencial | Validado (E01, E02) |
+| RN-DOC-05 | Questionários não solicitam dados sensíveis. | DOC | Essencial | Validado (E01, E02) |
+| RN-DOC-06 | Decisões sobre o colaborador não podem ser unicamente automatizadas. | DOC | Importante | Validado (E01, E02) |
 
-| Operação | Responsável pela organização | Gestor | Colaborador |
+## 5. Requisitos não funcionais
+
+O detalhamento, com condição e critério de verificação, está na [especificação suplementar](especificacao-suplementar.md).
+
+| ID | Característica ISO/IEC 25010:2023 | Descrição resumida | Fonte | Prioridade | Situação |
+| --- | --- | --- | --- | --- | --- |
+| RNF01 | *Security* | Autenticação e autorização validadas no servidor, negando por padrão. Consolida RNF-DOC-01. | E01, DOC, SA | Essencial | Validado (E01, E02) |
+| RNF02 | *Reliability* / *Security* (*integrity*) | Operações críticas transacionais, sem duplicatas sob concorrência. Consolida RNF-DOC-07. | E01, DOC | Essencial | Validado (E01, E02) |
+| RNF03 | *Interaction capability* / *Flexibility* | Uso por teclado, rótulos e telas de 360 a 1.440 px. Consolida RNF-DOC-13 e RNF-DOC-14. | E01, DOC | Importante | Validado (E01, E02) |
+| RNF04 | *Performance efficiency* | 95% das consultas em até 2 s com 50 usuários simultâneos. Consolida RNF-DOC-15. | E01, DOC | Importante | Validado (E01, E02) |
+| RNF05 | *Reliability* (*recoverability*) | Backup diário e restauração em até 4 h. Consolida RNF-DOC-09. | E01, DOC | Importante | Validado (E01, E02) |
+| RNF06 | *Security* (*accountability*) | Auditoria protegida contra alteração. Consolida RNF-DOC-06. | E01, DOC | Essencial | Validado (E01, E02) |
+| RNF07 | *Security* (*confidentiality*) | Restringir dados ao escopo autorizado e não registrar respostas em logs. | E01, DOC, SA | Essencial | Validado (E01, E02) |
+| RNF08 | *Security* (*confidentiality*) | Comunicação cifrada com TLS/HTTPS. Consolida RI03 e RNF-DOC-04. | E01, DOC, SA | Essencial | Validado (E01, E02) |
+| RNF09 | *Security* (*authenticity*) | Política de senha e MFA para perfis administrativos. Consolida RNF-DOC-03. | DOC | Importante | Validado (E01, E02) |
+| RNF10 | *Security* (*confidentiality*) | Armazenamento protegido de credenciais e comentários. Consolida RNF-DOC-05. | DOC | Importante | Validado (E01, E02) |
+| RNF11 | *Security* (*resistance*) | Limitar tentativas de login e não liberar com vulnerabilidade crítica conhecida. Consolida RNF-DOC-08. | DOC | Importante | Validado (E01, E02) |
+| RNF12 | *Functional suitability* (*correctness*) | Indicadores com fórmula documentada e casos de referência. Consolida RNF-DOC-10. | DOC | Essencial | Validado (E01, E02) |
+| RNF13 | *Interaction capability* (*self-descriptiveness*, *user error protection*) | Informar quem verá a resposta; preservar rascunho e confirmar o envio. Consolida RNF-DOC-11 e RNF-DOC-12. | DOC | Importante | Validado (E01, E02) |
+| RNF14 | *Maintainability* (*testability*) | Regras de visibilidade cobertas por testes automatizados. Consolida RNF-DOC-16. | DOC | Importante | Validado (E01, E02) |
+| RNF15 | *Compatibility* (*interoperability*) | Integração com sistemas de RH em formato documentado, se houver. Consolida RNF-DOC-17. | DOC | Desejável | Validado (E01, E02) |
+| RNF16 | *Security* (*confidentiality*) | Em avaliações anônimas, nenhuma saída do sistema revela o autor. Consolida RNF-DOC-02. | DOC, ENU | Desejável | Validado (E01, E02) |
+
+## 6. Duplicidades tratadas
+
+Requisitos não funcionais equivalentes foram unidos sob um único identificador (`RNFxx`), mantendo o identificador documental de origem na descrição para não perder a rastreabilidade. RF-DOC-05 é atendido pela alteração de cadastro do RF02 e não gera funcionalidade nova.
+
+## 7. Conflitos registrados
+
+| ID | Conflito | Itens | Encaminhamento |
 | --- | --- | --- | --- |
-| Administrar contas, perfis, cargos e vínculos de gestão | Na própria organização | — | — |
-| Manter perguntas padrão por cargo para o formal | Na própria organização | — | — |
-| Definir autonomia de gestores e decidir solicitações | Na própria organização | Pode solicitar autorização | — |
-| Criar, agendar, registrar feedback direto e definir o plano | Na própria organização, inclusive em nome dos envolvidos | Para seus liderados diretos, com autonomia ou aprovação | — |
-| Consultar feedback direto e histórico | Na própria organização | Quando participou | Quando participou |
-| Contribuir em feedback direto já criado | Pode registrar a conversa e o plano | Pode acrescentar fatos como participante e apresentar autoavaliação ao receber | Pode acrescentar fatos como participante e apresentar autoavaliação ao receber |
-| Acompanhar ações do plano | Pode consultar os planos da organização e registrar verificações | Pode gerir os planos dos feedbacks que registra e contribuir nas ações atribuídas | Pode informar progresso e evidências das ações atribuídas |
-| Configurar, abrir e encerrar o 360° | Na própria organização, conforme RN-FB04 | — | — |
-| Revisar, compartilhar e consultar sínteses 360° | Acessa sínteses agregadas na organização, conforme RN-FB05 e RN-FB08 | Pode consultar a própria síntese após liberação | Pode consultar a própria síntese após liberação |
-| Responder ao 360° | Quando convidado | Quando convidado | Quando convidado |
+| C01 | A E01 definiu que nenhum dado é excluído fisicamente, mas a LGPD (arts. 15, 16 e 18) prevê eliminação ou anonimização ao fim do tratamento ou a pedido do titular. | RN12 × RF-DOC-07, RF-DOC-08 | **Resolvido (E01, E02; PV05):** sem exclusão física no uso operacional e anonimização irreversível ao fim do prazo de retenção, configurado pela organização (RF-DOC-08). |
+| C02 | A E01 propôs avaliação identificada, enquanto o README e o enunciado citam anonimato. | RN09, PV04 × RN-DOC-02, RN-DOC-03, RNF16 | **Resolvido (E01, E02; PV04, D-03):** identificação por modalidade (RN-DOC-02), número mínimo de respondentes para exibir resultados anônimos (RN-DOC-03) e liberação pelo gestor ou pelo RH (RN09). |
+
+## 8. Cobertura do escopo do enunciado
+
+| Tema do enunciado | Requisitos | Situação |
+| --- | --- | --- |
+| Modalidades de feedback (chefe-colaborador, pares, 360°) | RF08, RF10, RF17, RF22, RN15 | Coberto |
+| Tipos de feedback (formal, informal, positivo e construtivo) | RF19, RF20, RF21 | Coberto |
+| Questionários de competências | RF05 a RF09 | Coberto |
+| Relatórios e indicadores | RF15, RN10, RNF12 | Coberto |
+| Histórico e evolução | RF14, RF15, RN11 | Coberto |
+| Planos de ação e desenvolvimento | RF18, RN13 | Coberto |
+| Confidencialidade, anonimato e LGPD | RN09, RN-DOC-02, RN-DOC-03, RNF07, RNF16, RF-DOC-01 a 14 | Coberto; conflitos C01 e C02 resolvidos |
+| Plataforma web e uso em dispositivos móveis | RI01, RNF03 | Coberto |
+
+## 9. Correspondência com a síntese e o sistema análogo
+
+### 9.1. Síntese das entrevistas
+
+| ID local | Requisito nesta lista |
+| --- | --- |
+| SIN-RF01, SIN-RF07, SIN-RF08 | RF21 |
+| SIN-RF02, SIN-RF03 | RF19 |
+| SIN-RF04 | RF10, RF17, RF22 |
+| SIN-RF05 | RF08, RN14 |
+| SIN-RF06 | RF17 |
+| SIN-RF09, SIN-RF10 | RF18 |
+| SIN-RF11 | RF20 |
+| SIN-RF12 | RF01 a RF04 |
+| SIN-RF13 | RF05 a RF07 |
+| SIN-RF14 | RF08 a RF10, RF17 |
+| SIN-RF15 | RF11, RF12 |
+| SIN-RF16 | RF13 |
+| SIN-RF17 | RF14, RF15, RN10, RN11 |
+| SIN-RF18 | RF16 |
+| SIN-RN01 | RN12 |
+| SIN-RN02 | RN16 |
+| SIN-RN03 | RN13 |
+| SIN-RN04 | RN01, RN02, RN15 |
+| SIN-RN05 | RN05, RN09, RN15 |
+| SIN-RN06 | RN10, RN11 |
+| SIN-RN07 | RN14 |
+| SIN-RNF01 a SIN-RNF05 | RNF01 a RNF07 |
+
+### 9.2. Sistema análogo
+
+A análise do Culture Amp usa identificadores próprios, que não se confundem com os desta lista. Ela confirma itens existentes e não gerou requisito sem correspondência.
+
+| Proposta da análise (SA) | Requisito nesta lista |
+| --- | --- |
+| Feedback 360° (seção 3.2) | RF17 |
+| Feedback contínuo (seção 3.3) | RF20, RF21 |
+| Planos de ação e metas (seções 3.5 e 3.6) | RF18, RN13 |
+| RNF-LGPD-01 e RNF-LGPD-06 (finalidade e necessidade) | RF-DOC-01, RN-DOC-01, RN-DOC-04 |
+| RNF-LGPD-02 e RN01 da análise (acesso autorizado) | RF01, RNF01 |
+| RNF-LGPD-03 e RN03 da análise (confidencialidade) | RNF07 |
+| RNF-LGPD-04 (registro de operações) | RF16, RNF06 |
+| RNF-LGPD-05 (direitos dos titulares) | RF-DOC-03 a RF-DOC-06 |
+| RNF-LGPD-07 (retenção e descarte) | RF-DOC-08 (conflito C01) |
+| RNF-LGPD-08 (proteção em trânsito e armazenamento) | RNF08, RNF10 |
+| RN02, RN04 e RN05 da análise (ciclo válido, registro do envio, imutabilidade) | RF12, RN07, RN08 |
+
+Calibração, reuniões individuais, reconhecimento e pesquisas de engajamento (seções 3.7 a 3.11 da análise) ficam fora desta versão.
+
+## 10. Próximos passos
+
+1. Incorporar os questionários (#7, #8).
+2. Manter a especificação e a matriz de rastreabilidade alinhadas a esta versão.

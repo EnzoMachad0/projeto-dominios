@@ -1,5 +1,9 @@
 # Especificação de requisitos (IEEE 830)
 
+**Primeira etapa.** Este documento integra a documentação original. A [versão reformulada](../reformulacao/especificacao-requisitos-reformulada.md) acompanha o processo de feedback da #61.
+
+Os códigos de entrevista E01 e E02, quando usados neste documento, identificam os registros da primeira etapa, que foram retirados da árvore atual.
+
 Sistema de criação e gerenciamento de feedbacks. Versão 0.4. Data: 23 de novembro de 2026. Situação: validada nas entrevistas E01 e E02. Estrutura adotada: IEEE 830-1998 (seções 1 a 3), complementada por pendências (seção 4) e rastreabilidade (seção 5).
 
 ## 1 Introdução
@@ -29,7 +33,7 @@ Os identificadores `RF` representam requisitos funcionais, `RNF` requisitos não
 Os códigos de fonte (E01, E02, SA, ENU e DOC) são os mesmos da [lista geral](lista-geral.md), seção 1.
 
 - E01 — Entrevista com o stakeholder e esclarecimentos posteriores: entidades, campos, perfis, seleção por pares ou times, PROF como profissional, ausência de exclusão física e score como tipo de avaliação.
-- E02 — [Entrevista com a professora da disciplina](../levantamento/entrevistas/E02-entrevista-professora.md), em 20/10/2026, oral, sem gravação e sem anotação das respostas. Junto com a E01, confirmou os requisitos desta especificação.
+- E02 — Entrevista com a professora da disciplina, em 20/10/2026, oral, sem gravação e sem anotação das respostas. Junto com a E01, confirmou os requisitos desta especificação.
 - SA — [Análise do sistema análogo Culture Amp](../levantamento/sistemas-analogos/culture-amp/analise.md): modalidades de feedback, planos de ação e controles de privacidade.
 - ENU — `trabalho_da_disciplina_de_domnio.pdf`, páginas 1 e 2: contexto de gestão de competências, plataforma web e objetivos complementares; página 3: artefatos de requisitos e modelagem solicitados pela disciplina.
 - IEEE 830 — [norma de 1998](https://standards.ieee.org/ieee/830/1222/): referência para a organização da especificação, e não fonte de requisitos.
