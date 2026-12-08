@@ -55,7 +55,6 @@ A aplicação é um sistema novo e independente, usado pelo navegador. Ela não 
 | Função | Requisitos |
 | --- | --- |
 | Administrar contas, perfis, cargos, hierarquia de gestão e perguntas padrão | RF01, RF12 |
-| Controlar a autonomia dos gestores e decidir solicitações de autorização | RF17 |
 | Agendar, preparar e registrar feedback direto informal e formal | RF02 a RF04, RF16 |
 | Preparar e abrir o 360° e acompanhar a coleta até o encerramento, com questionário e modo de comparação | RF05, RF06, RF13, RF14 |
 | Gerar, revisar e compartilhar a síntese do 360° e registrar a devolutiva | RF07, RF08, RF15 |
@@ -66,11 +65,11 @@ A aplicação é um sistema novo e independente, usado pelo navegador. Ela não 
 
 | Perfil | Acesso |
 | --- | --- |
-| Responsável pela organização | Administra contas, perfis, cargos, hierarquia e perguntas padrão. Registra e agenda feedback direto da organização, consulta seu histórico, define autonomia dos gestores e decide suas solicitações. Configura e conduz o 360° e consulta sínteses agregadas. |
-| Gestor | Cria, agenda e registra feedback direto e plano de ação para liderados imediatos quando tem autonomia ou aprovação. Consulta os feedbacks em que participou. Pode ser liderado de outro gestor e responder ao 360° quando convidado. |
-| Colaborador | Consulta os feedbacks em que participou. Pode acrescentar fatos, apresentar autoavaliação em um feedback já criado e registrar progresso ou evidências das ações atribuídas. Responde ao 360° quando convidado. |
+| Responsável pela organização (perfil) | Administra contas, perfis, cargos, hierarquia, perguntas padrão e modelos de questionário. Cria feedback direto para qualquer pessoa da organização e consulta todo o histórico dela. É o único que cria, conduz e cancela ciclos 360°. |
+| Colaborador (perfil) | Consulta os feedbacks em que participou. Pode acrescentar fatos, apresentar autoavaliação em um feedback já criado e registrar progresso ou evidências das ações atribuídas. Responde ao 360° quando convidado. Sem liderados, não cria feedback direto. |
+| Gestor (papel) | Qualquer conta com liderados diretos, inclusive o responsável. Cria, agenda e registra feedback direto e plano de ação para seus liderados diretos, sem autorização. Pode ser liderado de outro gestor. |
 
-Os usuários são pessoas da organização que participam do processo de feedback. Nenhum perfil exige conhecimento técnico. A autorização considera organização, perfil, vínculo de gestão e participação. Respostas individuais do 360° ficam disponíveis apenas para quem as enviou. [Matriz de perfis de acesso](lista-geral.md#4-perfis-de-acesso)
+Os usuários são pessoas da organização que participam do processo de feedback. Nenhum perfil exige conhecimento técnico. A autorização considera organização, perfil, vínculo de gestão e participação. Como o papel de gestor vem da hierarquia, as mesmas regras atendem a organizações com um único gestor ou com vários níveis de gestão. Respostas individuais do 360° ficam disponíveis apenas para quem as enviou. [Matriz de perfis de acesso](lista-geral.md#4-perfis-de-acesso)
 
 ### 2.4. Restrições
 
@@ -109,15 +108,15 @@ Os requisitos funcionais RF01 a RF18 e as regras de negócio RN01 a RN20 estão 
 
 #### 3.2.1. Feedback direto informal
 
-1. O responsável registra a conversa em nome dos envolvidos quando o feedback é entre colegas ou ascendente. O gestor autorizado pode registrar o feedback que deu a um liderado imediato.
-2. O registro identifica quem deu, quem recebeu e quem registrou o feedback. Inclui data, fato, contexto, impacto e o que manter ou ajustar.
-3. Os participantes consultam o registro. Quando houver ação posterior, o responsável ou o gestor autorizado vincula o plano ao feedback.
+1. O gestor registra o feedback que deu a um liderado direto. O responsável pode registrar o feedback que deu a qualquer pessoa da organização. Um colaborador sem liderados não registra feedback direto.
+2. O registro identifica quem deu e quem recebeu o feedback. Inclui data, fato, contexto, impacto e o que manter ou ajustar.
+3. Os participantes consultam o registro. Quando houver ação posterior, quem deu o feedback vincula o plano a ele.
 
 #### 3.2.2. Feedback direto formal
 
-1. O responsável agenda ou inicia a preparação. O gestor pode fazer o mesmo para seus liderados imediatos se tiver autonomia. Caso contrário, solicita aprovação para aquela conversa. A decisão fica registrada e uma recusa impede a criação.
+1. O gestor agenda ou inicia a preparação com um liderado direto, sem pedir autorização. O responsável pode fazer o mesmo com qualquer pessoa da organização.
 2. A preparação reúne objetivo, período, critérios, perguntas, histórico e evidências. O sistema sugere perguntas padrão do cargo de quem recebe. Os participantes podem acrescentar fatos, e quem recebe pode apresentar autoavaliação.
-3. Após a conversa, o responsável ou gestor autorizado registra o feedback e pelo menos uma ação, inclusive quando o objetivo é manter uma prática.
+3. Após a conversa, quem deu o feedback o registra e pelo menos uma ação, inclusive quando o objetivo é manter uma prática.
 4. Quem executa registra progresso e evidências. Quem verifica registra o resultado, agenda nova verificação após um ajuste ou encerra a ação com motivo.
 
 #### 3.2.3. Feedback 360°
@@ -140,7 +139,7 @@ Em homologação, com 20 usuários simultâneos e 1.000 registros no histórico,
 - As entidades, atributos, tipos e regras de validação estão no [dicionário de dados](../dicionario-dados.md) e no [MER](../modelos/dominio/modelo-entidade-relacionamento.md).
 - Registros não são excluídos: correções viram complementos ligados ao original, e contas, ciclos e agendamentos são desativados ou cancelados (RN06, RN10, RN20).
 - Abrir um ciclo 360° ou preparar uma conversa formal fixa a versão das perguntas usadas (RN12, RN13).
-- Alterações de permissões, decisões de aprovação e publicações geram eventos de auditoria sem o conteúdo das respostas (RNF06).
+- Alterações de perfil e de vínculo de gestão e compartilhamentos de síntese geram eventos de auditoria sem o conteúdo das respostas (RNF06).
 
 ### 3.5. Atributos de qualidade
 
@@ -150,10 +149,10 @@ Aplicam-se os critérios RNF01 a RNF09 da [lista geral](lista-geral.md#2-requisi
 
 | ID | Cenário | Resultado esperado | Base |
 | --- | --- | --- | --- |
-| CA01 | Cadastrar contas, cargos e vínculos em uma hierarquia com dois níveis de gestores. | Um gestor pode ser liderado de outro. A criação de direto pelo gestor fica limitada aos seus liderados imediatos. | RF01 · RN18 |
-| CA02 | Registrar um informal entre colegas e um feedback informal da equipe para o gestor. | O responsável pode registrar em nome dos participantes. O histórico distingue quem deu, quem recebeu e quem registrou. A gravação pode terminar sem plano. | RF02 · RN02, RN03, RN19 |
+| CA01 | Cadastrar contas, cargos e vínculos em três hierarquias: o responsável como único gestor; o responsável acima de outros gestores; e três níveis de gestão. | Em todas, quem tem liderados diretos atua como gestor deles, inclusive o responsável. Um gestor pode ser liderado de outro. | RF01 · RN01, RN18 |
+| CA02 | Um gestor registra um informal para um liderado direto e tenta registrar outro para o liderado de outro gestor. Um colaborador sem liderados tenta registrar um informal. | O registro para o liderado direto é aceito sem autorização e pode terminar sem plano. As outras duas tentativas são recusadas. O histórico distingue quem deu e quem recebeu. | RF02 · RN02, RN03, RN19 |
 | CA03 | Preparar um formal para uma pessoa que tem perguntas padrão vinculadas ao cargo. | O sistema sugere as perguntas, preserva o roteiro do registro após mudanças no catálogo e permite que os participantes contribuam. O formal exige plano para ser finalizado. | RF03, RF04, RF12 · RN03, RN12 |
-| CA04 | Gestor sem autonomia tenta criar ou agendar um direto. | A operação depende de aprovação. Ao aprovar, o responsável libera apenas aquela conversa. Reagendamento e cancelamento ficam no histórico da agenda. | RF16, RF17 · RN19, RN20 |
+| CA04 | Um gestor agenda, reagenda e cancela uma conversa com um liderado direto. Um colaborador que não é gestor tenta criar um 360°. | A agenda é alterada sem autorização, e as alterações ficam visíveis aos participantes e registradas. A criação do 360° é recusada. | RF05, RF16 · RN19, RN20 |
 | CA05 | Consultar feedbacks diretos como participante, terceiro, responsável pela organização e responsável de outra organização. | Participantes e responsável da própria organização têm acesso conforme o perfil. Terceiros e responsáveis de outra organização ficam sem acesso. | RF09, RF18 · RN01, RN09 · RNF06 |
 | CA06 | Abrir um 360° de liderança e tentar enviar uma resposta sem convite ou após o prazo. | Somente o responsável abre o ciclo, com liderados elegíveis. Envios fora da atribuição ou do prazo são rejeitados. O responsável que administra o ciclo pode acompanhar pendências sem consultar o conteúdo das respostas. | RF05, RF06 · RN04 a RN06 |
 | CA07 | Avaliar a mesma pergunta com e sem referência esperada, incluindo resposta sem observação e grupo abaixo do mínimo. | A síntese calcula pelo modo escolhido, exclui notas ausentes e omite o resultado que não tem base suficiente ou possa expor autoria. | RF13 a RF15 · RN07, RN13 a RN17 |

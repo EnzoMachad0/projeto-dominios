@@ -2,7 +2,7 @@
 
 Versão 0.1 — 8 de dezembro de 2026. Situação: **pauta preparada, reunião não realizada**.
 
-Atende à etapa 3.5 do [processo de requisitos](../PROCESSO_REQUISITOS.md) e à seção 4 da [especificação](../requisitos/especificacao-requisitos.md#4-validação). A validação deve registrar a versão do requisito avaliado, a evidência e a decisão do stakeholder. Os pontos PV-01 a PV-11 são citados nos casos de uso, nos modelos e na pesquisa documental.
+Atende à etapa 3.5 do [processo de requisitos](../PROCESSO_REQUISITOS.md) e à seção 4 da [especificação](../requisitos/especificacao-requisitos.md#4-validação). A validação deve registrar a versão do requisito avaliado, a evidência e a decisão do stakeholder. Os pontos PV-01 a PV-12 são citados nos casos de uso, nos modelos e na pesquisa documental.
 
 ## Objetivo
 
@@ -18,9 +18,9 @@ Confirmar com o stakeholder o processo de feedback da [definição da #61](../mo
 
 | ID | Ponto | Origem | Itens afetados |
 | --- | --- | --- | --- |
-| PV-01 | Uma aprovação concedida ao gestor expira se não for utilizada? Em quanto tempo? | [CU-03](../casos-de-uso/CU-03-solicitar-e-decidir-autorizacao.md) | RF17 · RN19 |
-| PV-02 | O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início do BPMN? O gestor também precisa de autonomia ou aprovação para registrar um informal dado ao liderado? | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF02 a RF04 · RN19 |
-| PV-03 | O colaborador pode registrar sozinho um feedback informal que deu ou recebeu? Hoje o registro depende do responsável ou do gestor autorizado. | [CU-01](../casos-de-uso/CU-01-registrar-feedback-informal.md) | RF02 · RN19 |
+| PV-01 | ~~Uma aprovação concedida ao gestor expira se não for utilizada? Em quanto tempo?~~ Substituído pelo PV-12 em 08/12/2026: a equipe adotou o modelo de gestor pela hierarquia, sem fluxo de aprovação. | [CU-03](../casos-de-uso/CU-03-solicitar-e-decidir-autorizacao.md) | RF17 · RN19 |
+| PV-02 | ~~O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início do BPMN? O gestor também precisa de autonomia ou aprovação para registrar um informal dado ao liderado?~~ Substituído pelo PV-12 em 08/12/2026: a equipe adotou o modelo de gestor pela hierarquia, sem fluxo de aprovação. | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF02 a RF04 · RN19 |
+| PV-03 | ~~O colaborador pode registrar sozinho um feedback informal que deu ou recebeu? Hoje o registro depende do responsável ou do gestor autorizado.~~ Substituído pelo PV-12 em 08/12/2026: a equipe adotou o modelo de gestor pela hierarquia, sem fluxo de aprovação. | [CU-01](../casos-de-uso/CU-01-registrar-feedback-informal.md) | RF02 · RN19 |
 | PV-04 | No 360°, a conversa de devolutiva deve ter uma etapa própria do condutor, além do registro? | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF08 |
 | PV-05 | Convidados do 360° e responsáveis por ações recebem convites e lembretes por e-mail, ou basta mostrar as pendências na aplicação? | Lacuna A01 da [arquitetura](../modelos/arquitetura/README.md#7-lacunas-e-pontos-a-confirmar) | RF06, RF11 |
 | PV-06 | Quem cadastra a organização e seu responsável inicial? | Lacuna A06 da arquitetura | RF01 · RN01 |
@@ -29,14 +29,15 @@ Confirmar com o stakeholder o processo de feedback da [definição da #61](../mo
 | PV-09 | A resposta ao 360° pode ser salva como rascunho antes do envio final? | [CU-05](../casos-de-uso/CU-05-responder-ao-360.md) | RF06 · RN06 |
 | PV-10 | Quantas perguntas o sistema sugere como pontos fortes e como prioridades de desenvolvimento? Nenhuma fonte define a quantidade. | [Lista geral](../requisitos/lista-geral.md), RN17 | RF15.4, RF15.5 · RN17.1 a RN17.3 |
 | PV-11 | Além da pessoa avaliada, quem pode receber a síntese do 360°? Por exemplo, o gestor imediato da pessoa avaliada. | [Lista geral](../requisitos/lista-geral.md), RN08 | RF07.6 · RN08 |
+| PV-12 | O modelo de permissões atende à organização? Gestor é papel de quem tem liderados diretos, inclusive o responsável. O gestor cria feedback direto, sem autorização, só para os liderados diretos. O colaborador sem liderados não cria feedback. Só o responsável cria o 360°. Feedback de liderados e de colegas é coletado pelo 360°. | Decisão da equipe em 08/12/2026 | RF01 a RF05 · RN01, RN03, RN18, RN19 |
 
 ## Roteiro
 
 | # | Tema | Tempo | O que perguntar | Pontos |
 | --- | --- | --- | --- | --- |
 | 1 | Abertura | 3 min | Objetivo da reunião e forma de registro | — |
-| 2 | Processo de feedback | 10 min | Os fluxos informal, formal, 360° e plano de ação dos BPMN correspondem ao esperado? | PV-02, PV-04 |
-| 3 | Quem registra o feedback direto | 8 min | Autonomia do gestor, aprovação e registro pelo colaborador | PV-01, PV-02, PV-03 |
+| 2 | Processo de feedback | 10 min | Os fluxos informal, formal, 360° e plano de ação dos BPMN correspondem ao esperado? | PV-04 |
+| 3 | Quem cria feedback direto e 360° | 8 min | Gestor pela hierarquia, sem aprovação; colaborador sem liderados; 360° só pelo responsável | PV-12 |
 | 4 | 360° | 10 min | Escala, modos de comparação, mínimo de três notas válidas, destaques sugeridos, destinatários da síntese; rascunho da resposta | PV-09, PV-10, PV-11 |
 | 5 | Notificações e implantação | 6 min | E-mail, cadastro da organização, segurança e recuperação | PV-05, PV-06, PV-07 |
 | 6 | Privacidade | 8 min | Requisitos de LGPD da pesquisa documental | PV-08 |
@@ -48,9 +49,6 @@ Preencher durante a reunião. Só marcar como **Validado** o que o stakeholder c
 
 | Ponto | Resposta do stakeholder | Decisão | Validado? |
 | --- | --- | --- | --- |
-| PV-01 | | | Sim / Não / Parcial |
-| PV-02 | | | Sim / Não / Parcial |
-| PV-03 | | | Sim / Não / Parcial |
 | PV-04 | | | Sim / Não / Parcial |
 | PV-05 | | | Sim / Não / Parcial |
 | PV-06 | | | Sim / Não / Parcial |
@@ -59,6 +57,7 @@ Preencher durante a reunião. Só marcar como **Validado** o que o stakeholder c
 | PV-09 | | | Sim / Não / Parcial |
 | PV-10 | | | Sim / Não / Parcial |
 | PV-11 | | | Sim / Não / Parcial |
+| PV-12 | | | Sim / Não / Parcial |
 
 ## Depois da reunião
 

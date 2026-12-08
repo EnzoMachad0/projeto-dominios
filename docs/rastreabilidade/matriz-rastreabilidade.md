@@ -116,5 +116,5 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 
 - Todos os RF têm ao menos um caso de uso e um critério de aceitação.
 - Todas as RN têm ao menos um caso de uso e uma restrição no MER ou no projeto.
-- Os pontos sem decisão estão na [pauta de validação](../validacao/pauta-validacao-stakeholder.md) (PV-01 a PV-11).
+- Os pontos sem decisão estão na [pauta de validação](../validacao/pauta-validacao-stakeholder.md) (PV-04 a PV-12).
 - A rastreabilidade da primeira etapa está no [registro congelado](../../primeira-etapa/docs/rastreabilidade/matriz-rastreabilidade.md).

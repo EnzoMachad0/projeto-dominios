@@ -1,6 +1,6 @@
 # Lista geral de requisitos
 
-Versão 0.2 — 8 de dezembro de 2026. Situação: **proposta, aguardando validação com o stakeholder** ([pauta de validação](../validacao/pauta-validacao-stakeholder.md)).
+Versão 0.3 — 8 de dezembro de 2026. Situação: **proposta, aguardando validação com o stakeholder** ([pauta de validação](../validacao/pauta-validacao-stakeholder.md)).
 
 **Escopo da primeira versão.** Aplicação web para preparar, registrar e acompanhar o feedback direto informal e formal, conduzir coletas de feedback 360° e manter o histórico e os planos de ação. A conversa de feedback direto e seu pedido ocorrem entre as pessoas. No 360°, as contribuições são enviadas pela aplicação.
 
@@ -33,7 +33,8 @@ Lista única de requisitos funcionais (RF), requisitos não funcionais (RNF) e r
 | Termo | Significado |
 | --- | --- |
 | Responsável | Conta com o perfil Responsável pela organização. |
-| Gestor autorizado | Gestor com autonomia para a operação ou com solicitação aprovada para aquele destinatário e modalidade (RF17, RN19). |
+| Colaborador | Conta com o perfil Colaborador. |
+| Gestor | Papel, e não perfil: conta que tem ao menos um liderado direto. Responsáveis e colaboradores podem ser gestores. |
 | Liderado direto | Conta cujo vínculo de gestão vigente aponta para o gestor. |
 | Participante de um feedback direto | Quem deu ou quem recebeu o feedback. |
 | Participante de um ciclo 360° | Conta convidada a responder ao ciclo, inclusive a pessoa avaliada quando há autoavaliação. |
@@ -54,7 +55,7 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | **RF01** | **Contas, perfis, cargos, hierarquia e acesso** | | | |
 | RF01.1 | O sistema deve permitir que o responsável cadastre contas de usuário na sua organização. | V §3.2 · D | Essencial | Proposto |
 | RF01.2 | O sistema deve permitir que o responsável ative e desative contas da sua organização. | V §3.2 · D | Essencial | Proposto |
-| RF01.3 | O sistema deve permitir que o responsável atribua a cada conta um dos perfis Responsável pela organização, Gestor ou Colaborador. | V §3.2 · D | Essencial | Proposto |
+| RF01.3 | O sistema deve permitir que o responsável atribua a cada conta um dos perfis Responsável pela organização ou Colaborador, conforme a RN01.7. | V §3.2 · D | Essencial | Proposto |
 | RF01.4 | O sistema deve permitir que o responsável cadastre os cargos da sua organização. | Q · D | Essencial | Proposto |
 | RF01.5 | O sistema deve permitir que o responsável atribua um cargo a cada conta. | Q · D | Essencial | Proposto |
 | RF01.6 | O sistema deve permitir que o responsável defina o gestor imediato de cada conta, conforme a RN18. | V §3.2 · D | Essencial | Proposto |
@@ -62,11 +63,11 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF01.8 | O sistema deve permitir que o usuário saia do sistema, encerrando sua sessão. | D | Essencial | Proposto |
 | RF01.9 | O sistema deve permitir que o usuário recupere o acesso à própria conta por meio do e-mail cadastrado nela. | D | Essencial | Proposto |
 | **RF02** | **Registro do feedback direto informal** | | | |
-| RF02.1 | O sistema deve permitir registrar um feedback informal, conforme as permissões da RN19. | P §4 · E · D | Essencial | Pendente (PV-02, PV-03) |
-| RF02.2 | O sistema deve identificar, em cada feedback informal, quem deu, quem recebeu e quem registrou o feedback. | P §3 · D | Essencial | Proposto |
+| RF02.1 | O sistema deve permitir registrar um feedback informal, conforme as permissões da RN19. | P §4 · E · D | Essencial | Proposto |
+| RF02.2 | O sistema deve identificar, em cada feedback informal, quem deu e quem recebeu o feedback. | P §3 · D | Essencial | Proposto |
 | RF02.3 | O sistema deve permitir vincular um plano de ação a um feedback informal. | P §§4, 7 | Essencial | Proposto |
 | **RF03** | **Preparação do feedback direto formal** | | | |
-| RF03.1 | O sistema deve permitir iniciar a preparação de um feedback formal, conforme as permissões da RN19. | P §5 · D | Essencial | Pendente (PV-02) |
+| RF03.1 | O sistema deve permitir iniciar a preparação de um feedback formal, conforme as permissões da RN19. | P §5 · D | Essencial | Proposto |
 | RF03.2 | O sistema deve registrar na preparação o objetivo, o período e os critérios da conversa. | P §5 | Essencial | Proposto |
 | RF03.3 | O sistema deve mostrar aos participantes da preparação o objetivo, o período e os critérios registrados. | P §5 | Essencial | Proposto |
 | RF03.4 | O sistema deve mostrar aos participantes da preparação o histórico de quem recebe o feedback, conforme as RN01 e RN09. | P §5 · Q | Essencial | Proposto |
@@ -75,10 +76,10 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF03.7 | O sistema deve permitir que os participantes acrescentem fatos à preparação. | P §5 | Essencial | Proposto |
 | RF03.8 | O sistema deve permitir que quem recebe o feedback registre uma autoavaliação na preparação. | P §5 | Essencial | Proposto |
 | **RF04** | **Registro do feedback direto formal** | | | |
-| RF04.1 | O sistema deve permitir registrar o feedback formal ao concluir a conversa, conforme as permissões da RN19. | P §5 · D | Essencial | Pendente (PV-02) |
+| RF04.1 | O sistema deve permitir registrar o feedback formal ao concluir a conversa, conforme as permissões da RN19. | P §5 · D | Essencial | Proposto |
 | RF04.2 | O sistema deve permitir registrar o plano de ação no mesmo registro do feedback formal, conforme a RN03. | P §§5, 7 | Essencial | Proposto |
 | **RF05** | **Preparação e abertura do ciclo 360°** | | | |
-| RF05.1 | O sistema deve permitir que o responsável crie um ciclo 360° informando pessoa avaliada, objetivo, período observado e data e hora de encerramento. | P §6 · D | Essencial | Proposto |
+| RF05.1 | O sistema deve permitir que o responsável crie um ciclo 360°, conforme a RN19.6, informando pessoa avaliada, objetivo, período observado e data e hora de encerramento. | P §6 · D | Essencial | Proposto |
 | RF05.2 | O sistema deve permitir que o administrador do ciclo associe ao ciclo um questionário, conforme o RF13. | P §6 · S | Essencial | Proposto |
 | RF05.3 | O sistema deve permitir que o administrador do ciclo escolha a escala de notas do ciclo, conforme a RN14. | P §6 · S | Essencial | Proposto |
 | RF05.4 | O sistema deve permitir que o administrador do ciclo selecione os participantes e indique a perspectiva de cada um. | P §6 · Q · S | Essencial | Proposto |
@@ -153,11 +154,7 @@ Os demais termos estão no [glossário](../dicionario-dados.md#glossário).
 | RF16.2 | O sistema deve permitir reagendar uma conversa de feedback direto, conforme a RN20. | D | Importante | Proposto |
 | RF16.3 | O sistema deve permitir cancelar o agendamento de uma conversa de feedback direto, conforme a RN20. | D | Importante | Proposto |
 | RF16.4 | O sistema deve mostrar a cada participante as conversas agendadas de que participa. | P §5 · D | Importante | Proposto |
-| **RF17** | **Autonomia dos gestores e autorizações** | | | |
-| RF17.1 | O sistema deve permitir que o responsável defina, para cada gestor, se ele tem autonomia para criar feedback direto. | D | Essencial | Proposto |
-| RF17.2 | O sistema deve permitir que um gestor sem autonomia envie ao responsável uma solicitação de autorização, conforme a RN19. | D | Essencial | Proposto |
-| RF17.3 | O sistema deve permitir que o responsável aprove ou recuse uma solicitação de autorização, conforme a RN19. | D | Essencial | Pendente (PV-01) |
-| RF17.4 | O sistema deve permitir que o gestor solicitante e o responsável consultem a situação e a decisão de cada solicitação. | D | Essencial | Proposto |
+| **RF17** | **Removido na versão 0.3.** O gestor passou a criar feedback direto para seus liderados diretos sem autorização (RN19.2), e o fluxo de solicitação e aprovação deixou de existir. O identificador não será reutilizado. | | | |
 | **RF18** | **Histórico da organização** | | | |
 | RF18.1 | O sistema deve permitir que o responsável consulte os feedbacks formais e informais da sua organização. | V §6 · D | Essencial | Proposto |
 | RF18.2 | O sistema deve permitir que o responsável consulte os planos de ação da sua organização. | V §6 · D | Essencial | Proposto |
@@ -198,7 +195,7 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | RNF06.4 | Segurança / confidencialidade | Em testes com dois níveis de gestão, cada gestor só deve consultar os feedbacks diretos de que é participante. | D | Essencial | Proposto |
 | RNF06.5 | Segurança / confidencialidade | Em testes com contas de cada perfil, apenas o autor deve consultar sua resposta individual do 360°. | S · DOC | Essencial | Proposto |
 | RNF06.6 | Segurança / confidencialidade | Em testes com sínteses compartilhadas, nenhuma síntese deve exibir o nome do autor de uma nota, comentário ou exemplo. | S · DOC | Essencial | Proposto |
-| RNF06.7 | Segurança / responsabilização | Cada alteração de permissão, decisão de autorização e compartilhamento de síntese deve gerar um evento de auditoria com data, hora e conta responsável. | DOC · D | Essencial | Proposto |
+| RNF06.7 | Segurança / responsabilização | Cada alteração de perfil ou de vínculo de gestão e cada compartilhamento de síntese deve gerar um evento de auditoria com data, hora e conta responsável. | DOC · D | Essencial | Proposto |
 | RNF06.8 | Segurança / confidencialidade | Nenhum evento de auditoria deve conter o conteúdo de respostas 360°. | DOC · D | Essencial | Proposto |
 | **RNF07** | **Testabilidade das regras sensíveis** | | | | |
 | RNF07.1 | Manutenibilidade / testabilidade | Deve haver testes automatizados para as regras de autorização das RN01, RN09, RN18 e RN19, e todos devem passar. | DOC · D | Importante | Proposto |
@@ -225,16 +222,17 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | RN01.2 | Somente contas ativas podem executar operações no sistema. | DOC · D | Essencial | Proposto |
 | RN01.3 | Um usuário só acessa dados da organização à qual sua conta pertence. | DOC · D | Essencial | Proposto |
 | RN01.4 | O responsável pode consultar todos os feedbacks diretos da sua organização. | V §6 · D | Essencial | Proposto |
-| RN01.5 | Gestores e colaboradores só podem consultar os feedbacks diretos de que são participantes. | V §6 · P §7 | Essencial | Proposto |
+| RN01.5 | Um colaborador só pode consultar os feedbacks diretos de que é participante. | V §6 · P §7 | Essencial | Proposto |
 | RN01.6 | O participante de um feedback direto mantém o acesso a ele após mudança de vínculo de gestão. | V §6 · D | Essencial | Proposto |
+| RN01.7 | Toda conta tem exatamente um perfil: Responsável pela organização ou Colaborador. | D | Essencial | Proposto |
 | **RN02** | **Conteúdo do feedback** | | | |
 | RN02.1 | Todo feedback registrado contém data da devolutiva, origem, destinatário, fato e contexto, impacto e mensagem. | P §3 · E | Essencial | Proposto |
 | RN02.2 | Todo feedback registrado indica se a mensagem contém pontos positivos, construtivos ou ambos. | P §3 · E | Essencial | Proposto |
 | RN02.3 | No feedback direto, a origem é a pessoa que deu o feedback. | P §3 | Essencial | Proposto |
 | RN02.4 | No 360°, a origem é apresentada por perspectiva, conforme a RN07. | P §3 · P §6 | Essencial | Proposto |
 | **RN03** | **Modalidades e plano de ação** | | | |
-| RN03.1 | Um feedback informal pode ocorrer entre colegas ou entre gestor e liderado, em qualquer direção. | P §4 · E | Essencial | Proposto |
-| RN03.2 | Um feedback formal ocorre entre um gestor e um liderado, e qualquer um dos dois pode ser quem dá o feedback. | P §5 · E | Essencial | Proposto |
+| RN03.1 | As modalidades informal e formal seguem as mesmas regras de quem pode criar o feedback, definidas na RN19. | D | Essencial | Proposto |
+| RN03.2 | Quem dá e quem recebe um feedback direto são pessoas diferentes. | P §3 | Essencial | Proposto |
 | RN03.3 | Um feedback formal só pode ser finalizado com ao menos uma ação no plano, inclusive quando a ação é manter uma prática. | P §5 · D | Essencial | Proposto |
 | RN03.4 | Um feedback informal pode ser finalizado sem plano de ação. | P §4 · D | Essencial | Proposto |
 | RN03.5 | A devolutiva do 360° pode ser finalizada sem plano de ação. | P §6 · D | Essencial | Proposto |
@@ -318,15 +316,15 @@ Os critérios abaixo cobrem as nove características do modelo de qualidade de p
 | RN18.3 | A hierarquia de gestão não forma ciclos. | D | Essencial | Proposto |
 | RN18.4 | Um gestor pode ter um gestor imediato. | V §3.2 | Essencial | Proposto |
 | RN18.5 | O gestor que recebe feedback de seu gestor imediato mantém as permissões sobre os próprios liderados. | V §3.2 · D | Essencial | Proposto |
-| **RN19** | **Quem cria e registra feedback direto** | | | |
-| RN19.1 | O responsável pode criar feedback direto entre quaisquer pessoas da sua organização, sem solicitar autorização. | D | Essencial | Pendente (PV-02) |
-| RN19.2 | O responsável pode registrar um feedback informal ascendente ou entre colegas em nome dos envolvidos. | V §5.1 · D | Essencial | Pendente (PV-03) |
-| RN19.3 | O gestor só pode criar feedback direto em que ele dá o feedback a um liderado direto. | D | Essencial | Proposto |
-| RN19.4 | O gestor só pode criar feedback direto se tiver autonomia ou aprovação para aquele destinatário e modalidade. | D | Essencial | Pendente (PV-02) |
-| RN19.5 | Uma solicitação de autorização registra o gestor, o destinatário, a modalidade e a situação. | D | Essencial | Proposto |
-| RN19.6 | A decisão sobre uma solicitação registra o responsável que decidiu e a data. | D | Essencial | Proposto |
-| RN19.7 | Uma aprovação vale para um único feedback e seu agendamento. | D | Essencial | Pendente (PV-01) |
-| RN19.8 | Alterar o destinatário ou a modalidade de um feedback aprovado exige nova aprovação. | D | Essencial | Proposto |
+| RN18.6 | Qualquer conta da organização, de qualquer perfil, pode ser gestor imediato de outra conta. | D | Essencial | Proposto |
+| RN18.7 | Uma conta passa a ser gestor ao receber o primeiro liderado direto e deixa de ser ao perder o último. | D | Essencial | Proposto |
+| **RN19** | **Quem cria feedback direto e ciclo 360°** | | | |
+| RN19.1 | O responsável pode criar feedback direto para qualquer pessoa da sua organização. | D | Essencial | Proposto |
+| RN19.2 | Um gestor pode criar feedback direto para seus liderados diretos sem solicitar autorização. | D | Essencial | Proposto |
+| RN19.3 | Um colaborador que é gestor só pode criar feedback direto para seus liderados diretos. | D | Essencial | Proposto |
+| RN19.4 | Um colaborador sem liderados diretos não pode criar feedback direto. | D | Essencial | Proposto |
+| RN19.5 | Quem cria um feedback direto é quem dá o feedback. | D | Essencial | Proposto |
+| RN19.6 | Somente o responsável pode criar um ciclo 360°. | P §6 · D | Essencial | Proposto |
 | **RN20** | **Agenda do feedback direto** | | | |
 | RN20.1 | Quem pode criar um feedback direto pode agendar e reagendar a conversa correspondente. | D | Importante | Proposto |
 | RN20.2 | Alterações e cancelamentos de um agendamento ficam visíveis aos participantes. | D | Importante | Proposto |
@@ -336,18 +334,22 @@ A privacidade das respostas individuais no 360° é obrigatória. O mínimo de t
 
 ## 4. Perfis de acesso
 
-| Operação | Responsável pela organização | Gestor | Colaborador |
+Resumo das regras RN01, RN09, RN18 e RN19. "Gestor" é um papel: vale para qualquer conta com liderados diretos, inclusive o responsável. Assim, a mesma regra atende a uma organização em que o responsável é o único gestor, a uma em que ele lidera outros gestores e a hierarquias com mais níveis.
+
+| Operação | Responsável pela organização | Colaborador que é gestor | Colaborador sem liderados |
 | --- | --- | --- | --- |
 | Administrar contas, perfis, cargos e vínculos de gestão | Na própria organização | — | — |
-| Manter perguntas padrão por cargo para o formal | Na própria organização | — | — |
-| Definir autonomia de gestores e decidir solicitações | Na própria organização | Pode solicitar autorização | — |
-| Criar, agendar, registrar feedback direto e definir o plano | Na própria organização, inclusive em nome dos envolvidos | Para seus liderados diretos, com autonomia ou aprovação | — |
-| Consultar feedback direto e histórico | Na própria organização | Quando participou | Quando participou |
-| Contribuir em feedback direto já criado | Pode registrar a conversa e o plano | Pode acrescentar fatos como participante e apresentar autoavaliação ao receber | Pode acrescentar fatos como participante e apresentar autoavaliação ao receber |
-| Acompanhar ações do plano | Pode consultar os planos da organização e registrar verificações | Pode gerir os planos dos feedbacks que registra e contribuir nas ações atribuídas | Pode informar progresso e evidências das ações atribuídas |
-| Configurar, abrir e cancelar o 360° | Na própria organização, conforme RN04 e RN06. A coleta encerra no prazo ou após o último envio | — | — |
-| Revisar, compartilhar e consultar sínteses 360° | Acessa sínteses agregadas na organização, conforme RN05 e RN08 | Pode consultar a própria síntese após liberação | Pode consultar a própria síntese após liberação |
+| Manter perguntas padrão e modelos de questionário | Na própria organização | — | — |
+| Criar, agendar e registrar feedback direto e seu plano | Para qualquer pessoa da organização (RN19.1) | Para seus liderados diretos, sem autorização (RN19.2, RN19.3) | — (RN19.4) |
+| Receber feedback direto | Sim | Sim, do seu gestor imediato ou do responsável | Sim, do seu gestor imediato ou do responsável |
+| Consultar feedback direto e histórico | Na própria organização (RN01.4) | Quando participou (RN01.5) | Quando participou (RN01.5) |
+| Contribuir em feedback direto já criado | Acrescentar fatos e apresentar autoavaliação ao receber | Acrescentar fatos e apresentar autoavaliação ao receber | Acrescentar fatos e apresentar autoavaliação ao receber |
+| Acompanhar ações do plano | Consultar os planos da organização e atuar como executor ou verificador | Atuar como executor ou verificador das ações atribuídas | Atuar como executor ou verificador das ações atribuídas |
+| Configurar, abrir e cancelar o 360° | Na própria organização (RN19.6, RN04, RN06). A coleta encerra no prazo ou após o último envio | — | — |
+| Revisar, compartilhar e consultar sínteses 360° | Na própria organização, conforme RN05 e RN08 | Consultar a própria síntese após o compartilhamento | Consultar a própria síntese após o compartilhamento |
 | Responder ao 360° | Quando convidado | Quando convidado | Quando convidado |
+
+O feedback de liderados para gestores e entre colegas é coletado pelo 360°, nas perspectivas de liderado e de par (RN04.4).
 
 ## 5. Orientações do processo que não são requisitos do sistema
 

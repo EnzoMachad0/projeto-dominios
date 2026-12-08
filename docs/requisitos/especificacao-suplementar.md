@@ -13,7 +13,7 @@ Orientar a verificação dos requisitos de qualidade da [lista geral](lista-gera
 | RNF03 | Compatibilidade | Usar Chrome e Firefox nas versões estáveis adotadas em homologação. Executar os fluxos nos dois navegadores e confirmar que um registro criado em um é consultado no outro com as mesmas permissões. |
 | RNF04 | Capacidade de interação | Usar teclado para percorrer os fluxos principais. Conferir foco visível, rótulos de campos e mensagens de erro que indiquem o que corrigir e preservem o restante do formulário. |
 | RNF05 | Confiabilidade | Simular falha e repetição no envio. Conferir preservação do último estado confirmado, ausência de duplicatas e de publicações parciais. Demonstrar a recuperação a partir de uma cópia de segurança. |
-| RNF06 | Segurança da informação | Testar a autorização no servidor em cada operação, inclusive por link direto. Conferir separação entre organizações, relação de gestão, aprovação de criação e sigilo do 360°. A auditoria registra operações administrativas sem expor respostas ou autores. |
+| RNF06 | Segurança da informação | Testar a autorização no servidor em cada operação, inclusive por link direto. Conferir separação entre organizações, relação de gestão, permissões de criação pela hierarquia e sigilo do 360°. A auditoria registra operações administrativas sem expor respostas ou autores. |
 | RNF07 | Manutenibilidade | Executar testes automatizados com dados fictícios para autorização, transições do ciclo, agregação, limites de privacidade e encerramento de ações. |
 | RNF08 | Flexibilidade | Alterar perguntas padrão por cargo e critérios, escala e prazo de um novo ciclo na aplicação. Confirmar que preparações e ciclos anteriores preservam as versões usadas. |
 | RNF09 | Segurança operacional | Tentar compartilhar a síntese sem revisão ou sem cumprir as regras de privacidade. O sistema deve manter a síntese restrita e informar o motivo ao responsável. |
@@ -22,7 +22,7 @@ A classificação segue as nove características de qualidade do produto da [ISO
 
 ## 3. Privacidade e integridade dos registros
 
-O responsável consulta os feedbacks diretos da própria organização. Gestores e colaboradores consultam os registros diretos em que participaram. A autorização também se aplica a evidências, ações e complementos associados. No 360°, cada autor tem acesso à própria resposta, e os demais consultam apenas a síntese agregada que lhes foi autorizada. A mesma proteção se aplica a novas versões da síntese.
+O responsável consulta os feedbacks diretos da própria organização. Os colaboradores, gestores ou não, consultam os registros diretos em que participaram. A autorização também se aplica a evidências, ações e complementos associados. No 360°, cada autor tem acesso à própria resposta, e os demais consultam apenas a síntese agregada que lhes foi autorizada. A mesma proteção se aplica a novas versões da síntese.
 
 Correções preservam o registro original com data e autoria. O [levantamento documental](../levantamento/pesquisa-documental.md) reúne questões de privacidade e retenção que devem ser avaliadas para a implantação. A lista geral define a política funcional da versão atual.
 
