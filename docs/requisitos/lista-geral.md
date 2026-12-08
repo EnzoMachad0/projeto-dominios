@@ -102,6 +102,6 @@ A privacidade das respostas individuais no 360° é obrigatória. O mínimo de t
 | Consultar feedback direto e histórico | Na própria organização | Quando participou | Quando participou |
 | Contribuir em feedback direto já criado | Pode registrar a conversa e o plano | Pode acrescentar fatos como participante e apresentar autoavaliação ao receber | Pode acrescentar fatos como participante e apresentar autoavaliação ao receber |
 | Acompanhar ações do plano | Pode consultar os planos da organização e registrar verificações | Pode gerir os planos dos feedbacks que registra e contribuir nas ações atribuídas | Pode informar progresso e evidências das ações atribuídas |
-| Configurar, abrir e encerrar o 360° | Na própria organização, conforme RN04 | — | — |
+| Configurar, abrir e cancelar o 360° | Na própria organização, conforme RN04 e RN06. A coleta encerra no prazo ou após o último envio | — | — |
 | Revisar, compartilhar e consultar sínteses 360° | Acessa sínteses agregadas na organização, conforme RN05 e RN08 | Pode consultar a própria síntese após liberação | Pode consultar a própria síntese após liberação |
 | Responder ao 360° | Quando convidado | Quando convidado | Quando convidado |
