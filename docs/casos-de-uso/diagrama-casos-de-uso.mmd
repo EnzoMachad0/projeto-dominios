@@ -1,43 +1,47 @@
+%% Diagrama de casos de uso — aplicação web de feedback. Versão 0.1. Ver README.md desta pasta.
 flowchart LR
-    RH(["👤 RH"])
+    RESP(["👤 Responsável pela<br/>organização"])
+    GEST(["👤 Gestor"])
 
-    subgraph SIS["Sistema de gestão de competências e feedback"]
+    subgraph SIS["Aplicação web de feedback"]
         direction TB
-        CU06(["CU-06 Manter usuários e times"])
-        CU07(["CU-07 Manter relações de trabalho"])
-        CU05(["CU-05 Manter catálogo de parâmetros"])
-        CU01(["CU-01 Configurar e abrir coleta"])
-        CU03(["CU-03 Encerrar ou cancelar coleta"])
-        CU02(["CU-02 Responder e enviar avaliação"])
-        CU04(["CU-04 Consultar análise de resultados"])
-        CU08(["CU-08 Autenticar-se"])
-        CU09(["CU-09 Conduzir avaliação 360°"])
-        CU10(["CU-10 Registrar feedback informal"])
-        CU11(["CU-11 Manter plano de ação"])
+        CU09(["CU-FB09 Administrar a organização"])
+        CU10(["CU-FB10 Manter perguntas padrão<br/>e modelos de questionário"])
+        CU03(["CU-FB03 Solicitar e decidir<br/>autorização de feedback direto"])
+        CU11(["CU-FB11 Agendar conversa<br/>de feedback direto"])
+        CU01(["CU-FB01 Registrar feedback<br/>direto informal"])
+        CU02(["CU-FB02 Preparar e registrar<br/>feedback direto formal"])
+        CU04(["CU-FB04 Configurar e abrir ciclo 360°"])
+        CU12(["CU-FB12 Encerrar ou cancelar ciclo 360°"])
+        CU06(["CU-FB06 Revisar e compartilhar a síntese<br/>e registrar a devolutiva"])
+        CU05(["CU-FB05 Responder ao 360°"])
+        CU07(["CU-FB07 Acompanhar ações do plano"])
+        CU08(["CU-FB08 Consultar histórico e<br/>complementar registros"])
+        CU13(["CU-FB13 Autenticar-se"])
     end
 
-    PART(["👤 Participante<br/>(qualquer perfil)"])
-    GESTOR(["👤 Gestor"])
-    PROF(["👤 Profissional"])
+    USU(["👤 Usuário<br/>(qualquer perfil)"])
+    COLAB(["👤 Colaborador"])
 
-    RH --- CU06
-    RH --- CU07
-    RH --- CU05
-    RH --- CU01
-    RH --- CU03
-    CU02 --- PART
-    CU04 --- PART
-    CU08 --- PART
-    CU04 --- GESTOR
-    RH --- CU09
-    RH --- CU11
-    CU01 --- GESTOR
-    CU03 --- GESTOR
-    CU09 --- GESTOR
-    CU11 --- GESTOR
-    CU10 --- PART
-    CU11 --- PART
+    RESP --- CU09
+    RESP --- CU10
+    RESP --- CU03
+    RESP --- CU11
+    RESP --- CU01
+    RESP --- CU02
+    RESP --- CU04
+    RESP --- CU12
+    RESP --- CU06
+    GEST --- CU03
+    GEST --- CU11
+    GEST --- CU01
+    GEST --- CU02
+    CU02 --- USU
+    CU05 --- USU
+    CU07 --- USU
+    CU08 --- USU
+    CU13 --- USU
 
-    GESTOR -. "generalização" .-> PART
-    PROF -. "generalização" .-> PART
-    RH -. "generalização (RH também participa)" .-> PART
+    RESP -. "generalização" .-> USU
+    GEST -. "generalização" .-> USU
+    COLAB -. "generalização" .-> USU

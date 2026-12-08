@@ -1,8 +1,8 @@
 # Casos de uso
 
-**Situação.** Os casos de uso abaixo registram a primeira etapa. Para os fluxos e permissões vigentes, consulte a [especificação](../requisitos/especificacao-requisitos.md) e a [lista geral](../requisitos/lista-geral.md).
+Modelo de casos de uso da aplicação web de feedback, conforme o capítulo 6 de Larman (*Utilizando UML e padrões*). Os casos de uso derivam da [lista geral](../requisitos/lista-geral.md), da [especificação](../requisitos/especificacao-requisitos.md) e do [processo de feedback](../modelos/processo/definicao-processo-feedback.md). O diagrama é apenas um resumo visual. O conteúdo principal está nas descrições textuais.
 
-Modelo de casos de uso do sistema de gestão de competências e feedback, conforme o capítulo 6 de Larman (*Utilizando UML e padrões*). O diagrama é apenas um resumo visual; o conteúdo principal está nas descrições textuais.
+Versão 0.1 — 8 de dezembro de 2026. Situação: **proposta para validação com o stakeholder**. Os identificadores usam o prefixo `CU-FB`, como os requisitos, para não serem confundidos com os casos de uso CU-01 a CU-11 da [primeira etapa](../../primeira-etapa/docs/casos-de-uso/README.md).
 
 ## Diagrama
 
@@ -10,60 +10,71 @@ Modelo de casos de uso do sistema de gestão de competências e feedback, confor
 
 | Arquivo | Tipo |
 | --- | --- |
-| [diagrama-casos-de-uso.mmd](diagrama-casos-de-uso.mmd) | Fonte editável em Mermaid (usada na exportação) |
-| [diagrama-casos-de-uso.puml](diagrama-casos-de-uso.puml) | Fonte editável em PlantUML, com a notação UML padrão de atores e elipses |
+| [diagrama-casos-de-uso.mmd](diagrama-casos-de-uso.mmd) | Fonte editável em Mermaid, usada na exportação |
+| [diagrama-casos-de-uso.puml](diagrama-casos-de-uso.puml) | Fonte editável em PlantUML, com a notação UML de atores e elipses |
 | [exportacoes/diagrama-casos-de-uso.png](exportacoes/diagrama-casos-de-uso.png) | Exportação |
 
-O Mermaid não tem notação própria de casos de uso. Na exportação, atores aparecem com o ícone 👤, casos de uso como elipses e a fronteira do sistema como retângulo. A fonte PlantUML pode ser aberta em [plantuml.com](https://www.plantuml.com/plantuml) ou em extensão do VS Code.
+O Mermaid não tem notação própria de casos de uso. Na exportação, atores aparecem com o ícone 👤, casos de uso como elipses e a fronteira do sistema como retângulo. A fonte PlantUML abre em [plantuml.com](https://www.plantuml.com/plantuml) ou em extensão do VS Code.
 
 ## Atores
 
 | Ator | Tipo | Objetivos |
 | --- | --- | --- |
-| Participante | Principal, abstrato | Responder às avaliações atribuídas, inclusive a autoavaliação, registrar feedbacks informais, registrar o progresso das ações de seus planos e consultar seus resultados. Generaliza RH, Gestor e Profissional, pois qualquer perfil pode avaliar e ser avaliado. |
-| RH | Principal | Manter cadastros e catálogo, configurar, abrir, encerrar e cancelar coletas e acompanhar planos de ação em toda a organização. |
-| Gestor | Principal | Configurar coletas e avaliações 360°, manter planos de ação e acompanhar os resultados dos times sob sua responsabilidade (RN14). |
-| Profissional (PROF) | Principal | Participar das avaliações como avaliador e receptor. |
+| Usuário | Principal, abstrato | Entrar na aplicação, consultar o histórico autorizado, responder ao 360° quando convidado e executar ou verificar as ações atribuídas. Generaliza os três perfis. |
+| Responsável pela organização | Principal | Administrar contas, cargos, hierarquia e autonomia dos gestores; manter perguntas padrão e modelos de questionário; registrar feedback direto; decidir solicitações; conduzir o 360°. |
+| Gestor | Principal | Registrar feedback direto e planos para seus liderados imediatos, com autonomia ou aprovação, e solicitar autorização quando não tiver autonomia. |
+| Colaborador | Principal | Participar dos feedbacks em que está envolvido. Não tem casos de uso exclusivos além dos do Usuário. |
 
-Avaliador e receptor são papéis circunstanciais em uma avaliação, não atores separados.
+Os papéis abaixo são circunstanciais e não são perfis de acesso:
+
+| Papel | Quem assume | Onde aparece |
+| --- | --- | --- |
+| Registrador ou condutor | Responsável ou gestor autorizado | CU-FB01, CU-FB02, CU-FB11 |
+| Participante do feedback direto | Quem dá e quem recebe | CU-FB02 (contribuições), CU-FB08 |
+| Administrador do ciclo e condutor da devolutiva | Responsável que não é a pessoa avaliada | CU-FB04, CU-FB06, CU-FB12 |
+| Convidado do 360° | Qualquer usuário incluído no ciclo, inclusive a pessoa avaliada | CU-FB05 |
+| Executor e verificador | Qualquer usuário indicado na ação | CU-FB07 |
 
 ## Índice
 
-Casos de uso **essenciais** descrevem a intenção do ator e a responsabilidade do sistema, sem depender da tecnologia da interface. A entrega prevê descrições completas dos cinco primeiros, uma por integrante, como pede a disciplina. Os arquivos já produzidos estão vinculados na tabela abaixo.
+Os casos de uso são **essenciais**: descrevem a intenção do ator e a responsabilidade do sistema, sem depender da tecnologia da interface. Os sete primeiros têm descrição completa e cobrem os fluxos principais da especificação. A disciplina pede ao menos uma descrição completa por integrante. A atribuição dos responsáveis pela revisão ainda está em aberto.
 
-| ID | Caso de uso | Ator principal | Requisitos | Nível de descrição | Responsável | Arquivo |
-| --- | --- | --- | --- | --- | --- | --- |
-| CU-01 | Configurar e abrir coleta | RH, Gestor | RF08, RF09, RF10, RN03 a RN05, RN14 | Completo | Brenner Rodrigues Sardinha | [CU-01](CU-01-configurar-e-abrir-coleta.md) |
-| CU-02 | Responder e enviar avaliação | Participante | RF11, RF12, RF22, RN06, RN08, RN09 | Completo | Luiz Augusto Vaz | [CU-02](CU-02-responder-e-enviar-avaliacao.md) |
-| CU-03 | Encerrar ou cancelar coleta | RH, Gestor | RF13, RF16, RN01, RN07 a RN09, RN12 | Completo | Heitor Barbosa Souza | [CU-03](CU-03-encerrar-ou-cancelar-coleta.md) |
-| CU-04 | Consultar análise de resultados | Participante, Gestor | RF14, RF15, RN09 a RN11 | Completo | Enzo de Oliveira Machado | [CU-04](CU-04-consultar-analise-de-resultados.md) |
-| CU-05 | Manter catálogo de parâmetros | RH | RF05, RF06, RF07, RN04 | Completo | Danilo Sucupira Galvão | [CU-05](CU-05-manter-catalogo-de-parametros.md) |
-| CU-06 | Manter usuários e times | RH | RF02, RF03 | Resumido | — | Abaixo |
-| CU-07 | Manter relações de trabalho | RH | RF04 | Resumido | — | Abaixo |
-| CU-08 | Autenticar-se | Participante | RF01, RNF09 | Resumido | — | Abaixo |
-| CU-09 | Conduzir avaliação 360° | RH, Gestor | RF17, RF22, RN14, RN15 | Resumido | — | Abaixo |
-| CU-10 | Registrar feedback informal | Participante | RF19, RF20, RF21, RN16 | Resumido | — | Abaixo |
-| CU-11 | Manter plano de ação | Gestor, RH, Participante | RF18, RN13, RN14 | Resumido | — | Abaixo |
-
-CU-01 a CU-05 têm autoria registrada nos respectivos documentos. O CU-01 foi descrito por Brenner na issue #14, e o CU-04 é a entrega de Enzo para a issue #16.
+| ID | Caso de uso | Ator principal | Requisitos | Nível de descrição | Arquivo |
+| --- | --- | --- | --- | --- | --- |
+| CU-FB01 | Registrar feedback direto informal | Responsável, Gestor | RF-FB02, RF-FB10 · RN-FB01 a RN-FB03, RN-FB19 | Completo | [CU-FB01](CU-FB01-registrar-feedback-informal.md) |
+| CU-FB02 | Preparar e registrar feedback direto formal | Responsável, Gestor | RF-FB03, RF-FB04, RF-FB12, RF-FB16 · RN-FB03, RN-FB12, RN-FB19 | Completo | [CU-FB02](CU-FB02-preparar-e-registrar-feedback-formal.md) |
+| CU-FB03 | Solicitar e decidir autorização de feedback direto | Gestor, Responsável | RF-FB17 · RN-FB18, RN-FB19 | Completo | [CU-FB03](CU-FB03-solicitar-e-decidir-autorizacao.md) |
+| CU-FB04 | Configurar e abrir ciclo 360° | Responsável | RF-FB05, RF-FB13, RF-FB14 · RN-FB04, RN-FB05, RN-FB13 a RN-FB15 | Completo | [CU-FB04](CU-FB04-configurar-e-abrir-ciclo-360.md) |
+| CU-FB05 | Responder ao 360° | Usuário (convidado) | RF-FB06 · RN-FB05, RN-FB06, RN-FB14 | Completo | [CU-FB05](CU-FB05-responder-ao-360.md) |
+| CU-FB06 | Revisar e compartilhar a síntese e registrar a devolutiva do 360° | Responsável | RF-FB07, RF-FB08, RF-FB15 · RN-FB07, RN-FB08, RN-FB15 a RN-FB17 | Completo | [CU-FB06](CU-FB06-revisar-compartilhar-sintese-e-registrar-devolutiva.md) |
+| CU-FB07 | Acompanhar ações do plano | Usuário (executor, verificador) | RF-FB10, RF-FB11 · RN-FB09, RN-FB11 | Completo | [CU-FB07](CU-FB07-acompanhar-acoes-do-plano.md) |
+| CU-FB08 | Consultar histórico e complementar registros | Usuário | RF-FB09, RF-FB18 · RN-FB01, RN-FB09, RN-FB10 | Resumido | Abaixo |
+| CU-FB09 | Administrar a organização | Responsável | RF-FB01, RF-FB17 · RN-FB01, RN-FB18 | Resumido | Abaixo |
+| CU-FB10 | Manter perguntas padrão e modelos de questionário | Responsável | RF-FB12, RF-FB13 · RN-FB12, RN-FB13 | Resumido | Abaixo |
+| CU-FB11 | Agendar conversa de feedback direto | Responsável, Gestor | RF-FB16 · RN-FB19, RN-FB20 | Resumido | Abaixo |
+| CU-FB12 | Encerrar ou cancelar ciclo 360° | Responsável | RF-FB06 · RN-FB06 | Resumido | Abaixo |
+| CU-FB13 | Autenticar-se | Usuário | RF-FB01 · RNF-FB06 | Resumido | Abaixo |
 
 ## Relacionamentos
 
-- **Generalização de atores:** RH, Gestor e Profissional herdam os casos de uso do Participante.
-- **Inclusão e extensão:** não foram usadas. Larman recomenda evitar `<<include>>` e `<<extend>>` quando não há reuso real. A autenticação (CU-08) é tratada como pré-condição dos demais.
-- **Dependência de dados:** CU-02 só pode ocorrer depois de CU-01 ou CU-09, que geram as avaliações; CU-04 depende de CU-03, que encerra a coleta, e da liberação dos resultados pelo gestor ou pelo RH, feita no próprio CU-04 (RN09); CU-11 parte de um feedback recebido em CU-02 ou CU-10.
-- **Autoavaliação:** é respondida pelo CU-02, com avaliador igual ao receptor (RF22). Não exige caso de uso próprio.
+- **Generalização de atores:** Responsável, Gestor e Colaborador herdam os casos de uso do Usuário.
+- **Inclusão e extensão:** não foram usadas. Larman recomenda evitar `<<include>>` e `<<extend>>` sem reuso real. A autenticação (CU-FB13) é pré-condição dos demais.
+- **Dependências de dados:**
+  - CU-FB03 antecede CU-FB01, CU-FB02 e CU-FB11 quando o gestor não tem autonomia.
+  - CU-FB05 depende do CU-FB04, que abre o ciclo. O CU-FB06 depende do encerramento (CU-FB05 ou CU-FB12).
+  - CU-FB07 parte de um plano criado em CU-FB01, CU-FB02 ou CU-FB06.
+  - CU-FB02 usa as perguntas padrão mantidas no CU-FB10, e o CU-FB04 usa os modelos de questionário.
 
 ## Casos de uso resumidos
 
-**CU-06 Manter usuários e times.** O RH cadastra, consulta, altera e desativa usuários e times, informando nome, cargo, time, perfil e e-mail dos usuários, e nome, setor e gestor dos times. O sistema valida unicidade de e-mail e perfil do gestor, e nunca exclui fisicamente.
+**CU-FB08 Consultar histórico e complementar registros.** O usuário consulta o histórico por pessoa, modalidade e período, com as evidências e ações vinculadas. O responsável consulta os feedbacks diretos, os planos e as sínteses agregadas da organização. Gestor e colaborador consultam os feedbacks diretos em que participaram, mesmo depois de mudanças de vínculo (RN-FB01, RF-FB18). Um participante pode acrescentar uma correção ou um complemento. O sistema o vincula ao registro original, com autoria e data próprias, sem alterar o original (RN-FB10). Respostas individuais do 360° aparecem apenas ao autor (RN-FB05).
 
-**CU-07 Manter relações de trabalho.** O RH vincula e desvincula dois usuários que trabalham juntos. O sistema impede autorrelação e trata A–B e B–A como o mesmo vínculo.
+**CU-FB09 Administrar a organização.** O responsável cadastra, ativa e desativa contas, atribui os perfis Responsável pela organização, Gestor e Colaborador, cadastra e atribui cargos e mantém a hierarquia de gestão (RF-FB01). O sistema impede ciclos na hierarquia e vínculos entre organizações (RN-FB18). O responsável também define se cada gestor tem autonomia para criar feedback direto (RF-FB17). A desativação de uma conta preserva sua identificação no histórico (RN-FB10). Cada alteração de perfil, vínculo ou autonomia gera evento de auditoria (RNF-FB06).
 
-**CU-08 Autenticar-se.** O participante informa suas credenciais; o sistema autentica contas ativas, identifica o perfil e aplica as permissões em cada operação.
+**CU-FB10 Manter perguntas padrão e modelos de questionário.** O responsável cria, altera e desativa perguntas padrão por cargo, usadas na preparação do formal (RF-FB12). Também cria e reutiliza modelos de questionário 360°, com perguntas organizadas por competência e as perspectivas que respondem a cada uma (RF-FB13). As alterações valem para novas preparações e novos ciclos e preservam as versões já em uso (RN-FB12, RN-FB13, RNF-FB08).
 
-**CU-09 Conduzir avaliação 360°.** O RH ou o gestor, dentro do seu escopo, cria uma coleta 360°, escolhe o questionário, seleciona os avaliados e, para cada um, os participantes por papel: gestor, colegas, subordinados e o próprio avaliado. O sistema sugere participantes pelos vínculos de gestão e de trabalho, mostra a prévia e, na abertura, gera uma avaliação por participante, com o papel registrado e sem reciprocidade. As respostas seguem o CU-02 e o encerramento segue o CU-03.
+**CU-FB11 Agendar conversa de feedback direto.** O responsável ou o gestor autorizado agenda, reagenda ou cancela uma conversa, informando participantes, data e hora (RF-FB16). A autorização para criar o feedback também permite agendar (RN-FB20). O sistema mostra a agenda aos envolvidos. Alterações e cancelamentos ficam visíveis aos participantes, e um agendamento cancelado permanece registrado com autoria e data (RN-FB20).
 
-**CU-10 Registrar feedback informal.** O participante escolhe o receptor, descreve o fato motivador e os impactos, classifica o feedback como positivo ou construtivo e escreve o conteúdo. O sistema registra o feedback como informal, sem abrir coleta, e o disponibiliza ao receptor após o envio.
+**CU-FB12 Encerrar ou cancelar ciclo 360°.** O sistema encerra o ciclo no prazo ou quando todos os participantes previstos enviam a resposta (RN-FB06). Antes do compartilhamento da síntese, o responsável que administra o ciclo pode cancelá-lo, informando o motivo. Encerrar ou cancelar bloqueia novos envios e preserva o ciclo e as respostas recebidas (RN-FB06).
 
-**CU-11 Manter plano de ação.** A partir de um feedback recebido pelo colaborador, o gestor ou o RH cria um plano com metas, ações, responsáveis, prazos e pontos de verificação, definidos com o colaborador. O colaborador registra o progresso das ações atribuídas; o responsável registra as verificações, ajusta o plano e vincula o feedback seguinte que avalia os resultados. O plano é concluído ou cancelado com motivo, nunca excluído.
+**CU-FB13 Autenticar-se.** O usuário entra, sai e recupera o acesso à conta (RF-FB01). Somente contas ativas entram. O sistema aplica a autorização por organização, perfil, vínculo de gestão e participação em cada operação (RNF-FB06).
