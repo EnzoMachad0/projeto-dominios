@@ -2,7 +2,7 @@
 
 Autoria: Luiz Augusto Vaz. Versão 0.2 — 8 de dezembro de 2026. Situação: **proposta para validação com a equipe e o stakeholder**.
 
-Este documento mostra como a aplicação web de feedback se organiza em alto nível e liga cada parte aos requisitos que a motivam. A versão 0.2 segue os [requisitos reformulados](../../requisitos/lista-geral.md), a [especificação reformulada](../../requisitos/especificacao-requisitos.md) e o [processo de feedback da #61](../processo/definicao-processo-feedback.md). A versão 0.1 seguia os requisitos da primeira etapa e está no [registro congelado](../../../primeira-etapa/docs/modelos/arquitetura/README.md).
+Este documento mostra como a aplicação web de feedback se organiza em alto nível e liga cada parte aos requisitos que a motivam. A versão 0.2 segue os [requisitos atuais](../../requisitos/lista-geral.md), a [especificação](../../requisitos/especificacao-requisitos.md) e o [processo de feedback da #61](../processo/definicao-processo-feedback.md). A versão 0.1 seguia os requisitos da primeira etapa e está no [registro congelado](../../../primeira-etapa/docs/modelos/arquitetura/README.md).
 
 Os requisitos não definem linguagem, framework nem hospedagem. Por isso, os diagramas mostram **responsabilidades e limites**, não produtos.
 
@@ -73,7 +73,7 @@ flowchart TB
 | Responsável pela organização | Pessoa | Administra contas, cargos, vínculos de gestão e perguntas padrão. Define a autonomia dos gestores, decide solicitações, conduz o 360° e consulta o histórico da organização. | RF-FB01, RF-FB05, RF-FB07, RF-FB08, RF-FB12, RF-FB13, RF-FB17, RF-FB18 | Proposto |
 | Gestor | Pessoa | Cria, agenda e registra feedback direto e planos para seus liderados diretos, com autonomia ou aprovação. Pode ser liderado de outro gestor. | RF-FB02 a RF-FB04, RF-FB16, RF-FB17; RN-FB18, RN-FB19 | Proposto |
 | Colaborador | Pessoa | Consulta os feedbacks em que participou, acrescenta fatos e autoavaliação e informa o progresso das ações atribuídas. | RF-FB03, RF-FB09, RF-FB11 | Proposto |
-| Aplicação web de feedback | Sistema | Objeto desta especificação. Qualquer perfil responde ao 360° quando convidado. | Visão reformulada, seções 2 e 5 | Proposto |
+| Aplicação web de feedback | Sistema | Objeto desta especificação. Qualquer perfil responde ao 360° quando convidado. | [Visão](../../visao.md), seções 2 e 5 | Proposto |
 | Serviço de e-mail | Externo | Recuperação de acesso. Convites e lembretes ainda sem requisito. | RF-FB01; lacuna A01 | Recuperação proposta; convites a confirmar |
 | Provedor de identidade | Externo | Alternativa à autenticação própria. | Lacuna A02 | Opcional |
 

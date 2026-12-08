@@ -2,7 +2,7 @@
 
 O processo de feedback está definido em [definicao-processo-feedback.md](definicao-processo-feedback.md), com o resumo dos conceitos em [conceitos-feedback.md](conceitos-feedback.md). Este documento apresenta os modelos BPMN desse processo e liga cada etapa aos requisitos.
 
-Os modelos mostram o processo como será com o sistema. Eles são derivados da [definição do processo de feedback (#61)](definicao-processo-feedback.md) e dos requisitos reformulados ([lista geral](../../requisitos/lista-geral.md) e [especificação](../../requisitos/especificacao-requisitos.md)). Situação: **proposta para validação com o stakeholder**.
+Os modelos mostram o processo como será com o sistema. Eles são derivados da [definição do processo de feedback (#61)](definicao-processo-feedback.md) e dos requisitos ([lista geral](../../requisitos/lista-geral.md) e [especificação](../../requisitos/especificacao-requisitos.md)). Situação: **proposta para validação com o stakeholder**.
 
 Os diagramas seguem a notação BPMN 2.0. Os arquivos `.bpmn` abrem em [bpmn.io](https://demo.bpmn.io) ou no Camunda Modeler. Os `.svg` e `.png` mostram os mesmos modelos.
 

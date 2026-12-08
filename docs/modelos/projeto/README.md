@@ -55,7 +55,7 @@ O cancelamento é possível até o compartilhamento da síntese (RN-FB06). Depoi
 ### CO01 — `registrarInformal(dados)`
 
 - **Referências:** CU-FB01; RF-FB02; RN-FB02, RN-FB19.
-- **Pré-condições:** registrador autenticado; responsável da organização ou gestor autorizado para o destinatário e a modalidade INFORMAL.
+- **Pré-condições:** registrador autenticado; responsável pela organização ou gestor autorizado para o destinatário e a modalidade INFORMAL.
 - **Pós-condições:** criado FEEDBACK_DIRETO com `modalidade = INFORMAL`, `situacao = REGISTRADO`, origem, destinatário e registrador; se usada, a solicitação passa a UTILIZADA.
 
 ### CO02 — `registrarConversa(idFeedback, dados, plano)`
@@ -97,7 +97,7 @@ O cancelamento é possível até o compartilhamento da síntese (RN-FB06). Depoi
 ### CO08 — `verificar(idAcao, desfecho, dados)`
 
 - **Referências:** CU-FB07; RF-FB11; RN-FB11.
-- **Pré-condições:** ação ABERTA; ator verificador da ação ou responsável da organização.
+- **Pré-condições:** ação ABERTA; ator verificador da ação ou responsável pela organização.
 - **Pós-condições:** criado REGISTRO_ACAO do tipo correspondente. Conclusão: ação CONCLUIDA com evidência. Ajuste: ação ABERTA com nova `data_verificacao`. Encerramento: ação ENCERRADA com motivo. Se nenhuma ação do plano estiver ABERTA, o plano passa a CONCLUIDO.
 
 ## 4. Diagramas de sequência

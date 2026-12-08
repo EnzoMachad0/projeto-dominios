@@ -69,7 +69,7 @@ A organização decide fazer um 360° para uma pessoa, por exemplo para avaliar 
 
 ## Extensões (fluxos alternativos)
 
-- **2a. O administrador é a pessoa avaliada.** O sistema recusa. Outro responsável da organização deve administrar o ciclo (RN-FB04).
+- **2a. O administrador é a pessoa avaliada.** O sistema recusa. Outro responsável pela organização deve administrar o ciclo (RN-FB04).
 - **7a. A pessoa avaliada indica observadores.** O sistema registra as indicações como sugestões. O administrador aceita ou recusa cada uma, e a decisão final é dele (RN-FB04).
 - **7b. O mesmo observador é colocado em duas perspectivas.** O sistema recusa e pede uma única perspectiva (RN-FB04).
 - **11a. Há menos de duas perspectivas de outras pessoas.** O sistema impede a abertura e explica a regra.

@@ -38,7 +38,7 @@ Objetivo do usuário: o registrador grava, em uma sessão, uma conversa informal
 ## Garantias de sucesso (pós-condições)
 
 1. Existe um feedback direto **informal** em situação **REGISTRADO**, com data da devolutiva, origem, destinatário, registrador, fato e contexto, impacto, mensagem, natureza (positivo, construtivo ou ambos) e o que manter ou mudar (RN-FB02).
-2. O registro fica disponível aos participantes e ao responsável da organização, e a ninguém mais (RN-FB01).
+2. O registro fica disponível aos participantes e ao responsável pela organização, e a ninguém mais (RN-FB01).
 3. Se o registrador vinculou um plano, ele existe com ao menos uma ação completa (RF-FB10).
 4. Se o registro usou uma autorização aprovada, a solicitação passa a **UTILIZADA** (RN-FB19).
 
