@@ -1,27 +1,28 @@
 %% C4 — Nível 1: Diagrama de contexto do sistema
-%% Proposta para validação. Ver README.md desta pasta.
+%% Versão 0.2, alinhada aos requisitos reformulados. Ver README.md desta pasta.
 flowchart TB
-    RH["<b>RH</b><br/>[Pessoa]<br/><br/>Administra usuários, times,<br/>catálogo e coletas de toda<br/>a organização"]
-    GESTOR["<b>Gestor</b><br/>[Pessoa]<br/><br/>Conduz coletas, 360° e planos<br/>de ação dos times sob sua<br/>responsabilidade"]
-    PROF["<b>Profissional</b><br/>[Pessoa]<br/><br/>Responde avaliações, faz<br/>autoavaliação, registra feedback<br/>e consulta seus resultados"]
+    RESP["<b>Responsável pela organização</b><br/>[Pessoa]<br/><br/>Administra contas, cargos e vínculos<br/>de gestão; define a autonomia dos<br/>gestores; conduz o 360° e libera<br/>as sínteses"]
+    GESTOR["<b>Gestor</b><br/>[Pessoa]<br/><br/>Agenda, prepara e registra feedback<br/>direto e planos de ação dos liderados<br/>diretos, com autonomia ou aprovação"]
+    COLAB["<b>Colaborador</b><br/>[Pessoa]<br/><br/>Consulta os feedbacks em que participou,<br/>acrescenta fatos e autoavaliação e<br/>informa o progresso das suas ações"]
 
-    SIS["<b>Sistema de gestão de<br/>competências e feedback</b><br/>[Sistema de software]<br/><br/>Aplicação web que organiza coletas<br/>de avaliação, feedbacks, planos de<br/>ação e indicadores de desempenho"]
+    SIS["<b>Aplicação web de feedback</b><br/>[Sistema de software]<br/><br/>Registra o feedback direto informal e formal,<br/>conduz a coleta do 360° e acompanha os<br/>planos de ação, separando os dados<br/>de cada organização"]
 
-    EMAIL["<b>Serviço de e-mail</b><br/>[Sistema externo — a confirmar]<br/><br/>Envia convites, lembretes<br/>e recuperação de senha"]
-    IDP["<b>Provedor de identidade</b><br/>[Sistema externo — opcional]<br/><br/>Autenticação e segundo fator,<br/>se não for feita pelo próprio sistema"]
-    HRIS["<b>Sistemas de RH da organização</b><br/>[Sistema externo — fora da 1ª versão]<br/><br/>Folha, cadastro de pessoal"]
+    EMAIL["<b>Serviço de e-mail</b><br/>[Sistema externo]<br/><br/>Recuperação de acesso; convites<br/>e lembretes a confirmar"]
+    IDP["<b>Provedor de identidade</b><br/>[Sistema externo — opcional]<br/><br/>Autenticação, se não for<br/>feita pelo próprio sistema"]
 
-    RH -- "Mantém cadastros, catálogo e<br/>coletas; acompanha resultados<br/>[HTTPS]" --> SIS
-    GESTOR -- "Configura coletas e 360°;<br/>acompanha planos e resultados<br/>dos seus times [HTTPS]" --> SIS
-    PROF -- "Responde avaliações, registra<br/>feedback, consulta histórico<br/>[HTTPS]" --> SIS
+    RESP -- "Administra a organização, conduz<br/>o 360° e consulta o histórico<br/>[HTTPS]" --> SIS
+    GESTOR -- "Registra feedback direto e planos;<br/>responde ao 360° quando convidado<br/>[HTTPS]" --> SIS
+    COLAB -- "Consulta seus feedbacks, registra<br/>progresso; responde ao 360°<br/>[HTTPS]" --> SIS
 
-    SIS -. "Envia notificações<br/>[SMTP/API]" .-> EMAIL
+    SIS -- "Envia recuperação de acesso<br/>[SMTP/API]" --> EMAIL
+    SIS -. "Envia convites e lembretes<br/>(a confirmar)" .-> EMAIL
     SIS -. "Delega autenticação<br/>[OIDC]" .-> IDP
-    SIS -. "Importa usuários e times<br/>[formato documentado]" .-> HRIS
 
     classDef person fill:#08427b,stroke:#052e56,color:#ffffff
     classDef system fill:#1168bd,stroke:#0b4884,color:#ffffff
-    classDef external fill:#999999,stroke:#6b6b6b,color:#ffffff,stroke-dasharray:5 5
-    class RH,GESTOR,PROF person
+    classDef external fill:#999999,stroke:#6b6b6b,color:#ffffff
+    classDef optional fill:#999999,stroke:#6b6b6b,color:#ffffff,stroke-dasharray:5 5
+    class RESP,GESTOR,COLAB person
     class SIS system
-    class EMAIL,IDP,HRIS external
+    class EMAIL external
+    class IDP optional
