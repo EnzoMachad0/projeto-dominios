@@ -1,27 +1,136 @@
+%% Modelo de domínio conceitual — aplicação web de feedback. Versão 0.1. Ver modelo-dominio.md.
 classDiagram
-    Time "1" -- "0..*" Usuario : reúne
-    Usuario "0..*" -- "0..*" Usuario : trabalha com
-    GrupoParametro "1" -- "0..*" Parametro : organiza no catálogo
-    Coleta "1" *-- "1..*" GrupoDaColeta : publica
-    GrupoDaColeta "1" *-- "1..*" ParametroDaColeta : contém
-    GrupoParametro "1" -- "0..*" GrupoDaColeta : origina cópia
-    Parametro "1" -- "0..*" ParametroDaColeta : origina cópia
-    Coleta "1" *-- "0..*" Avaliacao : atribui
-    Coleta "0..*" -- "0..*" Time : seleciona no modo por times
-    Coleta "1" *-- "0..*" ParSelecionado : registra no modo por pares
-    ParSelecionado "0..*" -- "2" Usuario : combina
-    Usuario "1" -- "0..*" Avaliacao : avalia
-    Usuario "1" -- "0..*" Avaliacao : recebe
-    Avaliacao "1" *-- "0..*" Feedback : reúne
-    ParametroDaColeta "1" -- "0..*" Feedback : recebe resposta
-    Coleta "1" *-- "0..*" ParticipanteSelecionado : registra no 360° e na autoavaliação
-    ParticipanteSelecionado "0..*" -- "1" Usuario : avaliado
-    ParticipanteSelecionado "0..*" -- "1" Usuario : participante
-    Usuario "1" -- "0..*" RegistroFeedback : emite
-    Usuario "1" -- "0..*" RegistroFeedback : recebe
-    Avaliacao "1" -- "0..1" RegistroFeedback : contextualiza
-    RegistroFeedback "1" -- "0..*" PlanoAcao : motiva
-    PlanoAcao "0..*" -- "0..1" RegistroFeedback : é avaliado por
-    PlanoAcao "1" *-- "1..*" AcaoPlano : contém
-    AcaoPlano "1" *-- "0..*" AcompanhamentoAcao : registra
-    Usuario "1" -- "0..*" AcaoPlano : executa
+    direction LR
+
+    class Organizacao
+    class Conta {
+        perfil
+        ativa
+        autonomia para feedback direto
+    }
+    class Cargo
+    class VinculoDeGestao {
+        início
+        fim
+    }
+    class SolicitacaoDeAutorizacao {
+        modalidade
+        situação
+        data da decisão
+    }
+    class PerguntaPadrao
+    class FeedbackDireto {
+        modalidade
+        situação
+        data da devolutiva
+        fato e contexto
+        impacto
+        mensagem
+        natureza
+    }
+    class Agendamento {
+        data e hora
+        situação
+    }
+    class Contribuicao {
+        tipo
+    }
+    class Complemento {
+        tipo
+    }
+    class Evidencia
+    class ModeloDeQuestionario
+    class Competencia
+    class Pergunta360 {
+        perspectivas
+        nota esperada
+    }
+    class Ciclo360 {
+        objetivo
+        período
+        encerramento
+        modo de avaliação
+        situação
+    }
+    class Participante360 {
+        perspectiva
+    }
+    class Resposta360 {
+        enviada em
+    }
+    class ItemDeResposta {
+        nota atual
+        nota desejada
+        sem observação
+        exemplo
+    }
+    class Sintese360 {
+        versão
+        situação
+    }
+    class ResultadoAgregado {
+        média
+        diferença
+        omitido
+    }
+    class Destaque {
+        tipo
+    }
+    class Devolutiva360 {
+        pontos fortes
+        prioridades
+    }
+    class PlanoDeAcao {
+        situação
+    }
+    class Acao {
+        resultado esperado
+        prazo
+        data de verificação
+        evidência esperada
+        situação
+    }
+    class RegistroDeAcao {
+        tipo
+    }
+
+    Organizacao "1" -- "*" Conta : reúne
+    Organizacao "1" -- "*" Cargo : define
+    Conta "*" -- "0..1" Cargo : ocupa
+    Conta "1" -- "*" VinculoDeGestao : liderado
+    Conta "1" -- "*" VinculoDeGestao : gestor
+    Conta "1" -- "*" SolicitacaoDeAutorizacao : gestor solicita
+    SolicitacaoDeAutorizacao "0..1" -- "0..1" FeedbackDireto : autoriza
+    Cargo "1" -- "*" PerguntaPadrao : orienta
+
+    Conta "1" -- "*" FeedbackDireto : dá
+    Conta "1" -- "*" FeedbackDireto : recebe
+    Conta "1" -- "*" FeedbackDireto : registra
+    FeedbackDireto "1" -- "*" Agendamento : agendado em
+    FeedbackDireto "1" -- "*" Contribuicao : preparado com
+    FeedbackDireto ..> PerguntaPadrao : copia
+    FeedbackDireto "1" -- "*" Complemento : corrigido por
+    FeedbackDireto "1" -- "*" Evidencia : sustentado por
+
+    ModeloDeQuestionario "1" -- "*" Competencia : organiza
+    Competencia "1" -- "*" Pergunta360 : agrupa
+    Ciclo360 ..> ModeloDeQuestionario : copia
+    Ciclo360 "1" -- "*" Pergunta360 : fixa
+    Conta "1" -- "*" Ciclo360 : avaliada
+    Conta "1" -- "*" Ciclo360 : administra
+    Ciclo360 "1" -- "*" Participante360 : convida
+    Conta "1" -- "*" Participante360 : participa
+    Participante360 "1" -- "0..1" Resposta360 : envia
+    Resposta360 "1" -- "*" ItemDeResposta : contém
+    Ciclo360 "1" -- "*" Sintese360 : resume
+    Sintese360 "1" -- "*" ResultadoAgregado : apresenta
+    Sintese360 "1" -- "*" Destaque : destaca
+    Ciclo360 "1" -- "0..1" Devolutiva360 : discutido em
+
+    FeedbackDireto "1" -- "0..1" PlanoDeAcao : motiva
+    Devolutiva360 "1" -- "0..1" PlanoDeAcao : motiva
+    PlanoDeAcao "1" -- "1..*" Acao : contém
+    Conta "1" -- "*" Acao : executa
+    Conta "1" -- "*" Acao : verifica
+    Acao "1" -- "*" RegistroDeAcao : acompanhada por
+    RegistroDeAcao "1" -- "*" Evidencia : comprovado por

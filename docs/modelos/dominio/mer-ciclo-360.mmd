@@ -1,0 +1,121 @@
+%% MER — ciclo 360°, respostas, síntese e devolutiva. Versão 0.1. Ver modelo-entidade-relacionamento.md.
+erDiagram
+    CONTA ||--o{ CICLO_360 : avaliado
+    CONTA ||--o{ CICLO_360 : administrador
+    MODELO_QUESTIONARIO |o--o{ CICLO_360 : copiado_em
+    CICLO_360 ||--o{ PERGUNTA_CICLO : fixa
+    PERGUNTA_CICLO ||--|{ PERGUNTA_CICLO_PERSPECTIVA : respondida_por
+    CICLO_360 ||--o{ PARTICIPANTE_360 : convida
+    CONTA ||--o{ PARTICIPANTE_360 : participa
+    PARTICIPANTE_360 ||--o| RESPOSTA_360 : envia
+    RESPOSTA_360 ||--|{ ITEM_RESPOSTA : contem
+    PERGUNTA_CICLO ||--o{ ITEM_RESPOSTA : respondida_em
+    CICLO_360 ||--o{ SINTESE_360 : versoes
+    SINTESE_360 ||--o{ RESULTADO_SINTESE : apresenta
+    SINTESE_360 ||--o{ DESTAQUE : destaca
+    RESULTADO_SINTESE ||--o{ DESTAQUE : referenciado
+    SINTESE_360 ||--o{ DESTINATARIO_SINTESE : liberada_a
+    CICLO_360 ||--o| DEVOLUTIVA_360 : discutido_em
+
+    CICLO_360 {
+        uuid id PK
+        uuid id_organizacao FK
+        uuid id_avaliado FK
+        uuid id_administrador FK
+        uuid id_modelo_origem FK "opcional"
+        string objetivo
+        date periodo_inicio
+        date periodo_fim
+        datetime encerra_em
+        enum modo_avaliacao
+        int escala_min
+        int escala_max
+        boolean autoavaliacao_prevista
+        string regras_acesso
+        enum situacao
+        datetime aberto_em
+        datetime encerrado_em
+        string motivo_cancelamento
+    }
+    PERGUNTA_CICLO {
+        uuid id PK
+        uuid id_ciclo FK
+        string competencia
+        string texto
+        int ordem
+        decimal nota_esperada "opcional"
+    }
+    PERGUNTA_CICLO_PERSPECTIVA {
+        uuid id_pergunta_ciclo PK
+        enum perspectiva PK
+    }
+    PARTICIPANTE_360 {
+        uuid id PK
+        uuid id_ciclo FK
+        uuid id_conta FK
+        enum perspectiva
+        boolean indicado_pelo_avaliado
+        enum situacao
+    }
+    RESPOSTA_360 {
+        uuid id PK
+        uuid id_participante FK "UQ; acesso restrito"
+        datetime enviada_em
+    }
+    ITEM_RESPOSTA {
+        uuid id PK
+        uuid id_resposta FK
+        uuid id_pergunta_ciclo FK
+        int nota_atual "opcional"
+        int nota_desejada "opcional"
+        boolean sem_observacao
+        string exemplo "opcional"
+    }
+    SINTESE_360 {
+        uuid id PK
+        uuid id_ciclo FK
+        int versao
+        enum situacao
+        string limites_comparacao
+        string comentarios
+        string motivo_bloqueio
+        uuid id_revisor FK
+        datetime gerada_em
+        datetime compartilhada_em
+    }
+    RESULTADO_SINTESE {
+        uuid id PK
+        uuid id_sintese FK
+        enum nivel
+        uuid id_pergunta_ciclo FK "opcional"
+        string competencia
+        string perspectiva
+        decimal media_atual
+        decimal diferenca "opcional"
+        int notas_validas
+        boolean omitido
+        string motivo_omissao
+    }
+    DESTAQUE {
+        uuid id PK
+        uuid id_sintese FK
+        uuid id_resultado FK
+        enum tipo
+        int ordem
+        boolean sugerido
+    }
+    DESTINATARIO_SINTESE {
+        uuid id_sintese PK
+        uuid id_conta PK
+    }
+    DEVOLUTIVA_360 {
+        uuid id PK
+        uuid id_ciclo FK "UQ"
+        uuid id_registrador FK
+        date data_devolutiva
+        string pontos_fortes
+        string prioridades
+        string mensagem
+        enum natureza
+        datetime registrada_em
+    }

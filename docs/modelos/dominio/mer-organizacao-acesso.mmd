@@ -1,0 +1,85 @@
+%% MER — organização, contas, autorização e catálogo. Versão 0.1. Ver modelo-entidade-relacionamento.md.
+erDiagram
+    ORGANIZACAO ||--o{ CONTA : reune
+    ORGANIZACAO ||--o{ CARGO : define
+    CARGO |o--o{ CONTA : ocupado_por
+    CONTA ||--o{ VINCULO_GESTAO : liderado
+    CONTA ||--o{ VINCULO_GESTAO : gestor
+    CONTA ||--o{ SOLICITACAO_AUTORIZACAO : solicita
+    CONTA ||--o{ SOLICITACAO_AUTORIZACAO : destinatario
+    CONTA |o--o{ SOLICITACAO_AUTORIZACAO : decide
+    CARGO ||--o{ PERGUNTA_PADRAO : orienta
+    ORGANIZACAO ||--o{ MODELO_QUESTIONARIO : mantem
+    MODELO_QUESTIONARIO ||--|{ COMPETENCIA : organiza
+    COMPETENCIA ||--|{ PERGUNTA_MODELO : agrupa
+    PERGUNTA_MODELO ||--|{ PERGUNTA_MODELO_PERSPECTIVA : respondida_por
+
+    ORGANIZACAO {
+        uuid id PK
+        string nome
+        boolean ativa
+    }
+    CONTA {
+        uuid id PK
+        uuid id_organizacao FK
+        uuid id_cargo FK "opcional"
+        string nome
+        string email UK
+        enum perfil
+        boolean ativa
+        boolean autonomia_feedback_direto
+        datetime desativada_em
+    }
+    CARGO {
+        uuid id PK
+        uuid id_organizacao FK
+        string nome
+        boolean ativo
+    }
+    VINCULO_GESTAO {
+        uuid id PK
+        uuid id_liderado FK
+        uuid id_gestor FK
+        date inicio
+        date fim "opcional"
+    }
+    SOLICITACAO_AUTORIZACAO {
+        uuid id PK
+        uuid id_gestor FK
+        uuid id_destinatario FK
+        enum modalidade
+        string justificativa
+        enum situacao
+        uuid id_decidida_por FK "opcional"
+        datetime decidida_em
+        datetime criada_em
+    }
+    PERGUNTA_PADRAO {
+        uuid id PK
+        uuid id_cargo FK
+        string texto
+        int ordem
+        boolean ativa
+    }
+    MODELO_QUESTIONARIO {
+        uuid id PK
+        uuid id_organizacao FK
+        string nome
+        boolean ativo
+    }
+    COMPETENCIA {
+        uuid id PK
+        uuid id_modelo FK
+        string nome
+        int ordem
+    }
+    PERGUNTA_MODELO {
+        uuid id PK
+        uuid id_competencia FK
+        string texto
+        int ordem
+    }
+    PERGUNTA_MODELO_PERSPECTIVA {
+        uuid id_pergunta_modelo PK
+        enum perspectiva PK
+    }
