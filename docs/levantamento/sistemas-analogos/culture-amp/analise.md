@@ -458,13 +458,13 @@ Os casos de uso a seguir são reconstruções conceituais baseadas nas funcional
 - 9a. O ciclo está encerrado. O sistema impede o envio.
 - 10a. Ocorre uma falha de comunicação. O sistema informa que o envio não foi confirmado e preserva o conteúdo, quando possível.
 
-**Regras de negócio propostas:**
+**Regras de negócio propostas nesta análise** (numeração local, sem relação com a lista geral):
 
-- RN01: somente avaliadores autorizados podem responder à solicitação.
-- RN02: o feedback deve pertencer a um ciclo ou solicitação válida.
-- RN03: as respostas devem respeitar as regras de confidencialidade.
-- RN04: o sistema deve registrar a data e o status do envio.
-- RN05: um feedback enviado não deve ser alterado sem regra explícita de correção e auditoria.
+- R1: somente avaliadores autorizados podem responder à solicitação.
+- R2: o feedback deve pertencer a um ciclo ou solicitação válida.
+- R3: as respostas devem respeitar as regras de confidencialidade.
+- R4: o sistema deve registrar a data e o status do envio.
+- R5: um feedback enviado não deve ser alterado sem regra explícita de correção e auditoria.
 
 ## 8. Processo de negócio — avaliação 360°
 
