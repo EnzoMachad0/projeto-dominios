@@ -18,9 +18,10 @@ A matriz liga cada requisito às suas fontes (rastreabilidade horizontal, para t
 | E | [Entrevistas](../levantamento/entrevistas/sintese.md): E01 (professora) e E02 (gerente de operações) |
 | L | [Pesquisa bibliográfica](../levantamento/pesquisa-literatura/sintese.md) |
 | S | [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md) |
+| DOC | [Pesquisa documental](../levantamento/pesquisa-documental.md) |
 | D | Decisão de produto registrada na lista geral |
 
-A [síntese dos sistemas análogos](../levantamento/sistemas-analogos/sintese.md) e a [pesquisa documental](../levantamento/pesquisa-documental.md) também alimentaram as decisões. A pesquisa documental relaciona seus candidatos aos requisitos.
+A [síntese dos sistemas análogos](../levantamento/sistemas-analogos/sintese.md) também alimentou as decisões. As fontes de cada regra de negócio e de cada requisito não funcional estão na [lista geral](../requisitos/lista-geral.md).
 
 ## 2. Requisitos funcionais × fontes
 
