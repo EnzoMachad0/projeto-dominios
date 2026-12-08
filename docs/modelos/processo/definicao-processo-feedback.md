@@ -85,7 +85,7 @@ Os dois casos são ilustrativos.
 
 ### 8.1 Informal
 
-1. **Motivo.** Em 3 de março, Júlia viu seu colega André conferir os códigos de um pedido antes do envio e identificar uma troca de produtos.
+1. **Motivo.** Em 3 de março, Júlia viu André, seu liderado, conferir os códigos de um pedido antes do envio e identificar uma troca de produtos.
 2. **Devolutiva.** No mesmo dia, Júlia explicou a André que a conferência evitou um envio incorreto. André contou que usou a lista do pedido para verificar os códigos. Júlia sugeriu que ele repetisse a conferência nos próximos envios.
 3. **Desfecho.** Júlia fez um registro breve do fato, do impacto e da prática a manter. A conversa foi suficiente e o caso se encerrou naquele dia.
 

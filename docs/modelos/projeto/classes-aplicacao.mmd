@@ -9,14 +9,16 @@ classDiagram
         +registrarConversa(idFeedback, dados, plano)
         +agendar(idFeedback, dataHora)
     }
-    class ControladorAprovacoes {
-        +solicitar(destinatario, modalidade)
-        +decidir(idSolicitacao, decisao)
-        +definirAutonomia(idGestor, autonomia)
+    class ControladorPrivacidade {
+        +meusDados()
+        +exportarMeusDados()
+        +contestar(idFeedback, texto)
+        +definirRetencao(meses)
     }
     class ControladorCiclos360 {
         +criar(dados)
         +abrir(idCiclo)
+        +prorrogar(idCiclo, novoEncerramento)
         +cancelar(idCiclo, motivo)
         +pendencias(idCiclo)
     }
@@ -27,7 +29,7 @@ classDiagram
     }
     class ControladorSintese {
         +revisar(idSintese, ajustes)
-        +compartilhar(idSintese, destinatarios)
+        +compartilhar(idSintese)
         +registrarDevolutiva(idCiclo, dados, plano)
     }
     class ControladorPlanos {
@@ -41,13 +43,16 @@ classDiagram
     }
     class PoliticaDeAcesso {
         <<serviço transversal>>
-        +podeCriarDireto(registrador, origem, destinatario, modalidade) Decisao
+        +podeCriarDireto(registrador, destinatario, modalidade) bool
         +podeConsultar(conta, registro) bool
         +ehAdministradorDoCiclo(conta, ciclo) bool
     }
     class ServicoDeEncerramento {
         +encerrarVencidos(agora)
         +encerrarSeCompleto(ciclo)
+    }
+    class ServicoDeRetencao {
+        +anonimizarVencidos(agora)
     }
     class CalculadoraDeSintese {
         +gerar(ciclo, notas) Sintese360
@@ -73,7 +78,7 @@ classDiagram
     }
 
     ControladorFeedbackDireto ..> PoliticaDeAcesso
-    ControladorAprovacoes ..> PoliticaDeAcesso
+    ControladorPrivacidade ..> PoliticaDeAcesso
     ControladorCiclos360 ..> PoliticaDeAcesso
     ControladorSintese ..> PoliticaDeAcesso
     ControladorPlanos ..> PoliticaDeAcesso
@@ -85,5 +90,6 @@ classDiagram
     ControladorSintese ..> VerificadorDeProtecao
     ControladorFeedbackDireto ..> UnidadeDeTrabalho
     ControladorSintese ..> Auditoria
-    ControladorAprovacoes ..> Auditoria
+    ControladorPrivacidade ..> Auditoria
+    ServicoDeRetencao ..> Auditoria
     Repositorio~T~ <|.. RepositorioRespostas

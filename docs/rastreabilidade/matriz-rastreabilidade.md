@@ -45,7 +45,6 @@ A [síntese dos sistemas análogos](../levantamento/sistemas-analogos/sintese.md
 | RF14 | | | | | | X | X |
 | RF15 | | X | | | | X | X |
 | RF16 | | X | | | | | X |
-| RF17 | | | | | | | X |
 | RF18 | X | | | | | | X |
 | RF19 | | | | | | | X | |
 
@@ -71,9 +70,9 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 | RF14 | CU-04, CU-05 | 360° | Ciclos 360° | CICLO_360, ITEM_RESPOSTA | CA07 |
 | RF15 | CU-06 | 360° | Síntese e devolutiva | RESULTADO_SINTESE, DESTAQUE | CA07 |
 | RF16 | CU-11, CU-02 | Formal | Feedback direto | AGENDAMENTO | CA04 |
-| RF17 | CU-03, CU-09 | Informal, Formal | Autonomia e aprovações | CONTA, SOLICITACAO_AUTORIZACAO | CA04 |
+| RF17 | *Removido na versão 0.3 da lista geral* | — | — | — | — |
 | RF18 | CU-08 | — | Histórico | Consultas sobre FEEDBACK_DIRETO, PLANO_ACAO e SINTESE_360 | CA05 |
-| RF19 | — | — | Organização | CONTA e registros anonimizados | CA10 |
+| RF19 | CU-14 | — | Privacidade | ORGANIZACAO, CONTA, COMPLEMENTO (CONTESTACAO), `anonimizado_em` | CA10 |
 
 ## 4. Regras de negócio × artefatos
 
@@ -96,10 +95,10 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 | RN15 | CU-04, CU-06 | `nota_esperada`; `diferenca` | EstrategiaDeComparacao (Strategy) | CA07 |
 | RN16 | CU-06 | RESULTADO_SINTESE nível COMPETENCIA | CalculadoraDeSintese | CA07 |
 | RN17 | CU-06 | DESTAQUE `sugerido` e `ordem` | Sintese360.ajustarDestaques | CA07 |
-| RN18 | CU-01, CU-03, CU-09 | VINCULO_GESTAO sem ciclos | Hierarquia | CA01 |
-| RN19 | CU-01, CU-02, CU-03 | SOLICITACAO_AUTORIZACAO; `id_solicitacao` | CO01, CO03; estado da solicitação | CA02, CA04 |
+| RN18 | CU-01, CU-09 | VINCULO_GESTAO sem ciclos | Hierarquia | CA01 |
+| RN19 | CU-01, CU-02, CU-11 | `id_origem` = `id_registrador`; destinatário liderado direto ou registrador RESPONSAVEL | CO01; PoliticaDeAcesso | CA02, CA04 |
 | RN20 | CU-11 | AGENDAMENTO preservado | Estado do feedback direto | CA04 |
-| RN21 | — | Prazo de retenção da organização | PoliticaDeAcesso | CA10 |
+| RN21 | CU-14 | `ORGANIZACAO.prazo_retencao_meses`; `anonimizado_em` | ServicoDeRetencao; CO10 | CA10 |
 | RN22 | CU-05, CU-10 | — | Sem envio de e-mail além da recuperação de acesso | CA11 |
 
 ## 5. Requisitos não funcionais × artefatos
@@ -118,7 +117,7 @@ Componentes da [arquitetura C4](../modelos/arquitetura/README.md#5-nível-3--com
 
 ## 6. Cobertura
 
-- Todos os RF têm ao menos um critério de aceitação. Todos têm caso de uso, exceto o RF19, incluído em 08/12/2026 e ainda sem caso de uso nem entidade própria no MER.
-- Todas as RN têm ao menos uma restrição no MER ou no projeto. Todas têm caso de uso, exceto a RN21, na mesma situação do RF19.
+- Todos os RF vigentes têm ao menos um caso de uso e um critério de aceitação. O RF17 foi removido.
+- Todas as RN têm ao menos um caso de uso e uma restrição no MER ou no projeto.
 - Os pontos sem decisão estão na [pauta de validação](../validacao/pauta-validacao-stakeholder.md) (PV-04 a PV-12).
 - A rastreabilidade da primeira etapa está no [registro congelado](../../primeira-etapa/docs/rastreabilidade/matriz-rastreabilidade.md).

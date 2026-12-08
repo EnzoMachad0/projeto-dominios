@@ -37,11 +37,11 @@ npx -p @mermaid-js/mermaid-cli mmdc -i mer-ciclo-360.mmd -o exportacoes/mer-cicl
 | Conceito (domínio) | Entidades (MER) | Requisitos | Casos de uso |
 | --- | --- | --- | --- |
 | Organização, Conta, Cargo, Vínculo de gestão | ORGANIZACAO, CONTA, CARGO, VINCULO_GESTAO | RF01 · RN01, RN18 | CU-09, CU-13 |
-| Solicitação de autorização | SOLICITACAO_AUTORIZACAO | RF17 · RN19 | CU-03 |
+| Prazo de retenção, Anonimização | `ORGANIZACAO.prazo_retencao_meses`, `CONTA.aviso_privacidade_visto_em`, `anonimizado_em` | RF19 · RN21 | CU-14 |
 | Pergunta padrão | PERGUNTA_PADRAO | RF12 · RN12 | CU-10, CU-02 |
 | Modelo de questionário, Competência, Pergunta 360° | MODELO_QUESTIONARIO, COMPETENCIA, PERGUNTA_MODELO, PERGUNTA_CICLO | RF13 · RN13 | CU-10, CU-04 |
 | Feedback direto, Agendamento, Contribuição | FEEDBACK_DIRETO, AGENDAMENTO, PERGUNTA_PREPARACAO, CONTRIBUICAO | RF02 a RF04, RF16 · RN02, RN03, RN20 | CU-01, CU-02, CU-11 |
-| Evidência, Complemento | EVIDENCIA, COMPLEMENTO | RF09 · RN10 | CU-02, CU-07, CU-08 |
+| Evidência, Complemento | EVIDENCIA, COMPLEMENTO | RF09, RF19.5 · RN10 | CU-02, CU-07, CU-08 |
 | Ciclo 360°, Participante | CICLO_360, PARTICIPANTE_360 | RF05, RF06, RF14 · RN04 a RN06 | CU-04, CU-12 |
 | Resposta 360°, Item de resposta | RESPOSTA_360, ITEM_RESPOSTA | RF06 · RN05, RN14 | CU-05 |
 | Síntese, Resultado agregado, Destaque, Devolutiva | SINTESE_360, RESULTADO_SINTESE, DESTAQUE, DESTINATARIO_SINTESE, DEVOLUTIVA_360 | RF07, RF08, RF15 · RN07, RN08, RN15 a RN17 | CU-06 |

@@ -1,4 +1,4 @@
-%% Sequência — Compartilhar síntese (CU-06) — RF07; RN08; RNF06, RNF09
+%% Sequência — Compartilhar síntese (CU-06) — RF07; RN08, RN08.7; RNF06, RNF09
 sequenceDiagram
     autonumber
     actor Cd as Condutor da devolutiva
@@ -11,8 +11,8 @@ sequenceDiagram
     participant Ci as Ciclo360
     participant Aud as Auditoria
 
-    Cd->>Web: solicita compartilhar com os destinatários
-    Web->>Ctl: compartilhar(idSintese, destinatários)
+    Cd->>Web: solicita compartilhar
+    Web->>Ctl: compartilhar(idSintese)
     Ctl->>Pol: é o responsável que administra o ciclo?
     alt não
         Pol-->>Ctl: não
@@ -27,7 +27,7 @@ sequenceDiagram
             UoW->>S: bloquear(motivo)
             Ctl-->>Web: síntese restrita, informa a causa (RNF09)
         else protegida
-            UoW->>S: compartilhar(destinatários, revisor, agora)
+            UoW->>S: compartilhar(avaliada e gestor imediato vigente, revisor, agora)
             UoW->>Ci: marcarCompartilhado()
             UoW->>Aud: registrar(SINTESE_COMPARTILHADA)
             Ctl-->>Web: síntese liberada

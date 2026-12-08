@@ -68,6 +68,5 @@ O controle de acesso por organização, perfil, vínculo de gestão e participa�
 
 ## Pontos para a validação
 
-- O gestor também precisa de autonomia ou aprovação para registrar um feedback informal dado ao liderado?
-- O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início?
+- O modelo de permissões, com o gestor pela hierarquia e sem fluxo de aprovação, atende à organização (PV-12)?
 - No 360°, a conversa de devolutiva deve ter uma etapa própria do condutor, além do registro?

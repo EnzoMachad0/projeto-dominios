@@ -12,7 +12,7 @@ Este documento diz quais padrões de projeto o sistema adota e por quê, sempre 
 | Criador | `FeedbackDireto` cria `Agendamento`; `Ciclo360` cria `Participante360` e `PerguntaCiclo`; `PlanoDeAcao` cria `Acao` | O agregado contém e registra os objetos que cria. | RF05, RF10, RF16 |
 | Controlador | Um controlador por componente C4 | Recebe a operação do sistema e coordena domínio, política de acesso e transação, sem regras de negócio. | Todos os casos de uso |
 | Baixo acoplamento | `CalculadoraDeSintese` depende só de notas agregáveis | A síntese não conhece quem respondeu. | RN05, RN07; AD06 |
-| Alta coesão | `PoliticaDeAcesso` concentra organização, perfil, vínculo, participação e autonomia | Uma única regra de acesso, testável em um só lugar. | RNF06, RNF07; AD02 |
+| Alta coesão | `PoliticaDeAcesso` concentra organização, perfil, vínculo, e participação | Uma única regra de acesso, testável em um só lugar. | RNF06, RNF07; AD02 |
 | Invenção pura | `ServicoDeEncerramento`, `VerificadorDeProtecao`, `UnidadeDeTrabalho`, `Auditoria` | Responsabilidades que não pertencem a um conceito do domínio. | RN06, RNF05, RNF06, RNF09 |
 | Variações protegidas | `EstrategiaDeComparacao` | Os três modos de comparação variam sem alterar a síntese. | RF14, RN15 |
 

@@ -5,38 +5,34 @@ sequenceDiagram
     participant Web as Aplicação web
     participant Ctl as ControladorFeedbackDireto
     participant Pol as PoliticaDeAcesso
+    participant H as Hierarquia
     participant UoW as UnidadeDeTrabalho
-    participant RepS as RepositorioSolicitacoes
     participant F as FeedbackDireto
     participant RepF as RepositorioFeedbacks
 
-    R->>Web: preenche origem, destinatário, fato, impacto e mensagem
+    R->>Web: preenche destinatário, fato, impacto e mensagem
     Web->>Ctl: registrarInformal(dados)
-    Ctl->>Pol: podeCriarDireto(registrador, origem, destinatário, INFORMAL)?
-    alt responsável da organização
-        Pol-->>Ctl: sim
-    else gestor
-        Pol->>Pol: origem = registrador e destinatário é liderado imediato? (RN18)
-        Pol->>RepS: autonomia ou solicitação APROVADA para o par e modalidade?
-        RepS-->>Pol: resultado
-        Pol-->>Ctl: sim, com idSolicitacao opcional / não
+    Ctl->>Pol: podeCriarDireto(registrador, destinatário, INFORMAL)?
+    alt registrador com perfil Responsável
+        Pol-->>Ctl: sim, para qualquer conta da organização
+    else registrador com perfil Colaborador
+        Pol->>H: ehLideradoImediato(destinatário, registrador)? (RN18)
+        H-->>Pol: resultado
+        Pol-->>Ctl: sim / não
     end
     alt sem permissão
-        Ctl-->>Web: recusa e oferece solicitar autorização (CU-03)
+        Ctl-->>Web: recusa: só o gestor imediato ou o responsável cria (RN19)
     else com permissão
         Ctl->>UoW: executarEmTransacao
         activate UoW
         UoW->>F: FeedbackDireto.registrarInformal(dados, registrador)
-        F->>F: valida campos da RN02 e origem ≠ destinatário
+        F->>F: origem = registrador (RN19.5) e valida campos da RN02
         alt dados inválidos
             F-->>UoW: erro de validação
             UoW-->>Ctl: desfaz
             Ctl-->>Web: indica os campos a corrigir (RNF04)
         else válido
             UoW->>RepF: salvar(feedback)
-            opt usou solicitação aprovada
-                UoW->>RepS: marcarUtilizada(idSolicitacao)
-            end
             Ctl-->>Web: registrado, oferece vincular plano
         end
         deactivate UoW

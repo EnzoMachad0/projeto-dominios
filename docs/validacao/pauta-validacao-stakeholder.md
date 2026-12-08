@@ -18,7 +18,7 @@ Confirmar com o stakeholder o processo de feedback da [definição da #61](../mo
 
 | ID | Ponto | Origem | Itens afetados |
 | --- | --- | --- | --- |
-| PV-01 | ~~Uma aprovação concedida ao gestor expira se não for utilizada? Em quanto tempo?~~ Substituído pelo PV-12 em 08/12/2026: a equipe adotou o modelo de gestor pela hierarquia, sem fluxo de aprovação. | [CU-03](../casos-de-uso/CU-03-solicitar-e-decidir-autorizacao.md) | RF17 · RN19 |
+| PV-01 | ~~Uma aprovação concedida ao gestor expira se não for utilizada? Em quanto tempo?~~ Substituído pelo PV-12 em 08/12/2026: a equipe adotou o modelo de gestor pela hierarquia, sem fluxo de aprovação. | CU-03, removido | RF17 · RN19 |
 | PV-02 | ~~O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início do BPMN? O gestor também precisa de autonomia ou aprovação para registrar um informal dado ao liderado?~~ Substituído pelo PV-12 em 08/12/2026: a equipe adotou o modelo de gestor pela hierarquia, sem fluxo de aprovação. | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF02 a RF04 · RN19 |
 | PV-03 | ~~O colaborador pode registrar sozinho um feedback informal que deu ou recebeu? Hoje o registro depende do responsável ou do gestor autorizado.~~ Substituído pelo PV-12 em 08/12/2026: a equipe adotou o modelo de gestor pela hierarquia, sem fluxo de aprovação. | [CU-01](../casos-de-uso/CU-01-registrar-feedback-informal.md) | RF02 · RN19 |
 | PV-04 | No 360°, a conversa de devolutiva deve ter uma etapa própria do condutor, além do registro? | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF08 |

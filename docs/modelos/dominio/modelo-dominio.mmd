@@ -1,22 +1,18 @@
-%% Modelo de domínio conceitual — aplicação web de feedback. Versão 0.1. Ver modelo-dominio.md.
+%% Modelo de domínio conceitual — aplicação web de feedback. Versão 0.2. Ver modelo-dominio.md.
 classDiagram
     direction LR
 
-    class Organizacao
+    class Organizacao {
+        prazo de retenção
+    }
     class Conta {
         perfil
         ativa
-        autonomia para feedback direto
     }
     class Cargo
     class VinculoDeGestao {
         início
         fim
-    }
-    class SolicitacaoDeAutorizacao {
-        modalidade
-        situação
-        data da decisão
     }
     class PerguntaPadrao
     class FeedbackDireto {
@@ -99,8 +95,6 @@ classDiagram
     Conta "*" -- "0..1" Cargo : ocupa
     Conta "1" -- "*" VinculoDeGestao : liderado
     Conta "1" -- "*" VinculoDeGestao : gestor
-    Conta "1" -- "*" SolicitacaoDeAutorizacao : gestor solicita
-    SolicitacaoDeAutorizacao "0..1" -- "0..1" FeedbackDireto : autoriza
     Cargo "1" -- "*" PerguntaPadrao : orienta
 
     Conta "1" -- "*" FeedbackDireto : dá
