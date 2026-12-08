@@ -1,4 +1,4 @@
-%% Sequência — Enviar resposta ao 360° (CU-FB05) — RF-FB06; RN-FB05, RN-FB06, RN-FB14; RNF-FB05
+%% Sequência — Enviar resposta ao 360° (CU-05) — RF06; RN05, RN06, RN14; RNF05
 sequenceDiagram
     autonumber
     actor C as Convidado
@@ -21,16 +21,16 @@ sequenceDiagram
     UoW->>RepR: existeEnvio(participante)?
     alt já enviado (inclusive repetição por falha)
         RepR-->>UoW: sim
-        UoW-->>Ctl: envio já registrado, sem duplicata (RNF-FB05)
+        UoW-->>Ctl: envio já registrado, sem duplicata (RNF05)
     else ainda não enviado
         UoW->>Ci: aceitarResposta(participante, itens, agora)
-        Ci->>Ci: ABERTO e antes do prazo? (RN-FB06)
-        Ci->>Ci: cada pergunta aplicável respondida, nota na escala ou sem observação (RN-FB14)
+        Ci->>Ci: ABERTO e antes do prazo? (RN06)
+        Ci->>Ci: cada pergunta aplicável respondida, nota na escala ou sem observação (RN14)
         alt inválida
             Ci-->>UoW: erro
             UoW-->>Ctl: desfaz
         else válida
-            UoW->>RepR: salvar(resposta) — acesso restrito ao autor (RN-FB05)
+            UoW->>RepR: salvar(resposta) — acesso restrito ao autor (RN05)
             UoW->>Enc: todosEnviaram(ciclo)?
             opt último participante previsto
                 Enc->>Ci: encerrar(agora)

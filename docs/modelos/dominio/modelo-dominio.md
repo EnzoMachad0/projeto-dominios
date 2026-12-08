@@ -8,29 +8,29 @@ O domínio é o processo de feedback nas empresas, conforme a [definição do pr
 
 Os termos de negócio, como feedback, origem, destinatário, fato, impacto e mensagem, estão no [glossário de conceitos](../processo/conceitos-feedback.md). Esta seção descreve como eles aparecem no sistema.
 
-**Organização** reúne as contas, os cargos e todos os registros. Nenhuma informação é compartilhada entre organizações (RN-FB01).
+**Organização** reúne as contas, os cargos e todos os registros. Nenhuma informação é compartilhada entre organizações (RN01).
 
-**Conta** é a pessoa cadastrada, com um único perfil de acesso: Responsável pela organização, Gestor ou Colaborador (RF-FB01). Papéis como quem dá, quem recebe, convidado, executor e verificador são circunstanciais e não são perfis. A conta do gestor indica se ele tem **autonomia** para criar feedback direto (RF-FB17).
+**Conta** é a pessoa cadastrada, com um único perfil de acesso: Responsável pela organização, Gestor ou Colaborador (RF01). Papéis como quem dá, quem recebe, convidado, executor e verificador são circunstanciais e não são perfis. A conta do gestor indica se ele tem **autonomia** para criar feedback direto (RF17).
 
-**Vínculo de gestão** indica a quem cada pessoa se reporta. A hierarquia pode ter vários níveis e não admite ciclos. O vínculo guarda início e fim, para que o histórico continue consultável depois de uma mudança (RN-FB01, RN-FB18).
+**Vínculo de gestão** indica a quem cada pessoa se reporta. A hierarquia pode ter vários níveis e não admite ciclos. O vínculo guarda início e fim, para que o histórico continue consultável depois de uma mudança (RN01, RN18).
 
-**Solicitação de autorização** é o pedido de um gestor sem autonomia para criar um feedback de uma modalidade para um liderado imediato. Uma aprovação vale para um único feedback e seu agendamento (RN-FB19).
+**Solicitação de autorização** é o pedido de um gestor sem autonomia para criar um feedback de uma modalidade para um liderado imediato. Uma aprovação vale para um único feedback e seu agendamento (RN19).
 
-**Feedback direto** é o registro de uma conversa entre duas pessoas: quem dá (origem) e quem recebe (destinatário). Também identifica quem registrou. É **informal** ou **formal**. O formal tem preparação com objetivo, período, critérios e perguntas, e exige plano (RN-FB03). O **agendamento** marca a conversa. As **contribuições** são os fatos e a autoavaliação trazidos pelos participantes na preparação. Os **complementos** corrigem ou completam um registro sem alterá-lo (RN-FB10). As **evidências** descrevem fatos do trabalho ou referenciam documentos existentes.
+**Feedback direto** é o registro de uma conversa entre duas pessoas: quem dá (origem) e quem recebe (destinatário). Também identifica quem registrou. É **informal** ou **formal**. O formal tem preparação com objetivo, período, critérios e perguntas, e exige plano (RN03). O **agendamento** marca a conversa. As **contribuições** são os fatos e a autoavaliação trazidos pelos participantes na preparação. Os **complementos** corrigem ou completam um registro sem alterá-lo (RN10). As **evidências** descrevem fatos do trabalho ou referenciam documentos existentes.
 
-**Pergunta padrão** é uma pergunta vinculada a um cargo, sugerida na preparação do formal. A preparação guarda uma cópia das perguntas usadas (RN-FB12).
+**Pergunta padrão** é uma pergunta vinculada a um cargo, sugerida na preparação do formal. A preparação guarda uma cópia das perguntas usadas (RN12).
 
-**Modelo de questionário** organiza perguntas do 360° por **competência**. Cada pergunta avalia um comportamento observável e indica as perspectivas que podem respondê-la (RN-FB13).
+**Modelo de questionário** organiza perguntas do 360° por **competência**. Cada pergunta avalia um comportamento observável e indica as perspectivas que podem respondê-la (RN13).
 
-**Ciclo 360°** é a coleta de observações sobre uma **pessoa avaliada**, administrada por um responsável que não é ela. Ao abrir, o ciclo fixa uma cópia das perguntas, a escala, o modo de avaliação, o prazo e os **participantes**, cada um em uma única **perspectiva** (RN-FB04, RN-FB05).
+**Ciclo 360°** é a coleta de observações sobre uma **pessoa avaliada**, administrada por um responsável que não é ela. Ao abrir, o ciclo fixa uma cópia das perguntas, a escala, o modo de avaliação, o prazo e os **participantes**, cada um em uma única **perspectiva** (RN04, RN05).
 
-**Resposta 360°** é o envio único de um participante, com um **item** por pergunta: nota atual, nota desejada (no modo atual × desejado) ou a indicação de observação insuficiente, e um exemplo opcional. É visível apenas ao autor (RN-FB05).
+**Resposta 360°** é o envio único de um participante, com um **item** por pergunta: nota atual, nota desejada (no modo atual × desejado) ou a indicação de observação insuficiente, e um exemplo opcional. É visível apenas ao autor (RN05).
 
-**Síntese 360°** é o resultado agregado do ciclo, em versões. Apresenta **resultados agregados** por pergunta e competência e por perspectiva, omite os que não têm base suficiente e traz **destaques** (pontos fortes e prioridades) revisados por quem conduz a devolutiva (RN-FB07, RN-FB15 a RN-FB17).
+**Síntese 360°** é o resultado agregado do ciclo, em versões. Apresenta **resultados agregados** por pergunta e competência e por perspectiva, omite os que não têm base suficiente e traz **destaques** (pontos fortes e prioridades) revisados por quem conduz a devolutiva (RN07, RN15 a RN17).
 
-**Devolutiva 360°** é o registro da conversa sobre a síntese, com pontos fortes e prioridades (RF-FB08).
+**Devolutiva 360°** é o registro da conversa sobre a síntese, com pontos fortes e prioridades (RF08).
 
-**Plano de ação** nasce de um feedback direto ou de uma devolutiva 360°. Cada **ação** tem resultado esperado, executor, verificador, prazo, data de verificação e evidência esperada. Os **registros de ação** guardam progresso, ajustes, conclusão e encerramento (RF-FB10, RF-FB11, RN-FB11).
+**Plano de ação** nasce de um feedback direto ou de uma devolutiva 360°. Cada **ação** tem resultado esperado, executor, verificador, prazo, data de verificação e evidência esperada. Os **registros de ação** guardam progresso, ajustes, conclusão e encerramento (RF10, RF11, RN11).
 
 ## Modelo conceitual
 
@@ -42,13 +42,13 @@ Fonte editável: [modelo-dominio.mmd](modelo-dominio.mmd). Exportação: [export
 
 | Regra | Onde se aplica |
 | --- | --- |
-| Separação entre organizações | Todo conceito pertence, direta ou indiretamente, a uma organização (RN-FB01). |
-| Quem pode criar feedback direto | O responsável cria na organização. O gestor cria para liderados imediatos com autonomia ou uma solicitação aprovada (RN-FB18, RN-FB19). |
-| Plano obrigatório no formal | Um feedback formal só passa a registrado com um plano de ao menos uma ação (RN-FB03). |
-| Versões fixas | A preparação formal e o ciclo 360° guardam cópias das perguntas. Modelos e catálogo continuam editáveis (RN-FB12, RN-FB13). |
-| Sigilo do 360° | A resposta pertence ao participante e só é visível a ele. Síntese e destaques usam apenas valores agregados (RN-FB05, RN-FB07, RN-FB08). |
-| Preservação | Contas são desativadas, ciclos e agendamentos são cancelados, e registros recebem complementos. Nada é sobrescrito (RN-FB06, RN-FB10, RN-FB20). |
-| Conclusão de ações | Só o verificador conclui, com evidência. O plano termina quando todas as ações estão concluídas ou encerradas (RN-FB11). |
+| Separação entre organizações | Todo conceito pertence, direta ou indiretamente, a uma organização (RN01). |
+| Quem pode criar feedback direto | O responsável cria na organização. O gestor cria para liderados imediatos com autonomia ou uma solicitação aprovada (RN18, RN19). |
+| Plano obrigatório no formal | Um feedback formal só passa a registrado com um plano de ao menos uma ação (RN03). |
+| Versões fixas | A preparação formal e o ciclo 360° guardam cópias das perguntas. Modelos e catálogo continuam editáveis (RN12, RN13). |
+| Sigilo do 360° | A resposta pertence ao participante e só é visível a ele. Síntese e destaques usam apenas valores agregados (RN05, RN07, RN08). |
+| Preservação | Contas são desativadas, ciclos e agendamentos são cancelados, e registros recebem complementos. Nada é sobrescrito (RN06, RN10, RN20). |
+| Conclusão de ações | Só o verificador conclui, com evidência. O plano termina quando todas as ações estão concluídas ou encerradas (RN11). |
 
 ## Exemplos
 

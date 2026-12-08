@@ -1,4 +1,4 @@
-%% Sequência — Registrar feedback direto informal (CU-FB01) — RF-FB02; RN-FB02, RN-FB19; RNF-FB05, RNF-FB06
+%% Sequência — Registrar feedback direto informal (CU-01) — RF02; RN02, RN19; RNF05, RNF06
 sequenceDiagram
     autonumber
     actor R as Registrador
@@ -16,22 +16,22 @@ sequenceDiagram
     alt responsável da organização
         Pol-->>Ctl: sim
     else gestor
-        Pol->>Pol: origem = registrador e destinatário é liderado imediato? (RN-FB18)
+        Pol->>Pol: origem = registrador e destinatário é liderado imediato? (RN18)
         Pol->>RepS: autonomia ou solicitação APROVADA para o par e modalidade?
         RepS-->>Pol: resultado
         Pol-->>Ctl: sim, com idSolicitacao opcional / não
     end
     alt sem permissão
-        Ctl-->>Web: recusa e oferece solicitar autorização (CU-FB03)
+        Ctl-->>Web: recusa e oferece solicitar autorização (CU-03)
     else com permissão
         Ctl->>UoW: executarEmTransacao
         activate UoW
         UoW->>F: FeedbackDireto.registrarInformal(dados, registrador)
-        F->>F: valida campos da RN-FB02 e origem ≠ destinatário
+        F->>F: valida campos da RN02 e origem ≠ destinatário
         alt dados inválidos
             F-->>UoW: erro de validação
             UoW-->>Ctl: desfaz
-            Ctl-->>Web: indica os campos a corrigir (RNF-FB04)
+            Ctl-->>Web: indica os campos a corrigir (RNF04)
         else válido
             UoW->>RepF: salvar(feedback)
             opt usou solicitação aprovada

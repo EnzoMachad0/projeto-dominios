@@ -13,10 +13,10 @@ Projeto acadêmico desenvolvido para a disciplina de Domínios de Software, com 
 
 | Pasta | Conteúdo |
 | --- | --- |
-| [`docs/`](docs) | **Documentação vigente**, alinhada ao processo de feedback da #61 e aos requisitos RF-FB, RN-FB e RNF-FB. |
+| [`docs/`](docs) | **Documentação vigente**, alinhada ao processo de feedback da #61 e aos requisitos vigentes. |
 | [`primeira-etapa/`](primeira-etapa/SOBRE.md) | Registro congelado da primeira etapa (commit `12531f3`, 24/11/2026), com seus requisitos, casos de uso, modelos, protótipo e entregas. Não é mais atualizado. |
 
-Os identificadores das duas etapas não se correspondem. Por exemplo, CU-01 e RF01 são da primeira etapa; CU-FB01 e RF-FB01 são da documentação vigente.
+Os identificadores se repetem nas duas pastas com significados diferentes: RF01 ou CU-01 em `docs/` não são o RF01 ou o CU-01 de `primeira-etapa/`. A referência é sempre `docs/`.
 
 ## Documentação vigente
 
@@ -27,7 +27,7 @@ Os identificadores das duas etapas não se correspondem. Por exemplo, CU-01 e RF
 | [Processo de feedback](docs/modelos/processo/definicao-processo-feedback.md), [glossário](docs/modelos/processo/conceitos-feedback.md) e [BPMN](docs/modelos/processo/README.md) | Conceitos e fluxos do feedback direto, do 360° e do plano de ação. |
 | [Visão](docs/visao.md) | Problema, escopo e perfis da aplicação web. |
 | [Lista geral](docs/requisitos/lista-geral.md), [especificação](docs/requisitos/especificacao-requisitos.md) e [suplementar](docs/requisitos/especificacao-suplementar.md) | Requisitos funcionais, não funcionais, regras de negócio e critérios de aceitação. |
-| [Casos de uso](docs/casos-de-uso/README.md) | CU-FB01 a CU-FB13, com diagrama. |
+| [Casos de uso](docs/casos-de-uso/README.md) | CU-01 a CU-13, com diagrama. |
 | [Modelo de domínio e MER](docs/modelos/dominio/README.md) e [dicionário de dados](docs/dicionario-dados.md) | Conceitos, entidades, restrições e glossário. |
 | [Arquitetura C4](docs/modelos/arquitetura/README.md) e [modelo de projeto](docs/modelos/projeto/README.md) | Containers, componentes, decisões, estados, sequências, classes e [padrões de projeto](docs/modelos/projeto/padroes-de-projeto.md). |
 | [Matriz de rastreabilidade](docs/rastreabilidade/matriz-rastreabilidade.md) | Fontes, requisitos e artefatos. |

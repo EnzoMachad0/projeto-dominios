@@ -15,7 +15,7 @@ Esta pasta guarda o estado da documentação ao fim da primeira etapa, antes da 
 | --- | --- |
 | Coletas recíprocas por pares ou por times, com catálogo de parâmetros | Feedback direto informal e formal, feedback 360° e plano de ação |
 | Perfis RH, GESTOR e PROF | Perfis Responsável pela organização, Gestor e Colaborador |
-| Identificadores RF01–RF22, RN01–RN16, RNF01–RNF16, RF-DOC, CU-01–CU-11 | Identificadores RF-FB, RN-FB, RNF-FB e novos casos de uso |
+| Identificadores RF01–RF22, RN01–RN16, RNF01–RNF16, RF-DOC, CU-01–CU-11 | Identificadores renumerados (RF01–RF18, RN01–RN20, RNF01–RNF09, CU-01–CU-13), com significados diferentes dos desta pasta |
 | E01 = stakeholder; E02 = professora | E01 = professora; E02 = gerente de operações |
 
 Os códigos de entrevista coincidem, mas se referem a pessoas diferentes nas duas etapas.

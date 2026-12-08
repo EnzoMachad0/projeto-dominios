@@ -22,11 +22,11 @@ Os diagramas seguem a notação BPMN 2.0. Os arquivos `.bpmn` abrem em [bpmn.io]
 | Etapa | Responsável | Requisitos |
 | --- | --- | --- |
 | Conversar perto da ocorrência | Participantes | P §4 |
-| Registrar em nome dos envolvidos (entre colegas ou ascendente) | Responsável pela organização | RF-FB02 · RN-FB19 |
-| Verificar autonomia, solicitar e decidir a aprovação | Gestor e responsável | RF-FB17 · RN-FB19 |
-| Registrar o feedback dado ao liderado imediato | Gestor autorizado | RF-FB02 · RN-FB18, RN-FB19 |
-| Gravar o registro e disponibilizá-lo aos participantes | Sistema | RN-FB01, RN-FB02, RN-FB10 |
-| Vincular o plano quando houver ação posterior | Responsável ou gestor autorizado | RF-FB02 · RN-FB03 |
+| Registrar em nome dos envolvidos (entre colegas ou ascendente) | Responsável pela organização | RF02 · RN19 |
+| Verificar autonomia, solicitar e decidir a aprovação | Gestor e responsável | RF17 · RN19 |
+| Registrar o feedback dado ao liderado imediato | Gestor autorizado | RF02 · RN18, RN19 |
+| Gravar o registro e disponibilizá-lo aos participantes | Sistema | RN01, RN02, RN10 |
+| Vincular o plano quando houver ação posterior | Responsável ou gestor autorizado | RF02 · RN03 |
 
 ## Feedback direto formal
 
@@ -34,12 +34,12 @@ Os diagramas seguem a notação BPMN 2.0. Os arquivos `.bpmn` abrem em [bpmn.io]
 
 | Etapa | Responsável | Requisitos |
 | --- | --- | --- |
-| Verificar autonomia, solicitar e decidir a aprovação | Gestor e responsável | RF-FB17 · RN-FB19 |
-| Agendar a conversa e definir objetivo, período e critérios | Responsável ou gestor autorizado | RF-FB03, RF-FB16 · RN-FB20 |
-| Sugerir as perguntas padrão do cargo | Sistema | RF-FB12 · RN-FB12 |
-| Acrescentar fatos, evidências e autoavaliação | Participantes | RF-FB03 |
+| Verificar autonomia, solicitar e decidir a aprovação | Gestor e responsável | RF17 · RN19 |
+| Agendar a conversa e definir objetivo, período e critérios | Responsável ou gestor autorizado | RF03, RF16 · RN20 |
+| Sugerir as perguntas padrão do cargo | Sistema | RF12 · RN12 |
+| Acrescentar fatos, evidências e autoavaliação | Participantes | RF03 |
 | Conversar e decidir o que manter ou mudar | Participantes | P §5 |
-| Registrar o feedback e ao menos uma ação | Responsável ou gestor autorizado | RF-FB04 · RN-FB03 |
+| Registrar o feedback e ao menos uma ação | Responsável ou gestor autorizado | RF04 · RN03 |
 
 ## Feedback 360°
 
@@ -47,14 +47,14 @@ Os diagramas seguem a notação BPMN 2.0. Os arquivos `.bpmn` abrem em [bpmn.io]
 
 | Etapa | Responsável | Requisitos |
 | --- | --- | --- |
-| Preparar o ciclo e o questionário | Responsável que administra o ciclo | RF-FB05, RF-FB13, RF-FB14 · RN-FB13, RN-FB14 |
-| Indicar observadores e confirmar participantes | Pessoa avaliada e responsável | RF-FB05 · RN-FB04 |
-| Abrir a coleta e fixar as regras | Sistema | RF-FB06 · RN-FB05 |
-| Responder e acompanhar pendências | Participantes e responsável | RF-FB06 · RN-FB05, RN-FB14 |
-| Encerrar a coleta e gerar a síntese | Sistema | RF-FB07, RF-FB15 · RN-FB06, RN-FB07, RN-FB15 a RN-FB17 |
-| Revisar e compartilhar a síntese, ou bloquear o compartilhamento | Responsável e sistema | RF-FB07 · RN-FB08 · RNF-FB09 |
+| Preparar o ciclo e o questionário | Responsável que administra o ciclo | RF05, RF13, RF14 · RN13, RN14 |
+| Indicar observadores e confirmar participantes | Pessoa avaliada e responsável | RF05 · RN04 |
+| Abrir a coleta e fixar as regras | Sistema | RF06 · RN05 |
+| Responder e acompanhar pendências | Participantes e responsável | RF06 · RN05, RN14 |
+| Encerrar a coleta e gerar a síntese | Sistema | RF07, RF15 · RN06, RN07, RN15 a RN17 |
+| Revisar e compartilhar a síntese, ou bloquear o compartilhamento | Responsável e sistema | RF07 · RN08 · RNF09 |
 | Consultar a síntese e conversar sobre prioridades | Pessoa avaliada | P §6 |
-| Registrar a devolutiva e vincular o plano | Responsável | RF-FB08 · RN-FB03 |
+| Registrar a devolutiva e vincular o plano | Responsável | RF08 · RN03 |
 
 ## Plano de ação
 
@@ -62,12 +62,12 @@ Os diagramas seguem a notação BPMN 2.0. Os arquivos `.bpmn` abrem em [bpmn.io]
 
 | Etapa | Responsável | Requisitos |
 | --- | --- | --- |
-| Registrar as ações do plano | Quem registrou o feedback | RF-FB10 |
-| Mostrar pendências e vencimentos | Sistema | RF-FB11 |
-| Executar e registrar progresso e evidências | Executor | RF-FB11 · RN-FB09 |
-| Verificar e concluir, ajustar ou encerrar com motivo | Verificador | RF-FB11 · RN-FB11 |
+| Registrar as ações do plano | Quem registrou o feedback | RF10 |
+| Mostrar pendências e vencimentos | Sistema | RF11 |
+| Executar e registrar progresso e evidências | Executor | RF11 · RN09 |
+| Verificar e concluir, ajustar ou encerrar com motivo | Verificador | RF11 · RN11 |
 
-O controle de acesso por organização, perfil, vínculo de gestão e participação (RN-FB01, RN-FB09, RNF-FB06) se aplica a todas as etapas.
+O controle de acesso por organização, perfil, vínculo de gestão e participação (RN01, RN09, RNF06) se aplica a todas as etapas.
 
 ## Pontos para a validação
 

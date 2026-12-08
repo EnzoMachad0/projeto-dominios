@@ -1,4 +1,4 @@
-%% Sequência — Encerrar ciclo e gerar síntese (CU-FB12, CU-FB06 passo 1) — RN-FB06, RN-FB07, RN-FB15 a RN-FB17
+%% Sequência — Encerrar ciclo e gerar síntese (CU-12, CU-06 passo 1) — RN06, RN07, RN15 a RN17
 sequenceDiagram
     autonumber
     participant Ag as Agendador de prazos
@@ -20,11 +20,11 @@ sequenceDiagram
     RepR-->>UoW: notas
     UoW->>Calc: gerar(ciclo, notas)
     Calc->>Calc: média das notas válidas por pergunta e perspectiva
-    Calc->>Calc: omitir resultados com menos de 3 notas válidas (RN-FB07)
-    Calc->>Calc: nota da competência = média das médias publicáveis (RN-FB16)
-    Calc->>Mod: diferenca(resultado) conforme o modo do ciclo (RN-FB15)
+    Calc->>Calc: omitir resultados com menos de 3 notas válidas (RN07)
+    Calc->>Calc: nota da competência = média das médias publicáveis (RN16)
+    Calc->>Mod: diferenca(resultado) conforme o modo do ciclo (RN15)
     Mod-->>Calc: diferença ou nada (APENAS_ATUAL)
-    Calc->>Calc: sugerir pontos fortes e prioridades (RN-FB17)
+    Calc->>Calc: sugerir pontos fortes e prioridades (RN17)
     Calc-->>UoW: síntese versão n, EM_REVISAO
     UoW->>RepS: salvar(síntese)
     deactivate UoW

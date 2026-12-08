@@ -44,21 +44,21 @@ O histórico reúne feedbacks, correções e ações associadas. Correções pre
 
 ### 3.5. Requisitos de qualidade
 
-Aplicam-se os critérios RNF-FB01 a RNF-FB09 da [lista geral](lista-geral.md#2-requisitos-não-funcionais), com orientações de verificação na [especificação suplementar](especificacao-suplementar.md).
+Aplicam-se os critérios RNF01 a RNF09 da [lista geral](lista-geral.md#2-requisitos-não-funcionais), com orientações de verificação na [especificação suplementar](especificacao-suplementar.md).
 
 ### 3.6. Critérios de aceitação
 
 | ID | Cenário | Resultado esperado | Base |
 | --- | --- | --- | --- |
-| CA-FB01 | Cadastrar contas, cargos e vínculos em uma hierarquia com dois níveis de gestores. | Um gestor pode ser liderado de outro. A criação de direto pelo gestor fica limitada aos seus liderados imediatos. | RF-FB01 · RN-FB18 |
-| CA-FB02 | Registrar um informal entre colegas e um feedback informal da equipe para o gestor. | O responsável pode registrar em nome dos participantes. O histórico distingue quem deu, quem recebeu e quem registrou. A gravação pode terminar sem plano. | RF-FB02 · RN-FB02, RN-FB03, RN-FB19 |
-| CA-FB03 | Preparar um formal para uma pessoa que tem perguntas padrão vinculadas ao cargo. | O sistema sugere as perguntas, preserva o roteiro do registro após mudanças no catálogo e permite que os participantes contribuam. O formal exige plano para ser finalizado. | RF-FB03, RF-FB04, RF-FB12 · RN-FB03, RN-FB12 |
-| CA-FB04 | Gestor sem autonomia tenta criar ou agendar um direto. | A operação depende de aprovação. Ao aprovar, o responsável libera apenas aquela conversa. Reagendamento e cancelamento ficam no histórico da agenda. | RF-FB16, RF-FB17 · RN-FB19, RN-FB20 |
-| CA-FB05 | Consultar feedbacks diretos como participante, terceiro, responsável pela organização e responsável de outra organização. | Participantes e responsável da própria organização têm acesso conforme o perfil. Terceiros e responsáveis de outra organização ficam sem acesso. | RF-FB09, RF-FB18 · RN-FB01, RN-FB09 · RNF-FB06 |
-| CA-FB06 | Abrir um 360° de liderança e tentar enviar uma resposta sem convite ou após o prazo. | Somente o responsável abre o ciclo, com liderados elegíveis. Envios fora da atribuição ou do prazo são rejeitados. O responsável que administra o ciclo pode acompanhar pendências sem consultar o conteúdo das respostas. | RF-FB05, RF-FB06 · RN-FB04 a RN-FB06 |
-| CA-FB07 | Avaliar a mesma pergunta com e sem referência esperada, incluindo resposta sem observação e grupo abaixo do mínimo. | A síntese calcula pelo modo escolhido, exclui notas ausentes e omite o resultado que não tem base suficiente ou possa expor autoria. | RF-FB13 a RF-FB15 · RN-FB07, RN-FB13 a RN-FB17 |
-| CA-FB08 | Consultar uma resposta individual como responsável e tentar liberar a síntese como gestor. | A resposta fica acessível ao autor. A liberação exige o responsável autorizado e revisão dos resultados agregados. | RF-FB07 · RN-FB04, RN-FB05, RN-FB08 · RNF-FB06, RNF-FB09 |
-| CA-FB09 | Registrar a devolutiva do 360°, corrigir um feedback anterior e retomar uma ação sem evidência suficiente. | Prioridades e ações ficam vinculadas. A correção preserva o original. A ação requer nova verificação ou encerramento motivado. | RF-FB08 a RF-FB11 · RN-FB09 a RN-FB11 |
+| CA01 | Cadastrar contas, cargos e vínculos em uma hierarquia com dois níveis de gestores. | Um gestor pode ser liderado de outro. A criação de direto pelo gestor fica limitada aos seus liderados imediatos. | RF01 · RN18 |
+| CA02 | Registrar um informal entre colegas e um feedback informal da equipe para o gestor. | O responsável pode registrar em nome dos participantes. O histórico distingue quem deu, quem recebeu e quem registrou. A gravação pode terminar sem plano. | RF02 · RN02, RN03, RN19 |
+| CA03 | Preparar um formal para uma pessoa que tem perguntas padrão vinculadas ao cargo. | O sistema sugere as perguntas, preserva o roteiro do registro após mudanças no catálogo e permite que os participantes contribuam. O formal exige plano para ser finalizado. | RF03, RF04, RF12 · RN03, RN12 |
+| CA04 | Gestor sem autonomia tenta criar ou agendar um direto. | A operação depende de aprovação. Ao aprovar, o responsável libera apenas aquela conversa. Reagendamento e cancelamento ficam no histórico da agenda. | RF16, RF17 · RN19, RN20 |
+| CA05 | Consultar feedbacks diretos como participante, terceiro, responsável pela organização e responsável de outra organização. | Participantes e responsável da própria organização têm acesso conforme o perfil. Terceiros e responsáveis de outra organização ficam sem acesso. | RF09, RF18 · RN01, RN09 · RNF06 |
+| CA06 | Abrir um 360° de liderança e tentar enviar uma resposta sem convite ou após o prazo. | Somente o responsável abre o ciclo, com liderados elegíveis. Envios fora da atribuição ou do prazo são rejeitados. O responsável que administra o ciclo pode acompanhar pendências sem consultar o conteúdo das respostas. | RF05, RF06 · RN04 a RN06 |
+| CA07 | Avaliar a mesma pergunta com e sem referência esperada, incluindo resposta sem observação e grupo abaixo do mínimo. | A síntese calcula pelo modo escolhido, exclui notas ausentes e omite o resultado que não tem base suficiente ou possa expor autoria. | RF13 a RF15 · RN07, RN13 a RN17 |
+| CA08 | Consultar uma resposta individual como responsável e tentar liberar a síntese como gestor. | A resposta fica acessível ao autor. A liberação exige o responsável autorizado e revisão dos resultados agregados. | RF07 · RN04, RN05, RN08 · RNF06, RNF09 |
+| CA09 | Registrar a devolutiva do 360°, corrigir um feedback anterior e retomar uma ação sem evidência suficiente. | Prioridades e ações ficam vinculadas. A correção preserva o original. A ação requer nova verificação ou encerramento motivado. | RF08 a RF11 · RN09 a RN11 |
 
 ## 4. Validação
 

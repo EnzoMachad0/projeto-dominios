@@ -1,4 +1,4 @@
-%% Sequência — Verificar ação do plano (CU-FB07) — RF-FB11; RN-FB09, RN-FB11
+%% Sequência — Verificar ação do plano (CU-07) — RF11; RN09, RN11
 sequenceDiagram
     autonumber
     actor V as Verificador
@@ -18,7 +18,7 @@ sequenceDiagram
     UoW->>P: plano da ação, com bloqueio
     alt desfecho = concluir
         P->>A: concluir(evidência, verificador)
-        A->>A: exige evidência (RN-FB11), situação = CONCLUIDA
+        A->>A: exige evidência (RN11), situação = CONCLUIDA
     else desfecho = ajustar
         P->>A: ajustar(oportunidadeEApoio, novaData)
         A->>A: continua ABERTA, registra o ajuste

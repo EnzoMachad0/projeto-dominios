@@ -1,4 +1,4 @@
-# CU-FB07 — Acompanhar ações do plano
+# CU-07 — Acompanhar ações do plano
 
 | Campo | Informação |
 | --- | --- |
@@ -33,18 +33,18 @@ Executor e verificador são papéis de cada ação, e não perfis. Qualquer perf
 
 ## Pré-condições
 
-1. O ator está autenticado (CU-FB13).
-2. Existe uma ação **ABERTA** em um plano vinculado a um feedback (CU-FB01, CU-FB02 ou CU-FB06), atribuída ao ator como executor ou verificador.
+1. O ator está autenticado (CU-13).
+2. Existe uma ação **ABERTA** em um plano vinculado a um feedback (CU-01, CU-02 ou CU-06), atribuída ao ator como executor ou verificador.
 
 ## Garantias de sucesso (pós-condições)
 
 1. O progresso e as evidências ficam registrados com autor e data.
-2. A ação termina **CONCLUIDA** com evidência compatível, ou **ENCERRADA** com motivo, ou continua **ABERTA** com nova data de verificação após um ajuste (RN-FB11).
-3. Quando todas as ações estão concluídas ou encerradas, o plano termina (RN-FB11).
+2. A ação termina **CONCLUIDA** com evidência compatível, ou **ENCERRADA** com motivo, ou continua **ABERTA** com nova data de verificação após um ajuste (RN11).
+3. Quando todas as ações estão concluídas ou encerradas, o plano termina (RN11).
 
 ## Garantias mínimas
 
-Nenhum registro anterior de progresso ou verificação é apagado ou sobrescrito. O executor e o verificador veem apenas os dados necessários à ação (RN-FB09).
+Nenhum registro anterior de progresso ou verificação é apagado ou sobrescrito. O executor e o verificador veem apenas os dados necessários à ação (RN09).
 
 ## Gatilho
 
@@ -53,8 +53,8 @@ A ação aparece nas pendências do ator, ou vence o prazo de execução ou a da
 ## Fluxo principal de sucesso
 
 1. O executor consulta suas pendências.
-2. O sistema apresenta as ações atribuídas, destacando as vencidas, com o que fazer, o resultado esperado, o prazo e a evidência esperada (RF-FB11).
-3. O executor escolhe uma ação e registra o progresso, com evidências descritas ou referências a documentos existentes (RF-FB09).
+2. O sistema apresenta as ações atribuídas, destacando as vencidas, com o que fazer, o resultado esperado, o prazo e a evidência esperada (RF11).
+3. O executor escolhe uma ação e registra o progresso, com evidências descritas ou referências a documentos existentes (RF09).
 4. O sistema grava o registro com autor e data.
 5. Na data de verificação, o verificador consulta suas verificações pendentes.
 6. O sistema apresenta a ação, o resultado esperado, a evidência esperada e os registros do executor.
@@ -64,17 +64,17 @@ A ação aparece nas pendências do ator, ou vence o prazo de execução ou a da
 
 ## Extensões (fluxos alternativos)
 
-- **7a. Falta evidência ou o resultado não foi alcançado.** O verificador registra se o executor teve oportunidade e apoio. Ajusta a ação, o apoio ou o prazo e marca nova data de verificação. A ação continua **ABERTA**, e o ajuste fica no histórico (RN-FB11).
-- **7b. A ação deixou de ser pertinente.** O verificador registra o motivo e a ação vai para **ENCERRADA** (RN-FB11).
-- **7c. O verificador tenta concluir sem registrar evidência.** O sistema recusa (RN-FB11).
+- **7a. Falta evidência ou o resultado não foi alcançado.** O verificador registra se o executor teve oportunidade e apoio. Ajusta a ação, o apoio ou o prazo e marca nova data de verificação. A ação continua **ABERTA**, e o ajuste fica no histórico (RN11).
+- **7b. A ação deixou de ser pertinente.** O verificador registra o motivo e a ação vai para **ENCERRADA** (RN11).
+- **7c. O verificador tenta concluir sem registrar evidência.** O sistema recusa (RN11).
 - **3a. O executor tenta registrar a conclusão.** O sistema recusa: só o verificador conclui.
 - **\*a. O responsável pela organização consulta os planos da organização.** O sistema apresenta os planos, e o responsável pode registrar verificações (lista geral, seção 4).
-- **\*b. Um terceiro tenta acessar a ação por link direto.** O sistema recusa (RNF-FB06).
+- **\*b. Um terceiro tenta acessar a ação por link direto.** O sistema recusa (RNF06).
 
 ## Requisitos especiais
 
-- A lista de pendências separa ações a executar e verificações a fazer e mostra as vencidas (RF-FB11).
-- As regras de conclusão e de término do plano são cobertas por testes automatizados (RNF-FB07).
+- A lista de pendências separa ações a executar e verificações a fazer e mostra as vencidas (RF11).
+- As regras de conclusão e de término do plano são cobertas por testes automatizados (RNF07).
 
 ## Frequência de ocorrência
 
@@ -88,9 +88,9 @@ Contínua: a cada progresso e em cada data de verificação.
 
 | Elemento | Referência |
 | --- | --- |
-| Requisitos funcionais | RF-FB09, RF-FB10, RF-FB11 |
-| Regras de negócio | RN-FB09, RN-FB10, RN-FB11 |
-| Requisitos não funcionais | RNF-FB06, RNF-FB07 |
-| Critérios de aceitação | CA-FB09 |
+| Requisitos funcionais | RF09, RF10, RF11 |
+| Regras de negócio | RN09, RN10, RN11 |
+| Requisitos não funcionais | RNF06, RNF07 |
+| Critérios de aceitação | CA09 |
 | Processo | [Plano de ação](../modelos/processo/README.md#plano-de-ação) |
 | Entidades | PLANO_ACAO, ACAO, REGISTRO_ACAO, EVIDENCIA |

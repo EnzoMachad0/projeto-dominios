@@ -31,18 +31,18 @@ Esta é uma **auditoria interna de documentação**, feita pela própria equipe 
 | Norma | Assunto | Por que se aplica | Resultado |
 | --- | --- | --- | --- |
 | ISO/IEC/IEEE 29148:2018 | Engenharia de requisitos | Lista geral, especificação e critérios de aceitação | **CP** — AA01 a AA03 |
-| ISO/IEC 25010:2023 | Modelo de qualidade do produto | Base dos RNF-FB01 a RNF-FB09 | **C** — as nove características estão cobertas |
+| ISO/IEC 25010:2023 | Modelo de qualidade do produto | Base dos RNF01 a RNF09 | **C** — as nove características estão cobertas |
 | ISO/IEC 25019:2023 | Qualidade em uso | Adesão de quem dá e recebe feedback | **Observação** — AA10 |
 | ISO/IEC/IEEE 42010:2022 | Descrição de arquitetura | Visão C4 e decisões AD01 a AD08 | **CP** — AA09 |
 | ISO/IEC 19505 (UML) e ISO/IEC 19510 (BPMN) | Notações de modelagem | Casos de uso, domínio, projeto e processo | **C** — as notações são declaradas em cada artefato |
-| ISO/IEC 27001:2022 e 27002:2022 | Segurança da informação | Dados de desempenho; RNF-FB06 | **CP** — AA05, AA06 |
+| ISO/IEC 27001:2022 e 27002:2022 | Segurança da informação | Dados de desempenho; RNF06 | **CP** — AA05, AA06 |
 | ISO/IEC 29100 e 27701 | Privacidade | Tratamento de dados pessoais; complementam a LGPD | **NC** — AA04 |
-| ISO 9241-210:2019 e ISO/IEC 40500:2012 | Projeto centrado no usuário e acessibilidade web | RNF-FB04 e protótipo | **CP** — AA07, AA08 |
+| ISO 9241-210:2019 e ISO/IEC 40500:2012 | Projeto centrado no usuário e acessibilidade web | RNF04 e protótipo | **CP** — AA07, AA08 |
 | ISO 10667-1 e 10667-2:2020 | Avaliação de pessoas em contexto de trabalho | Domínio do 360° | **CP** — AA11 |
 
 ## 3. ISO/IEC/IEEE 29148:2018 — engenharia de requisitos
 
-**Pontos atendidos.** Os requisitos têm identificador único, redação verificável e base de origem. A especificação traz critérios de aceitação por cenário (CA-FB01 a CA-FB09). A [matriz de rastreabilidade](../rastreabilidade/matriz-rastreabilidade.md) cobre as direções para trás e para a frente. Os casos de uso derivam dos requisitos e citam as regras que aplicam.
+**Pontos atendidos.** Os requisitos têm identificador único, redação verificável e base de origem. A especificação traz critérios de aceitação por cenário (CA01 a CA09). A [matriz de rastreabilidade](../rastreabilidade/matriz-rastreabilidade.md) cobre as direções para trás e para a frente. Os casos de uso derivam dos requisitos e citam as regras que aplicam.
 
 - **AA01 (Maior).** Os requisitos atuais não foram validados com o stakeholder. **Recomendação:** realizar a reunião da [pauta de validação](../validacao/pauta-validacao-stakeholder.md) e registrar versão, evidência e decisão, como pede a seção 4 da especificação.
 - **AA02 (Menor).** A [lista geral](../requisitos/lista-geral.md) não indica prioridade nem situação por requisito, atributos que a norma recomenda e que a etapa 3.3 do [processo](../PROCESSO_REQUISITOS.md) prevê. **Recomendação:** acrescentar as colunas depois da validação.
@@ -50,9 +50,9 @@ Esta é uma **auditoria interna de documentação**, feita pela própria equipe 
 
 ## 4. ISO/IEC 27001 e 27002:2022 — segurança da informação
 
-**Pontos atendidos.** Controle de acesso no servidor por organização, perfil, vínculo e participação (RNF-FB06, AD02); separação entre organizações (AD07); auditoria somente de inclusão (AD03); logs sem conteúdo de feedbacks (AD04); sigilo da resposta individual (AD06).
+**Pontos atendidos.** Controle de acesso no servidor por organização, perfil, vínculo e participação (RNF06, AD02); separação entre organizações (AD07); auditoria somente de inclusão (AD03); logs sem conteúdo de feedbacks (AD04); sigilo da resposta individual (AD06).
 
-- **AA05 (Menor).** O RNF-FB05 pede restauração demonstrada, sem metas de perda máxima e tempo de restauração (lacuna A05). **Recomendação:** decidir no PV-07.
+- **AA05 (Menor).** O RNF05 pede restauração demonstrada, sem metas de perda máxima e tempo de restauração (lacuna A05). **Recomendação:** decidir no PV-07.
 - **AA06 (Observação).** A autenticação multifator para perfis administrativos não consta nos requisitos atuais (lacuna A02). **Recomendação:** decidir no PV-07.
 
 ## 5. ISO/IEC 29100 e 27701 — privacidade
@@ -61,7 +61,7 @@ Esta é uma **auditoria interna de documentação**, feita pela própria equipe 
 
 ## 6. ISO 9241-210 e ISO/IEC 40500 — interação e acessibilidade
 
-- **AA07 (Menor).** O RNF-FB04 pede operação por teclado, foco visível e rótulos, mas não fixa um nível de acessibilidade (por exemplo, WCAG 2.0 nível AA, equivalente à ISO/IEC 40500). **Recomendação:** indicar o nível na especificação suplementar.
+- **AA07 (Menor).** O RNF04 pede operação por teclado, foco visível e rótulos, mas não fixa um nível de acessibilidade (por exemplo, WCAG 2.0 nível AA, equivalente à ISO/IEC 40500). **Recomendação:** indicar o nível na especificação suplementar.
 - **AA08 (Menor).** As telas do protótipo seguem a primeira etapa e não foram refeitas para os requisitos atuais. **Recomendação:** produzir as telas listadas no [inventário de protótipos](../prototipos/README.md) e avaliá-las com usuários.
 
 ## 7. ISO/IEC/IEEE 42010:2022 — descrição de arquitetura
@@ -73,7 +73,7 @@ Esta é uma **auditoria interna de documentação**, feita pela própria equipe 
 ## 8. ISO/IEC 25019 e ISO 10667 — uso e avaliação de pessoas
 
 - **AA10 (Observação).** A qualidade em uso (eficácia, eficiência e satisfação de quem dá e recebe feedback) não tem metas. **Recomendação:** definir uma medida simples, como o tempo para registrar um informal, para a avaliação do protótipo.
-- **AA11 (Observação).** O 360° informa as regras de sigilo antes da resposta (RF-FB06), mas não orienta os convidados sobre critérios e vieses comuns, como a ISO 10667 recomenda para quem avalia. **Recomendação:** prever um texto de orientação junto às perguntas.
+- **AA11 (Observação).** O 360° informa as regras de sigilo antes da resposta (RF06), mas não orienta os convidados sobre critérios e vieses comuns, como a ISO 10667 recomenda para quem avalia. **Recomendação:** prever um texto de orientação junto às perguntas.
 
 ## 9. Consolidação
 

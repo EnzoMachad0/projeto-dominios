@@ -31,16 +31,16 @@
     </bpmn:laneSet>
     <bpmn:startEvent id="S1" name="Conversa formal necessária"><bpmn:outgoing>F1</bpmn:outgoing></bpmn:startEvent>
     <bpmn:exclusiveGateway id="G1" name="Gestor tem autonomia?"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing><bpmn:outgoing>F3</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:userTask id="T1" name="Solicitar aprovação ao responsável (RF-FB17)"><bpmn:incoming>F2</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="T2" name="Aprovar ou recusar a solicitação (RF-FB17)"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T1" name="Solicitar aprovação ao responsável (RF17)"><bpmn:incoming>F2</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T2" name="Aprovar ou recusar a solicitação (RF17)"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing></bpmn:userTask>
     <bpmn:exclusiveGateway id="G2" name="Aprovada?"><bpmn:incoming>F5</bpmn:incoming><bpmn:outgoing>F6</bpmn:outgoing><bpmn:outgoing>F7</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:endEvent id="E1" name="Conversa não autorizada"><bpmn:incoming>F6</bpmn:incoming></bpmn:endEvent>
     <bpmn:startEvent id="S2" name="Responsável decide realizar a conversa"><bpmn:outgoing>F8</bpmn:outgoing></bpmn:startEvent>
-    <bpmn:userTask id="T3" name="Agendar a conversa e definir objetivo, período e critérios (RF-FB16)"><bpmn:incoming>F3</bpmn:incoming><bpmn:incoming>F7</bpmn:incoming><bpmn:incoming>F8</bpmn:incoming><bpmn:outgoing>F9</bpmn:outgoing></bpmn:userTask>
-    <bpmn:serviceTask id="T4" name="Sugerir perguntas padrão do cargo de quem recebe (RN-FB12)"><bpmn:incoming>F9</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:serviceTask>
-    <bpmn:userTask id="T5" name="Acrescentar fatos, evidências e autoavaliação (RF-FB03)"><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T3" name="Agendar a conversa e definir objetivo, período e critérios (RF16)"><bpmn:incoming>F3</bpmn:incoming><bpmn:incoming>F7</bpmn:incoming><bpmn:incoming>F8</bpmn:incoming><bpmn:outgoing>F9</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="T4" name="Sugerir perguntas padrão do cargo de quem recebe (RN12)"><bpmn:incoming>F9</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="T5" name="Acrescentar fatos, evidências e autoavaliação (RF03)"><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:userTask>
     <bpmn:manualTask id="T6" name="Conversar: comparar a atuação com os critérios e decidir o que manter ou mudar"><bpmn:incoming>F11</bpmn:incoming><bpmn:outgoing>F12</bpmn:outgoing></bpmn:manualTask>
-    <bpmn:userTask id="T7" name="Registrar o feedback e ao menos uma ação (RF-FB04, RN-FB03)"><bpmn:incoming>F12</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T7" name="Registrar o feedback e ao menos uma ação (RF04, RN03)"><bpmn:incoming>F12</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing></bpmn:userTask>
     <bpmn:callActivity id="C1" name="Acompanhar plano de ação" calledElement="Process_Plano"><bpmn:incoming>F13</bpmn:incoming><bpmn:outgoing>F14</bpmn:outgoing></bpmn:callActivity>
     <bpmn:endEvent id="E2" name="Plano encerrado"><bpmn:incoming>F14</bpmn:incoming></bpmn:endEvent>
     <bpmn:sequenceFlow id="F1" sourceRef="S1" targetRef="G1"/>

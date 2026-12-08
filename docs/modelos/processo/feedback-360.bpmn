@@ -2,11 +2,11 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_F360" targetNamespace="http://bpmn.io/schema/bpmn">
   <bpmn:collaboration id="Collab_F360">
     <bpmn:participant id="Pool_F360" name="Feedback 360° (como será)" processRef="Process_F360"/>
-    <bpmn:textAnnotation id="A1"><bpmn:text>Se o responsável for a pessoa avaliada, outro responsável administra o ciclo, revisa e libera a síntese (RN-FB04).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A1"><bpmn:text>Se o responsável for a pessoa avaliada, outro responsável administra o ciclo, revisa e libera a síntese (RN04).</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_A1" sourceRef="T1" targetRef="A1"/>
-    <bpmn:textAnnotation id="A2"><bpmn:text>O responsável pode cancelar o ciclo antes do compartilhamento, informando o motivo (RN-FB06).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A2"><bpmn:text>O responsável pode cancelar o ciclo antes do compartilhamento, informando o motivo (RN06).</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_A2" sourceRef="T7" targetRef="A2"/>
-    <bpmn:textAnnotation id="A3"><bpmn:text>Mínimo de três notas válidas por critério e perspectiva; &quot;não observei&quot; fica fora da média (RN-FB07).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A3"><bpmn:text>Mínimo de três notas válidas por critério e perspectiva; &quot;não observei&quot; fica fora da média (RN07).</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_A3" sourceRef="T8" targetRef="A3"/>
   </bpmn:collaboration>
   <bpmn:process id="Process_F360" isExecutable="false">
@@ -41,23 +41,23 @@
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="S1" name="Ciclo 360° planejado"><bpmn:outgoing>F1</bpmn:outgoing></bpmn:startEvent>
-    <bpmn:userTask id="T1" name="Preparar o ciclo: objetivo, prazo, questionário, escala e modo de comparação (RF-FB05)"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T1" name="Preparar o ciclo: objetivo, prazo, questionário, escala e modo de comparação (RF05)"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing></bpmn:userTask>
     <bpmn:userTask id="T2" name="Pessoa avaliada indica observadores (opcional)"><bpmn:incoming>F2</bpmn:incoming><bpmn:outgoing>F3</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="T3" name="Confirmar participantes por perspectiva, incluindo liderados (RN-FB04)"><bpmn:incoming>F3</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing></bpmn:userTask>
-    <bpmn:serviceTask id="T4" name="Abrir a coleta: fixar regras e enviar convites (RN-FB05)"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="T3" name="Confirmar participantes por perspectiva, incluindo liderados (RN04)"><bpmn:incoming>F3</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="T4" name="Abrir a coleta: fixar regras e enviar convites (RN05)"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:parallelGateway id="G1" name=""><bpmn:incoming>F5</bpmn:incoming><bpmn:outgoing>F6</bpmn:outgoing><bpmn:outgoing>F7</bpmn:outgoing></bpmn:parallelGateway>
-    <bpmn:userTask id="T5" name="Acompanhar pendências sem ver o conteúdo das respostas (RN-FB05)"><bpmn:incoming>F6</bpmn:incoming><bpmn:outgoing>F9</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="T6" name="Responder com nota ou &quot;não tive oportunidade de observar&quot; (RF-FB06)"><bpmn:incoming>F7</bpmn:incoming><bpmn:outgoing>F8</bpmn:outgoing><bpmn:multiInstanceLoopCharacteristics/></bpmn:userTask>
+    <bpmn:userTask id="T5" name="Acompanhar pendências sem ver o conteúdo das respostas (RN05)"><bpmn:incoming>F6</bpmn:incoming><bpmn:outgoing>F9</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T6" name="Responder com nota ou &quot;não tive oportunidade de observar&quot; (RF06)"><bpmn:incoming>F7</bpmn:incoming><bpmn:outgoing>F8</bpmn:outgoing><bpmn:multiInstanceLoopCharacteristics/></bpmn:userTask>
     <bpmn:parallelGateway id="G2" name=""><bpmn:incoming>F8</bpmn:incoming><bpmn:incoming>F9</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:parallelGateway>
-    <bpmn:serviceTask id="T7" name="Encerrar a coleta no prazo ou após o último envio (RN-FB06)"><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:serviceTask>
-    <bpmn:serviceTask id="T8" name="Gerar síntese por pergunta, competência e perspectiva (RF-FB15, RN-FB07)"><bpmn:incoming>F11</bpmn:incoming><bpmn:outgoing>F12</bpmn:outgoing></bpmn:serviceTask>
-    <bpmn:userTask id="T9" name="Revisar a síntese: destaques, limites e comentários (RN-FB08)"><bpmn:incoming>F12</bpmn:incoming><bpmn:incoming>F16</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="T7" name="Encerrar a coleta no prazo ou após o último envio (RN06)"><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="T8" name="Gerar síntese por pergunta, competência e perspectiva (RF15, RN07)"><bpmn:incoming>F11</bpmn:incoming><bpmn:outgoing>F12</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="T9" name="Revisar a síntese: destaques, limites e comentários (RN08)"><bpmn:incoming>F12</bpmn:incoming><bpmn:incoming>F16</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing></bpmn:userTask>
     <bpmn:exclusiveGateway id="G3" name="Autoria protegida?"><bpmn:incoming>F13</bpmn:incoming><bpmn:outgoing>F14</bpmn:outgoing><bpmn:outgoing>F15</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="T10" name="Bloquear o compartilhamento e informar a causa (RNF-FB09)"><bpmn:incoming>F15</bpmn:incoming><bpmn:outgoing>F16</bpmn:outgoing></bpmn:serviceTask>
-    <bpmn:userTask id="T11" name="Compartilhar a síntese revisada (RF-FB07)"><bpmn:incoming>F14</bpmn:incoming><bpmn:outgoing>F17</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="T10" name="Bloquear o compartilhamento e informar a causa (RNF09)"><bpmn:incoming>F15</bpmn:incoming><bpmn:outgoing>F16</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="T11" name="Compartilhar a síntese revisada (RF07)"><bpmn:incoming>F14</bpmn:incoming><bpmn:outgoing>F17</bpmn:outgoing></bpmn:userTask>
     <bpmn:userTask id="T12" name="Consultar a síntese liberada"><bpmn:incoming>F17</bpmn:incoming><bpmn:outgoing>F18</bpmn:outgoing></bpmn:userTask>
     <bpmn:manualTask id="T13" name="Conversar sobre pontos fortes, percepções e prioridades"><bpmn:incoming>F18</bpmn:incoming><bpmn:outgoing>F19</bpmn:outgoing></bpmn:manualTask>
-    <bpmn:userTask id="T14" name="Registrar a devolutiva e as prioridades (RF-FB08)"><bpmn:incoming>F19</bpmn:incoming><bpmn:outgoing>F20</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T14" name="Registrar a devolutiva e as prioridades (RF08)"><bpmn:incoming>F19</bpmn:incoming><bpmn:outgoing>F20</bpmn:outgoing></bpmn:userTask>
     <bpmn:exclusiveGateway id="G4" name="Há ações acordadas?"><bpmn:incoming>F20</bpmn:incoming><bpmn:outgoing>F21</bpmn:outgoing><bpmn:outgoing>F22</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:callActivity id="C1" name="Acompanhar plano de ação" calledElement="Process_Plano"><bpmn:incoming>F21</bpmn:incoming><bpmn:outgoing>F23</bpmn:outgoing></bpmn:callActivity>
     <bpmn:endEvent id="E1" name="Plano encerrado"><bpmn:incoming>F23</bpmn:incoming></bpmn:endEvent>

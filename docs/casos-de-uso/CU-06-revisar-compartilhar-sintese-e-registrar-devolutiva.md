@@ -1,4 +1,4 @@
-# CU-FB06 — Revisar e compartilhar a síntese e registrar a devolutiva do 360°
+# CU-06 — Revisar e compartilhar a síntese e registrar a devolutiva do 360°
 
 | Campo | Informação |
 | --- | --- |
@@ -17,7 +17,7 @@ Objetivo do usuário: o condutor da devolutiva libera uma síntese segura à pes
 
 ## Ator principal
 
-**Condutor da devolutiva**: o responsável pela organização que administra o ciclo (RN-FB04, RN-FB08).
+**Condutor da devolutiva**: o responsável pela organização que administra o ciclo (RN04, RN08).
 
 ## Partes interessadas e interesses
 
@@ -29,20 +29,20 @@ Objetivo do usuário: o condutor da devolutiva libera uma síntese segura à pes
 
 ## Pré-condições
 
-1. O condutor está autenticado (CU-FB13).
-2. O ciclo está **ENCERRADO**, no prazo ou após o último envio (RN-FB06).
+1. O condutor está autenticado (CU-13).
+2. O ciclo está **ENCERRADO**, no prazo ou após o último envio (RN06).
 
 ## Garantias de sucesso (pós-condições)
 
-1. Existe uma síntese **COMPARTILHADA** com médias por pergunta e competência, separadas por perspectiva, calculadas pelo modo do ciclo (RF-FB07, RF-FB15).
-2. Nenhum resultado com menos de três notas válidas ou com risco de identificação foi exibido (RN-FB07).
-3. Os destinatários autorizados consultam apenas a versão liberada, sem respostas individuais nem nomes (RN-FB08).
+1. Existe uma síntese **COMPARTILHADA** com médias por pergunta e competência, separadas por perspectiva, calculadas pelo modo do ciclo (RF07, RF15).
+2. Nenhum resultado com menos de três notas válidas ou com risco de identificação foi exibido (RN07).
+3. Os destinatários autorizados consultam apenas a versão liberada, sem respostas individuais nem nomes (RN08).
 4. O ciclo fica **COMPARTILHADO**. Não recebe novas respostas.
-5. Existe a devolutiva registrada com pontos fortes e prioridades e, se houver ações, um plano vinculado (RF-FB08).
+5. Existe a devolutiva registrada com pontos fortes e prioridades e, se houver ações, um plano vinculado (RF08).
 
 ## Garantias mínimas
 
-Se faltar revisão ou não for possível aplicar as regras de proteção da autoria, a síntese continua restrita e o condutor recebe o motivo (RNF-FB09).
+Se faltar revisão ou não for possível aplicar as regras de proteção da autoria, a síntese continua restrita e o condutor recebe o motivo (RNF09).
 
 ## Gatilho
 
@@ -51,35 +51,35 @@ O ciclo é encerrado.
 ## Fluxo principal de sucesso
 
 1. O sistema gera a síntese com as respostas recebidas, em situação **EM_REVISAO**:
-   1. calcula a média das notas válidas por pergunta e perspectiva, sem contar "não tive oportunidade de observar" (RN-FB07);
-   2. calcula a nota de cada competência pela média simples das médias publicáveis de suas perguntas (RN-FB16);
-   3. calcula a diferença em relação ao esperado conforme o modo do ciclo (RN-FB15);
-   4. omite o resultado que não tem ao menos três notas válidas e registra o motivo (RN-FB07);
-   5. sugere pontos fortes e prioridades (RN-FB17).
+   1. calcula a média das notas válidas por pergunta e perspectiva, sem contar "não tive oportunidade de observar" (RN07);
+   2. calcula a nota de cada competência pela média simples das médias publicáveis de suas perguntas (RN16);
+   3. calcula a diferença em relação ao esperado conforme o modo do ciclo (RN15);
+   4. omite o resultado que não tem ao menos três notas válidas e registra o motivo (RN07);
+   5. sugere pontos fortes e prioridades (RN17).
 2. O condutor abre a síntese para revisão.
 3. O sistema apresenta os resultados, os itens omitidos com o motivo e os destaques sugeridos. Não apresenta respostas individuais.
-4. O condutor indica os limites da comparação, quando as perspectivas não tiverem base comum (RN-FB16).
-5. O condutor redige ou omite comentários da síntese e ajusta a seleção e a ordem dos destaques, sem alterar as notas calculadas (RN-FB17).
+4. O condutor indica os limites da comparação, quando as perspectivas não tiverem base comum (RN16).
+5. O condutor redige ou omite comentários da síntese e ajusta a seleção e a ordem dos destaques, sem alterar as notas calculadas (RN17).
 6. O condutor solicita o compartilhamento e indica os destinatários autorizados.
-7. O sistema verifica que houve revisão e que nenhuma regra de proteção foi violada (RNF-FB09). Registra a versão compartilhada, muda a síntese para **COMPARTILHADA** e o ciclo para **COMPARTILHADO** e grava o evento de auditoria.
-8. A pessoa avaliada consulta a síntese liberada e, separadamente, sua autoavaliação (RN-FB07).
-9. Depois da conversa (fora do sistema), o condutor registra a devolutiva: data, pontos fortes, prioridades discutidas e mensagem (RF-FB08, RN-FB02).
-10. O condutor informa que há ações a executar e vincula um plano com cada ação (RF-FB10).
+7. O sistema verifica que houve revisão e que nenhuma regra de proteção foi violada (RNF09). Registra a versão compartilhada, muda a síntese para **COMPARTILHADA** e o ciclo para **COMPARTILHADO** e grava o evento de auditoria.
+8. A pessoa avaliada consulta a síntese liberada e, separadamente, sua autoavaliação (RN07).
+9. Depois da conversa (fora do sistema), o condutor registra a devolutiva: data, pontos fortes, prioridades discutidas e mensagem (RF08, RN02).
+10. O condutor informa que há ações a executar e vincula um plano com cada ação (RF10).
 11. O sistema grava a devolutiva e o plano e mostra as ações nas pendências dos responsáveis.
 
 ## Extensões (fluxos alternativos)
 
-- **1a. Uma perspectiva tem menos de três notas válidas em um critério.** O resultado é omitido. Na revisão, o condutor pode reunir perspectivas comparáveis se o agrupamento proteger a autoria e as mesmas notas não aparecerem em outro grupo (RN-FB07).
+- **1a. Uma perspectiva tem menos de três notas válidas em um critério.** O resultado é omitido. Na revisão, o condutor pode reunir perspectivas comparáveis se o agrupamento proteger a autoria e as mesmas notas não aparecerem em outro grupo (RN07).
 - **5a. Um comentário pode identificar quem respondeu.** O condutor o omite ou o redige de outra forma (processo, seção 6).
-- **7a. A proteção da autoria não pode ser aplicada, por exemplo por um agrupamento que expõe notas.** O sistema muda a síntese para **BLOQUEADA**, mantém o conteúdo restrito e informa a causa. O condutor volta ao passo 4 (RNF-FB09).
-- **7b. Um gestor ou colaborador tenta liberar a síntese.** O sistema recusa (CA-FB08).
-- **8a. A síntese precisa de correção depois do compartilhamento.** O condutor gera nova versão. A mesma proteção se aplica à correção e à comparação entre versões (RN-FB08).
-- **10a. Não há ações a executar ou verificar.** A devolutiva é gravada sem plano (RN-FB03).
+- **7a. A proteção da autoria não pode ser aplicada, por exemplo por um agrupamento que expõe notas.** O sistema muda a síntese para **BLOQUEADA**, mantém o conteúdo restrito e informa a causa. O condutor volta ao passo 4 (RNF09).
+- **7b. Um gestor ou colaborador tenta liberar a síntese.** O sistema recusa (CA08).
+- **8a. A síntese precisa de correção depois do compartilhamento.** O condutor gera nova versão. A mesma proteção se aplica à correção e à comparação entre versões (RN08).
+- **10a. Não há ações a executar ou verificar.** A devolutiva é gravada sem plano (RN03).
 
 ## Requisitos especiais
 
 - O componente de síntese lê apenas valores agregados. Nenhuma consulta de outra pessoa devolve uma resposta individual (AD06).
-- Os cálculos são cobertos por testes automatizados com dados fictícios (RNF-FB07).
+- Os cálculos são cobertos por testes automatizados com dados fictícios (RNF07).
 
 ## Frequência de ocorrência
 
@@ -93,9 +93,9 @@ Uma vez por ciclo encerrado, mais as correções.
 
 | Elemento | Referência |
 | --- | --- |
-| Requisitos funcionais | RF-FB07, RF-FB08, RF-FB10, RF-FB15 |
-| Regras de negócio | RN-FB03, RN-FB05, RN-FB07, RN-FB08, RN-FB15, RN-FB16, RN-FB17 |
-| Requisitos não funcionais | RNF-FB06, RNF-FB07, RNF-FB09 |
-| Critérios de aceitação | CA-FB07, CA-FB08, CA-FB09 |
+| Requisitos funcionais | RF07, RF08, RF10, RF15 |
+| Regras de negócio | RN03, RN05, RN07, RN08, RN15, RN16, RN17 |
+| Requisitos não funcionais | RNF06, RNF07, RNF09 |
+| Critérios de aceitação | CA07, CA08, CA09 |
 | Processo | Etapas de síntese e devolutiva do [Feedback 360°](../modelos/processo/README.md#feedback-360) |
 | Entidades | CICLO_360, SINTESE_360, RESULTADO_SINTESE, DESTAQUE, DEVOLUTIVA_360, PLANO_ACAO, ACAO |

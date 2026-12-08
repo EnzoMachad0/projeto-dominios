@@ -27,10 +27,10 @@
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="S1" name="Feedback com ação acordada"><bpmn:outgoing>F1</bpmn:outgoing></bpmn:startEvent>
-    <bpmn:userTask id="T1" name="Registrar ações: resultado, executor, verificador, prazos e evidência esperada (RF-FB10)"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing></bpmn:userTask>
-    <bpmn:serviceTask id="T2" name="Mostrar ações e verificações pendentes e vencidas (RF-FB11)"><bpmn:incoming>F2</bpmn:incoming><bpmn:incoming>F11</bpmn:incoming><bpmn:incoming>F13</bpmn:incoming><bpmn:outgoing>F3</bpmn:outgoing></bpmn:serviceTask>
-    <bpmn:userTask id="T3" name="Executar a ação e registrar progresso e evidências (RF-FB11)"><bpmn:incoming>F3</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="T4" name="Comparar a evidência com o resultado esperado (RN-FB11)"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T1" name="Registrar ações: resultado, executor, verificador, prazos e evidência esperada (RF10)"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="T2" name="Mostrar ações e verificações pendentes e vencidas (RF11)"><bpmn:incoming>F2</bpmn:incoming><bpmn:incoming>F11</bpmn:incoming><bpmn:incoming>F13</bpmn:incoming><bpmn:outgoing>F3</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="T3" name="Executar a ação e registrar progresso e evidências (RF11)"><bpmn:incoming>F3</bpmn:incoming><bpmn:outgoing>F4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T4" name="Comparar a evidência com o resultado esperado (RN11)"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing></bpmn:userTask>
     <bpmn:exclusiveGateway id="G1" name="Resultado verificado?"><bpmn:incoming>F5</bpmn:incoming><bpmn:outgoing>F6</bpmn:outgoing><bpmn:outgoing>F7</bpmn:outgoing><bpmn:outgoing>F8</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:userTask id="T5" name="Registrar a conclusão da ação"><bpmn:incoming>F6</bpmn:incoming><bpmn:outgoing>F9</bpmn:outgoing></bpmn:userTask>
     <bpmn:userTask id="T6" name="Encerrar a ação registrando o motivo"><bpmn:incoming>F7</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:userTask>

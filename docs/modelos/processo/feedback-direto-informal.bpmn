@@ -33,14 +33,14 @@
     <bpmn:startEvent id="S1" name="Fato pontual observado"><bpmn:outgoing>F1</bpmn:outgoing></bpmn:startEvent>
     <bpmn:manualTask id="T1" name="Conversar perto da ocorrência: fato, impacto e o que manter ou ajustar"><bpmn:incoming>F1</bpmn:incoming><bpmn:outgoing>F2</bpmn:outgoing></bpmn:manualTask>
     <bpmn:exclusiveGateway id="G1" name="Quem deu o feedback?"><bpmn:incoming>F2</bpmn:incoming><bpmn:outgoing>F3</bpmn:outgoing><bpmn:outgoing>F4</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:userTask id="T2" name="Registrar o feedback em nome dos envolvidos (RN-FB19)"><bpmn:incoming>F3</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T2" name="Registrar o feedback em nome dos envolvidos (RN19)"><bpmn:incoming>F3</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:userTask>
     <bpmn:exclusiveGateway id="G2" name="Gestor tem autonomia?"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F5</bpmn:outgoing><bpmn:outgoing>F6</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:userTask id="T3" name="Solicitar aprovação ao responsável (RF-FB17)"><bpmn:incoming>F5</bpmn:incoming><bpmn:outgoing>F7</bpmn:outgoing></bpmn:userTask>
-    <bpmn:userTask id="T4" name="Aprovar ou recusar a solicitação (RF-FB17)"><bpmn:incoming>F7</bpmn:incoming><bpmn:outgoing>F8</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T3" name="Solicitar aprovação ao responsável (RF17)"><bpmn:incoming>F5</bpmn:incoming><bpmn:outgoing>F7</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="T4" name="Aprovar ou recusar a solicitação (RF17)"><bpmn:incoming>F7</bpmn:incoming><bpmn:outgoing>F8</bpmn:outgoing></bpmn:userTask>
     <bpmn:exclusiveGateway id="G3" name="Aprovada?"><bpmn:incoming>F8</bpmn:incoming><bpmn:outgoing>F9</bpmn:outgoing><bpmn:outgoing>F10</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:endEvent id="E1" name="Registro não autorizado"><bpmn:incoming>F9</bpmn:incoming></bpmn:endEvent>
-    <bpmn:userTask id="T5" name="Registrar o feedback dado ao liderado imediato (RF-FB02)"><bpmn:incoming>F6</bpmn:incoming><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F12</bpmn:outgoing></bpmn:userTask>
-    <bpmn:serviceTask id="T6" name="Gravar quem deu, recebeu e registrou e disponibilizar aos participantes (RN-FB01)"><bpmn:incoming>F11</bpmn:incoming><bpmn:incoming>F12</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="T5" name="Registrar o feedback dado ao liderado imediato (RF02)"><bpmn:incoming>F6</bpmn:incoming><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F12</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="T6" name="Gravar quem deu, recebeu e registrou e disponibilizar aos participantes (RN01)"><bpmn:incoming>F11</bpmn:incoming><bpmn:incoming>F12</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:exclusiveGateway id="G4" name="Há ação posterior?"><bpmn:incoming>F13</bpmn:incoming><bpmn:outgoing>F14</bpmn:outgoing><bpmn:outgoing>F15</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:endEvent id="E2" name="Feedback informal registrado"><bpmn:incoming>F14</bpmn:incoming></bpmn:endEvent>
     <bpmn:callActivity id="C1" name="Definir e acompanhar plano de ação" calledElement="Process_Plano"><bpmn:incoming>F15</bpmn:incoming><bpmn:outgoing>F16</bpmn:outgoing></bpmn:callActivity>
