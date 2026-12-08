@@ -1,0 +1,18 @@
+%% Ação do plano e plano de ação — RF-FB10, RF-FB11 · RN-FB11 (CU-FB06)
+stateDiagram-v2
+    [*] --> ABERTA : registrar ação no plano (RF-FB10)
+    ABERTA --> ABERTA : executor registra progresso e evidências
+    ABERTA --> ABERTA : verificador ajusta [oportunidade e apoio registrados] / nova data de verificação (RN-FB11)
+    ABERTA --> CONCLUIDA : verificador conclui [evidência compatível com o resultado esperado] (RN-FB11)
+    ABERTA --> ENCERRADA : verificador encerra [motivo] (RN-FB11)
+    CONCLUIDA --> [*]
+    ENCERRADA --> [*]
+
+    note right of ABERTA
+        Vencida quando a data de verificação passa
+        sem conclusão: aparece nas pendências (RF-FB11).
+    end note
+    note left of CONCLUIDA
+        O plano termina quando todas as ações
+        estão concluídas ou encerradas.
+    end note

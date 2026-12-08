@@ -1,0 +1,38 @@
+%% Revisar e compartilhar a síntese (CU-FB05) — RF-FB07, RF-FB15 · RN-FB07, RN-FB08, RN-FB16, RN-FB17 · RNF-FB09
+sequenceDiagram
+    autonumber
+    actor R as Responsável que conduz a devolutiva
+    participant Web as Aplicação web
+    participant Ctl as ControladorSintese
+    participant Pol as PoliticaAcesso
+    participant UoW as UnidadeDeTrabalho
+    participant Sin as RepositorioSinteses
+    participant S as Sintese
+    participant Prot as ProtecaoAutoria
+    participant Aud as Auditoria
+
+    R->>Web: revisa médias, limites, comentários e destaques
+    Web->>Ctl: revisar(idSintese, revisao)
+    Ctl->>Sin: salvar revisão (REVISADA)
+    R->>Web: libera a síntese
+    Web->>Ctl: liberar(idSintese)
+    Ctl->>Pol: conduz a devolutiva deste ciclo?
+    Pol-->>Ctl: sim
+    Ctl->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>Sin: porId(idSintese) com bloqueio
+    Sin-->>UoW: síntese REVISADA
+    UoW->>Prot: verificar(resultados, agrupamentos, comentários)
+    Prot-->>UoW: mínimo de três notas e nenhum nome ou exemplo identificável? (RN-FB07, RN-FB08)
+    alt proteção não aplicável
+        UoW->>S: bloquear(motivo)
+        UoW->>Aud: registrar(síntese bloqueada)
+        UoW-->>Ctl: BLOQUEADA
+        Ctl-->>Web: informa a causa, conteúdo restrito (RNF-FB09)
+    else protegida
+        UoW->>S: liberar(usuario, agora)
+        UoW->>Aud: registrar(síntese liberada)
+        UoW-->>Ctl: COMPARTILHADA, ciclo COMPARTILHADO
+        deactivate UoW
+        Ctl-->>Web: destinatários consultam a versão liberada
+    end

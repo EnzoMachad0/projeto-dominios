@@ -1,0 +1,139 @@
+%% Classes de projeto — domínio
+%% Cada entidade protege suas próprias regras (GRASP Information Expert); valores com regra viram objetos de valor.
+classDiagram
+    direction TB
+
+    class Feedback {
+        <<abstrata>>
+        -dataDevolutiva: Data
+        -conteudo: ConteudoFeedback
+        -registradoEm: DataHora
+        +complementar(autor, tipo, texto) Complemento
+    }
+    class FeedbackDireto {
+        -modalidade: INFORMAL | FORMAL
+        -situacao: EM_PREPARACAO | REGISTRADO
+        -quemDeu: Usuario
+        -quemRecebeu: Usuario
+        -quemRegistrou: Usuario
+        +contribuir(autor, fato)
+        +registrar(conteudo, plano)
+    }
+    class DevolutivaCiclo {
+        -ciclo: Ciclo360
+        -pontosFortes: Texto
+        -prioridades: Texto
+    }
+    class ConteudoFeedback {
+        <<valor>>
+        +fatoContexto
+        +impacto
+        +mensagem
+        +manterOuMudar
+        +classificacao
+        +validar()
+    }
+    class PreparacaoFormal {
+        -objetivo
+        -periodo: Periodo
+        -criterios
+        -autoavaliacao
+        +copiarPerguntas(perguntasDoCargo)
+        +acrescentarPergunta(texto)
+    }
+    class PlanoAcao {
+        -situacao: EM_ANDAMENTO | TERMINADO
+        +adicionar(acao)
+        +atualizarSituacao()
+    }
+    class Acao {
+        -oQueFazer
+        -resultadoEsperado
+        -executor: Usuario
+        -verificador: Usuario
+        -prazoExecucao: Data
+        -dataVerificacao: Data
+        -situacao: ABERTA | CONCLUIDA | ENCERRADA
+        +registrarProgresso(autor, texto, evidencias)
+        +concluir(verificador, evidencias)
+        +ajustar(verificador, oportunidadeApoio, novaData)
+        +encerrar(verificador, motivo)
+        +vencida(hoje) bool
+    }
+    class Ciclo360 {
+        -avaliado: Usuario
+        -administrador: Usuario
+        -prazo: DataHora
+        -modo: ModoComparacao
+        -escala: Escala
+        -situacao
+        +confirmarParticipantes(lista)
+        +abrir(agora)
+        +aceitaEnvio(participante, agora) bool
+        +encerrar(agora)
+        +cancelar(motivo)
+        +todosEnviaram() bool
+    }
+    class Escala {
+        <<valor>>
+        +minimo
+        +maximo
+        +rotulos
+        +contem(nota) bool
+    }
+    class ModoComparacao {
+        <<enumeração>>
+        ATUAL
+        REFERENCIA_UNICA
+        ATUAL_DESEJADO
+    }
+    class PerguntaCiclo {
+        -competencia
+        -comportamento
+        -perspectivas
+        -notaEsperada
+    }
+    class ParticipanteCiclo {
+        -usuario: Usuario
+        -perspectiva
+        -enviadoEm
+    }
+    class Resposta360 {
+        -participante: ParticipanteCiclo
+        -itens
+        +validar(ciclo)
+    }
+    class Sintese {
+        -versao
+        -situacao: GERADA | REVISADA | BLOQUEADA | COMPARTILHADA
+        -resultados
+        -destaques
+        +revisar(revisao)
+        +bloquear(motivo)
+        +liberar(usuario, agora)
+    }
+    class ResultadoAgregado {
+        <<valor>>
+        +nivel
+        +item
+        +perspectiva
+        +mediaAtual
+        +diferenca
+        +notasValidas
+        +omitido
+    }
+
+    Feedback <|-- FeedbackDireto
+    Feedback <|-- DevolutivaCiclo
+    Feedback *-- ConteudoFeedback
+    FeedbackDireto "1" *-- "0..1" PreparacaoFormal
+    Feedback "1" --> "0..1" PlanoAcao
+    PlanoAcao "1" *-- "1..*" Acao
+    DevolutivaCiclo --> Ciclo360
+    Ciclo360 *-- Escala
+    Ciclo360 --> ModoComparacao
+    Ciclo360 "1" *-- "1..*" PerguntaCiclo
+    Ciclo360 "1" *-- "1..*" ParticipanteCiclo
+    ParticipanteCiclo "1" <-- "0..1" Resposta360
+    Ciclo360 "1" --> "0..*" Sintese
+    Sintese "1" *-- "0..*" ResultadoAgregado

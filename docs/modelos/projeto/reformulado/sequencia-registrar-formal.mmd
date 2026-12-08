@@ -1,0 +1,36 @@
+%% Registrar feedback formal (CU-FB02, passos finais) — RF-FB04, RF-FB10 · RN-FB02, RN-FB03 · RNF-FB05
+sequenceDiagram
+    autonumber
+    actor G as Gestor ou responsável
+    participant Web as Aplicação web
+    participant Ctl as ControladorFeedbackDireto
+    participant Pol as PoliticaAcesso
+    participant UoW as UnidadeDeTrabalho
+    participant Rep as RepositorioFeedbacks
+    participant F as FeedbackDireto
+    participant Pla as ServicoPlanos
+    participant Aud as Auditoria
+
+    G->>Web: conclui a conversa, preenche o registro e as ações do plano
+    Web->>Ctl: registrarFormal(idFeedback, registro, acoes)
+    Ctl->>Pol: podeRegistrarDireto(usuario, feedback)
+    Pol-->>Ctl: sim
+    Ctl->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>Rep: porId(idFeedback) com bloqueio
+    Rep-->>UoW: feedback EM_PREPARACAO
+    UoW->>Pla: criarPlano(feedback, acoes)
+    Pla-->>UoW: plano com ações validadas (RF-FB10)
+    UoW->>F: registrar(dados, plano)
+    F->>F: campos da RN-FB02 e ao menos uma ação? (RN-FB03)
+    alt sem ação ou campo ausente
+        F-->>UoW: erro de validação
+        UoW-->>Ctl: desfaz, continua EM_PREPARACAO
+        Ctl-->>Web: indica o que falta
+    else válido
+        F-->>UoW: REGISTRADO
+        UoW->>Aud: registrar(feedback formal registrado)
+        UoW-->>Ctl: confirmado
+        deactivate UoW
+        Ctl-->>Web: registro e plano disponíveis à dupla
+    end

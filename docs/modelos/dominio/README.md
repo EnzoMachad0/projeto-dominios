@@ -1,5 +1,7 @@
 # Modelos de domínio e de dados
 
+**Situação.** Os modelos abaixo registram a primeira etapa. Os modelos alinhados à reformulação estão em [reformulado](reformulado/README.md).
+
 ## Opção de modelagem adotada
 
 A equipe adotou **os dois modelos**, com papéis diferentes:

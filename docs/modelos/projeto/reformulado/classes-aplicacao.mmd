@@ -1,0 +1,123 @@
+%% Classes de projeto — aplicação e infraestrutura
+%% Um controlador por componente da arquitetura C4 v0.2; acesso a dados por repositórios; acesso decidido na PoliticaAcesso (AD02).
+classDiagram
+    direction LR
+
+    class ControladorOrganizacao {
+        +manterConta(dados)
+        +manterCargo(dados)
+        +definirGestor(idUsuario, idGestor)
+    }
+    class ControladorAutonomia {
+        +definirAutonomia(idGestor, criaSemAprovacao)
+        +solicitar(idDestinatario, modalidade)
+        +decidir(idSolicitacao, aprovada)
+    }
+    class ControladorRoteiros {
+        +manterPerguntaPadrao(idCargo, dados)
+        +manterModelo(dados)
+    }
+    class ControladorFeedbackDireto {
+        +registrarInformal(dados)
+        +iniciarFormal(dados)
+        +contribuir(idFeedback, fato)
+        +registrarFormal(idFeedback, registro, acoes)
+        +agendar(idFeedback, inicio)
+        +cancelarAgendamento(idAgendamento)
+        +complementar(idFeedback, tipo, conteudo)
+    }
+    class ControladorCiclo360 {
+        +preparar(dados)
+        +confirmarParticipantes(idCiclo, participantes)
+        +abrir(idCiclo)
+        +pendencias(idCiclo)
+        +cancelar(idCiclo, motivo)
+    }
+    class ControladorResposta360 {
+        +enviar(idCiclo, itens)
+        +minhaResposta(idCiclo)
+    }
+    class ControladorSintese {
+        +revisar(idSintese, revisao)
+        +liberar(idSintese)
+        +registrarDevolutiva(idCiclo, dados)
+    }
+    class ControladorPlanos {
+        +pendencias(usuario)
+        +registrarProgresso(idAcao, dados)
+        +verificar(idAcao, tipo, dados)
+    }
+    class ControladorHistorico {
+        +consultar(filtros)
+    }
+
+    class PoliticaAcesso {
+        <<serviço>>
+        +mesmaOrganizacao(usuario, registro) bool
+        +podeRegistrarDireto(usuario, quemDeu, quemRecebeu, modalidade) bool
+        +podeVerFeedback(usuario, feedback) bool
+        +podeVerAcao(usuario, acao) bool
+        +participanteDoCiclo(usuario, ciclo) bool
+        +podeVerRespostaIndividual(usuario, resposta) bool
+    }
+    class ServicoAutonomia {
+        <<serviço>>
+        +autorizado(gestor, destinatario, modalidade) bool
+        +consumirSolicitacao(idSolicitacao)
+    }
+    class ServicoPlanos {
+        <<serviço>>
+        +criarPlano(feedback, acoes) PlanoAcao
+    }
+    class CalculadoraSintese {
+        <<serviço>>
+        +gerar(ciclo, notasAgregadas) Sintese
+    }
+    class ProtecaoAutoria {
+        <<serviço>>
+        +verificar(sintese) Resultado
+    }
+    class EncerradorCiclos {
+        <<tarefa agendada>>
+        +encerrarVencidos(agora)
+    }
+    class UnidadeDeTrabalho {
+        +executarEmTransacao(operacao)
+    }
+    class Auditoria {
+        +registrar(evento)
+    }
+    class RepositorioRespostas360 {
+        +gravar(resposta)
+        +doAutor(idParticipante) Resposta360
+        +notasAgregadas(idCiclo) NotasPorPergunta
+    }
+    class RepositorioFeedbacks
+    class RepositorioCiclos
+    class RepositorioSinteses
+    class RepositorioPlanos
+
+    ControladorFeedbackDireto ..> PoliticaAcesso
+    ControladorCiclo360 ..> PoliticaAcesso
+    ControladorResposta360 ..> PoliticaAcesso
+    ControladorSintese ..> PoliticaAcesso
+    ControladorPlanos ..> PoliticaAcesso
+    ControladorHistorico ..> PoliticaAcesso
+    ControladorAutonomia ..> PoliticaAcesso
+    PoliticaAcesso ..> ServicoAutonomia
+    ControladorFeedbackDireto ..> ServicoPlanos
+    ControladorSintese ..> ServicoPlanos
+    ControladorFeedbackDireto ..> RepositorioFeedbacks
+    ControladorCiclo360 ..> RepositorioCiclos
+    ControladorResposta360 ..> RepositorioRespostas360
+    ControladorSintese ..> RepositorioSinteses
+    ControladorSintese ..> ProtecaoAutoria
+    ControladorPlanos ..> RepositorioPlanos
+    EncerradorCiclos ..> RepositorioCiclos
+    EncerradorCiclos ..> CalculadoraSintese
+    CalculadoraSintese ..> RepositorioRespostas360 : só notasAgregadas (AD06)
+    ControladorFeedbackDireto ..> UnidadeDeTrabalho
+    ControladorResposta360 ..> UnidadeDeTrabalho
+    ControladorSintese ..> UnidadeDeTrabalho
+    ControladorPlanos ..> UnidadeDeTrabalho
+    UnidadeDeTrabalho ..> Auditoria : mesma transação (AD03)

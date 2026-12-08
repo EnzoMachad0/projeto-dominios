@@ -1,0 +1,32 @@
+%% Registrar feedback informal (CU-FB01, fluxo principal) — RF-FB02 · RN-FB01, RN-FB02, RN-FB19 · RNF-FB05, RNF-FB06
+sequenceDiagram
+    autonumber
+    actor G as Gestor ou responsável
+    participant Web as Aplicação web
+    participant Ctl as ControladorFeedbackDireto
+    participant Pol as PoliticaAcesso
+    participant Aut as ServicoAutonomia
+    participant UoW as UnidadeDeTrabalho
+    participant Rep as RepositorioFeedbacks
+    participant Aud as Auditoria
+
+    G->>Web: informa a dupla, data, fato, impacto, mensagem, classificação e o que manter ou mudar
+    Web->>Ctl: registrarInformal(dados)
+    Ctl->>Pol: podeRegistrarDireto(usuario, quemDeu, quemRecebeu, INFORMAL)
+    Pol->>Aut: autonomia do gestor ou solicitação aprovada?
+    Aut-->>Pol: autorizado
+    Pol-->>Ctl: sim (mesma organização e liderado imediato)
+    Ctl->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>Rep: criar FeedbackDireto(INFORMAL, REGISTRADO)
+    Note over Rep: valida os campos da RN-FB02<br/>marca a solicitação como usada
+    alt campo obrigatório ausente
+        Rep-->>UoW: erro de validação
+        UoW-->>Ctl: desfaz
+        Ctl-->>Web: indica o campo e preserva as entradas (RNF-FB04)
+    else válido
+        UoW->>Aud: registrar(feedback registrado)
+        UoW-->>Ctl: confirmado
+        deactivate UoW
+        Ctl-->>Web: registro criado, oferecer plano opcional
+    end

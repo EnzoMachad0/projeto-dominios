@@ -1,0 +1,106 @@
+erDiagram
+    MODELO_QUESTIONARIO ||--|{ COMPETENCIA : organiza
+    COMPETENCIA ||--|{ PERGUNTA_MODELO : agrupa
+    USUARIO ||--o{ CICLO_360 : avaliado_em
+    USUARIO ||--o{ CICLO_360 : administra
+    CICLO_360 ||--|{ PERGUNTA_CICLO : fixa
+    PERGUNTA_MODELO |o--o{ PERGUNTA_CICLO : origina
+    CICLO_360 ||--|{ PARTICIPANTE_CICLO : convida
+    USUARIO ||--o{ PARTICIPANTE_CICLO : participa
+    PARTICIPANTE_CICLO ||--o| RESPOSTA_360 : envia
+    RESPOSTA_360 ||--|{ ITEM_RESPOSTA : contem
+    PERGUNTA_CICLO ||--o{ ITEM_RESPOSTA : respondida_em
+    CICLO_360 ||--o{ SINTESE : resume
+    SINTESE ||--o{ RESULTADO_AGREGADO : apresenta
+
+    MODELO_QUESTIONARIO {
+        uuid id PK
+        uuid id_organizacao FK
+        string nome
+        boolean ativo
+    }
+    COMPETENCIA {
+        uuid id PK
+        uuid id_modelo FK
+        string nome
+        int ordem
+    }
+    PERGUNTA_MODELO {
+        uuid id PK
+        uuid id_competencia FK
+        string comportamento
+        set perspectivas "grupos que respondem"
+        int ordem
+    }
+    CICLO_360 {
+        uuid id PK
+        uuid id_organizacao FK
+        uuid id_avaliado FK
+        uuid id_administrador FK "diferente do avaliado"
+        text objetivo
+        date periodo_inicio
+        date periodo_fim
+        datetime encerra_em
+        enum modo "ATUAL, REFERENCIA_UNICA, ATUAL_DESEJADO"
+        string escala "padrão 1 a 5"
+        enum situacao "EM_PREPARACAO, ABERTO, ENCERRADO, CANCELADO, COMPARTILHADO"
+        text motivo_cancelamento "opcional"
+        datetime aberto_em
+        datetime encerrado_em
+    }
+    PERGUNTA_CICLO {
+        uuid id PK
+        uuid id_ciclo FK
+        uuid id_pergunta_modelo FK "opcional"
+        string competencia "cópia fixa"
+        string comportamento "cópia fixa"
+        set perspectivas
+        decimal nota_esperada "só em REFERENCIA_UNICA"
+        int ordem
+    }
+    PARTICIPANTE_CICLO {
+        uuid id PK
+        uuid id_ciclo FK
+        uuid id_usuario FK
+        enum perspectiva "AUTOAVALIACAO, GESTOR, PAR, LIDERADO, OUTRO"
+        boolean indicado_pelo_avaliado
+        datetime enviado_em "nulo enquanto pendente"
+    }
+    RESPOSTA_360 {
+        uuid id PK
+        uuid id_participante FK "UQ; um envio final"
+        datetime enviada_em
+    }
+    ITEM_RESPOSTA {
+        uuid id PK
+        uuid id_resposta FK
+        uuid id_pergunta_ciclo FK
+        int nota_atual "nulo se não observou"
+        int nota_desejada "só em ATUAL_DESEJADO"
+        boolean nao_observou
+        text exemplo "opcional; privado"
+    }
+    SINTESE {
+        uuid id PK
+        uuid id_ciclo FK
+        int versao
+        enum situacao "GERADA, REVISADA, BLOQUEADA, COMPARTILHADA"
+        text limites_comparacao
+        text comentarios_selecionados
+        text destaques
+        text motivo_bloqueio "opcional"
+        uuid id_liberada_por FK "opcional"
+        datetime liberada_em
+    }
+    RESULTADO_AGREGADO {
+        uuid id PK
+        uuid id_sintese FK
+        enum nivel "PERGUNTA, COMPETENCIA"
+        string item
+        string perspectiva "ou agrupamento"
+        decimal media_atual
+        decimal diferenca "opcional"
+        int notas_validas
+        boolean omitido
+        string motivo_omissao "opcional"
+    }

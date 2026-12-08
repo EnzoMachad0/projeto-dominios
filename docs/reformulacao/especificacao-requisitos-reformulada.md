@@ -66,4 +66,17 @@ As decisões de produto estão registradas na lista geral. A validação da refo
 
 ## 5. Artefatos derivados
 
-Os casos de uso, modelos e protótipos da primeira etapa ainda precisam ser alinhados a esta especificação.
+Os artefatos da primeira etapa permanecem como foram entregues. As versões alinhadas a esta especificação são:
+
+| Artefato | Local |
+| --- | --- |
+| Processo em BPMN | [modelos/processo/reformulado](../modelos/processo/reformulado/README.md) |
+| Arquitetura C4, versão 0.2 | [modelos/arquitetura](../modelos/arquitetura/README.md) |
+| Casos de uso CU-FB01 a CU-FB15 | [casos-de-uso/reformulados](../casos-de-uso/reformulados/README.md) |
+| Modelo de domínio, MER e dicionário de dados | [modelos/dominio/reformulado](../modelos/dominio/reformulado/README.md) |
+| Modelo de projeto | [modelos/projeto/reformulado](../modelos/projeto/reformulado/README.md) |
+| Correspondência com o protótipo | [prototipos, seção 4](../prototipos/README.md#4-correspondência-com-os-requisitos-reformulados) |
+| Matriz de rastreabilidade | [matriz-rastreabilidade-reformulada.md](matriz-rastreabilidade-reformulada.md) |
+| Pauta de validação | [pauta-validacao-reformulada.md](pauta-validacao-reformulada.md) |
+
+O protótipo não foi ampliado: parte dos requisitos reformulados não tem tela.

@@ -1,0 +1,53 @@
+flowchart LR
+    RESP(["👤 Responsável pela<br/>organização"])
+    GESTOR(["👤 Gestor"])
+    USU(["👤 Usuário<br/>(qualquer perfil)"])
+    COLAB(["👤 Colaborador"])
+    TEMPO(["⏱ Tempo"])
+
+    subgraph SIS["Aplicação web de feedback"]
+        direction LR
+        subgraph ADM["Administração"]
+            direction TB
+            CU08(["CU-FB08 Manter contas,<br/>cargos e vínculos"])
+            CU09(["CU-FB09 Definir autonomia<br/>e decidir solicitações"])
+            CU11(["CU-FB11 Manter perguntas<br/>padrão por cargo"])
+            CU12(["CU-FB12 Manter modelos<br/>de questionário 360°"])
+        end
+        subgraph DIR["Feedback direto"]
+            direction TB
+            CU10(["CU-FB10 Agendar conversa"])
+            CU01(["CU-FB01 Registrar<br/>feedback informal"])
+            CU02(["CU-FB02 Preparar e registrar<br/>feedback formal"])
+        end
+        subgraph C360["Feedback 360°"]
+            direction TB
+            CU03(["CU-FB03 Configurar e<br/>abrir ciclo 360°"])
+            CU04(["CU-FB04 Responder<br/>ao feedback 360°"])
+            CU13(["CU-FB13 Encerrar ou<br/>cancelar ciclo 360°"])
+            CU05(["CU-FB05 Revisar e<br/>compartilhar a síntese"])
+            CU14(["CU-FB14 Registrar<br/>devolutiva do 360°"])
+        end
+        subgraph ACO["Acompanhamento e acesso"]
+            direction TB
+            CU06(["CU-FB06 Acompanhar<br/>ação do plano"])
+            CU15(["CU-FB15 Consultar histórico<br/>e complementar registro"])
+            CU07(["CU-FB07 Autenticar-se"])
+        end
+    end
+
+    RESP --- ADM
+    GESTOR --- CU09
+    RESP --- DIR
+    GESTOR --- DIR
+    RESP --- CU03
+    RESP --- CU05
+    RESP --- CU14
+    RESP --- CU13
+    TEMPO --- CU13
+    USU --- CU04
+    USU --- ACO
+
+    RESP -. "generalização" .-> USU
+    GESTOR -. "generalização" .-> USU
+    COLAB -. "generalização" .-> USU

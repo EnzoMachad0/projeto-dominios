@@ -25,6 +25,10 @@ Projeto acadêmico desenvolvido para a disciplina de Domínios de Software, com 
 | [Processo de feedback](docs/modelos/processo/definicao-processo-feedback.md) e [glossário](docs/modelos/processo/conceitos-feedback.md) | Conceitos e fluxos aprovados na #61. |
 | [Lista geral](docs/reformulacao/lista-geral-reformulada.md) | Requisitos funcionais, não funcionais e regras de negócio. |
 | [Especificação](docs/reformulacao/especificacao-requisitos-reformulada.md) e [suplementar](docs/reformulacao/especificacao-suplementar-reformulada.md) | Fluxos do sistema, critérios de aceitação e verificação de qualidade. |
+| [Processo em BPMN](docs/modelos/processo/reformulado/README.md) e [arquitetura C4](docs/modelos/arquitetura/README.md) | Fluxos informal, formal, 360° e plano de ação; componentes e decisões arquiteturais. |
+| [Casos de uso](docs/casos-de-uso/reformulados/README.md) | CU-FB01 a CU-FB15 e diagrama de casos de uso. |
+| [Modelos de domínio e dados](docs/modelos/dominio/reformulado/README.md) e [modelo de projeto](docs/modelos/projeto/reformulado/README.md) | Conceitos, MER, dicionário de dados, estados, sequências e classes. |
+| [Matriz de rastreabilidade](docs/reformulacao/matriz-rastreabilidade-reformulada.md) e [pauta de validação](docs/reformulacao/pauta-validacao-reformulada.md) | Ligação entre fontes, requisitos, modelos, telas e critérios; roteiro da validação (#25). |
 
 O levantamento da #58 reúne [entrevistas](docs/levantamento/entrevista-feedback/sintese.md), [questionário](docs/levantamento/questionario-feedback/sintese.md), [literatura](docs/levantamento/pesquisa-literatura/sintese.md) e a [análise do Spidergap](docs/levantamento/sistemas-analogos/spidergap/analise.md).
 
@@ -38,7 +42,7 @@ O planejamento e o acompanhamento das atividades estão no [quadro Kanban do Git
 
 ## Protótipo
 
-As telas da primeira etapa estão no [protótipo PulsarRH no Figma](https://www.figma.com/design/pD7rcKYlK7cQ0M5KidV1kL/PulsarRH?node-id=1-3&t=DMEMqjiEkqlY5LWK-1).
+As telas da primeira etapa estão no [protótipo PulsarRH no Figma](https://www.figma.com/design/pD7rcKYlK7cQ0M5KidV1kL/PulsarRH?node-id=1-3&t=DMEMqjiEkqlY5LWK-1). A correspondência dessas telas com os requisitos reformulados está na [seção 4 do registro do protótipo](docs/prototipos/README.md#4-correspondência-com-os-requisitos-reformulados).
 
 ## Objetivo acadêmico
 

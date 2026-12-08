@@ -1,0 +1,37 @@
+%% Responder ao 360° (CU-FB04, fluxo principal) — RF-FB06 · RN-FB05, RN-FB06, RN-FB14 · RNF-FB05, RNF-FB06
+sequenceDiagram
+    autonumber
+    actor P as Participante
+    participant Web as Aplicação web
+    participant Ctl as ControladorResposta360
+    participant Pol as PoliticaAcesso
+    participant UoW as UnidadeDeTrabalho
+    participant Cic as RepositorioCiclos
+    participant Rep as RepositorioRespostas360
+    participant C as Ciclo360
+
+    P->>Web: preenche nota ou "não observei" em cada pergunta e confirma
+    Web->>Ctl: enviar(idCiclo, itens)
+    Ctl->>Pol: participante deste ciclo?
+    Pol-->>Ctl: sim, com a perspectiva definida
+    Ctl->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>Cic: porId(idCiclo) com bloqueio
+    Cic-->>UoW: ciclo
+    UoW->>C: aceitaEnvio(participante, agora)
+    C-->>UoW: ABERTO, antes do prazo e sem envio anterior? (RN-FB06)
+    alt ciclo encerrado, cancelado ou envio repetido
+        UoW-->>Ctl: rejeita sem gravar
+        Ctl-->>Web: informa o motivo
+    else aceito
+        UoW->>Rep: gravar Resposta360 e itens
+        Note over Rep: nota dentro da escala ou não observou<br/>nota desejada só em ATUAL_DESEJADO (RN-FB14)
+        UoW->>Cic: marcar enviado_em do participante
+        UoW->>C: todosEnviaram?
+        opt último participante
+            C-->>UoW: encerrar e gerar síntese (RN-FB06)
+        end
+        UoW-->>Ctl: confirmado
+        deactivate UoW
+        Ctl-->>Web: confirma o envio, resposta visível só ao autor (RN-FB05)
+    end

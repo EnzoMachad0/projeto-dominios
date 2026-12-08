@@ -1,0 +1,21 @@
+%% Ciclo 360° — RF-FB05 a RF-FB08 · RN-FB04 a RN-FB08 · RNF-FB09 (CU-FB03, CU-FB04, CU-FB05, CU-FB13)
+stateDiagram-v2
+    [*] --> EM_PREPARACAO : preparar ciclo (RF-FB05)
+    EM_PREPARACAO --> EM_PREPARACAO : montar questionário, escolher modo, indicar e confirmar participantes
+    EM_PREPARACAO --> ABERTO : abrir [participantes confirmados, duas perspectivas de outras pessoas, notas esperadas se REFERENCIA_UNICA] / fixar perguntas, escala e prazo (RN-FB04, RN-FB05)
+    EM_PREPARACAO --> CANCELADO : cancelar [motivo]
+    ABERTO --> ENCERRADO : prazo vencido ou todos enviaram / gerar síntese (RN-FB06)
+    ABERTO --> CANCELADO : cancelar [motivo] / bloquear envios, preservar respostas (RN-FB06)
+    ENCERRADO --> CANCELADO : cancelar [motivo, antes do compartilhamento]
+    ENCERRADO --> COMPARTILHADO : liberar síntese [versão REVISADA] (RN-FB08)
+    CANCELADO --> [*]
+    COMPARTILHADO --> [*]
+
+    note right of ABERTO
+        A coordenação vê só quem está pendente.
+        O conteúdo das respostas fica com o autor (RN-FB05).
+    end note
+    note right of COMPARTILHADO
+        A coleta não reabre (RN-FB08).
+        A devolutiva é registrada como FEEDBACK CICLO_360.
+    end note

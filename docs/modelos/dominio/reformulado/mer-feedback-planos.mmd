@@ -1,0 +1,112 @@
+erDiagram
+    USUARIO ||--o{ FEEDBACK : recebe
+    USUARIO |o--o{ FEEDBACK : da
+    USUARIO ||--o{ FEEDBACK : registra
+    SOLICITACAO_APROVACAO |o--o| FEEDBACK : autoriza
+    CICLO_360 |o--o| FEEDBACK : devolutiva_de
+    FEEDBACK ||--o| PREPARACAO_FORMAL : preparado_por
+    FEEDBACK ||--o{ AGENDAMENTO : agenda
+    PREPARACAO_FORMAL ||--o{ PERGUNTA_CONVERSA : usa
+    PERGUNTA_PADRAO |o--o{ PERGUNTA_CONVERSA : origina
+    PREPARACAO_FORMAL ||--o{ CONTRIBUICAO : recebe
+    FEEDBACK ||--o{ COMPLEMENTO : corrigido_por
+    FEEDBACK ||--o| PLANO_ACAO : motiva
+    PLANO_ACAO ||--|{ ACAO : contem
+    ACAO ||--o{ ACOMPANHAMENTO : registra
+    FEEDBACK ||--o{ EVIDENCIA : apoia
+    ACOMPANHAMENTO ||--o{ EVIDENCIA : anexa
+
+    FEEDBACK {
+        uuid id PK
+        uuid id_organizacao FK
+        enum modalidade "INFORMAL, FORMAL, CICLO_360"
+        enum situacao "EM_PREPARACAO, REGISTRADO"
+        uuid id_quem_deu FK "nulo no 360°"
+        uuid id_quem_recebeu FK
+        uuid id_quem_registrou FK
+        uuid id_solicitacao FK "opcional"
+        uuid id_ciclo FK "opcional; UQ"
+        date data_devolutiva
+        text fato_contexto
+        text impacto
+        text mensagem
+        text manter_ou_mudar
+        enum classificacao "POSITIVO, CONSTRUTIVO, AMBOS"
+        datetime registrado_em
+    }
+    PREPARACAO_FORMAL {
+        uuid id_feedback PK,FK
+        text objetivo
+        date periodo_inicio
+        date periodo_fim
+        text criterios
+        text autoavaliacao "opcional"
+    }
+    PERGUNTA_CONVERSA {
+        uuid id PK
+        uuid id_preparacao FK
+        uuid id_pergunta_padrao FK "nulo se específica"
+        string texto "cópia fixa"
+        int ordem
+    }
+    CONTRIBUICAO {
+        uuid id PK
+        uuid id_preparacao FK
+        uuid id_autor FK
+        text fato
+        datetime criada_em
+    }
+    AGENDAMENTO {
+        uuid id PK
+        uuid id_feedback FK
+        datetime inicio
+        enum situacao "AGENDADO, REAGENDADO, CANCELADO"
+        uuid id_autor FK
+        datetime alterado_em
+    }
+    COMPLEMENTO {
+        uuid id PK
+        uuid id_feedback FK
+        uuid id_autor FK
+        enum tipo "CORRECAO, COMPLEMENTO"
+        text conteudo
+        datetime criado_em
+    }
+    PLANO_ACAO {
+        uuid id PK
+        uuid id_feedback FK "UQ"
+        enum situacao "EM_ANDAMENTO, TERMINADO"
+        datetime terminado_em
+    }
+    ACAO {
+        uuid id PK
+        uuid id_plano FK
+        text o_que_fazer
+        text resultado_esperado
+        uuid id_executor FK
+        uuid id_verificador FK
+        date prazo_execucao
+        date data_verificacao
+        text evidencia_esperada
+        enum situacao "ABERTA, CONCLUIDA, ENCERRADA"
+    }
+    ACOMPANHAMENTO {
+        uuid id PK
+        uuid id_acao FK
+        uuid id_autor FK
+        enum tipo "PROGRESSO, CONCLUSAO, AJUSTE, ENCERRAMENTO"
+        text descricao
+        boolean houve_oportunidade_apoio "opcional"
+        date nova_data_verificacao "opcional"
+        text motivo "opcional"
+        datetime registrado_em
+    }
+    EVIDENCIA {
+        uuid id PK
+        uuid id_feedback FK "opcional"
+        uuid id_acompanhamento FK "opcional"
+        uuid id_autor FK
+        text descricao
+        string referencia_documento "opcional"
+        datetime registrada_em
+    }

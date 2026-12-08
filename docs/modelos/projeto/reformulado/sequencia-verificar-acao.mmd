@@ -1,0 +1,36 @@
+%% Verificar ação do plano (CU-FB06) — RF-FB11 · RN-FB09, RN-FB11
+sequenceDiagram
+    autonumber
+    actor V as Verificador
+    participant Web as Aplicação web
+    participant Ctl as ControladorPlanos
+    participant Pol as PoliticaAcesso
+    participant UoW as UnidadeDeTrabalho
+    participant Rep as RepositorioPlanos
+    participant A as Acao
+    participant P as PlanoAcao
+
+    V->>Web: abre a verificação pendente e registra o resultado
+    Web->>Ctl: verificar(idAcao, tipo, dados)
+    Ctl->>Pol: é o verificador desta ação?
+    Pol-->>Ctl: sim, com acesso só aos dados da ação (RN-FB09)
+    Ctl->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>Rep: porId(idAcao) com bloqueio
+    Rep-->>UoW: ação ABERTA
+    alt conclusão
+        UoW->>A: concluir(evidencias)
+        A->>A: evidência compatível com o resultado esperado? (RN-FB11)
+        A-->>UoW: CONCLUIDA
+    else ajuste
+        UoW->>A: ajustar(oportunidadeApoio, novaData)
+        A-->>UoW: continua ABERTA com nova verificação
+    else encerramento
+        UoW->>A: encerrar(motivo)
+        A-->>UoW: ENCERRADA
+    end
+    UoW->>P: atualizarSituacao()
+    P-->>UoW: TERMINADO se todas concluídas ou encerradas
+    UoW-->>Ctl: confirmado
+    deactivate UoW
+    Ctl-->>Web: pendências atualizadas (RF-FB11)

@@ -1,0 +1,64 @@
+erDiagram
+    ORGANIZACAO ||--|{ USUARIO : reune
+    ORGANIZACAO ||--o{ CARGO : define
+    CARGO |o--o{ USUARIO : ocupa
+    USUARIO |o--o{ USUARIO : gestor_de
+    USUARIO ||--o| AUTONOMIA_GESTOR : tem
+    USUARIO ||--o{ SOLICITACAO_APROVACAO : solicita
+    USUARIO |o--o{ SOLICITACAO_APROVACAO : decide
+    CARGO ||--o{ PERGUNTA_PADRAO : orienta
+    ORGANIZACAO ||--o{ EVENTO_AUDITORIA : registra
+    USUARIO |o--o{ EVENTO_AUDITORIA : executa
+
+    ORGANIZACAO {
+        uuid id PK
+        string nome
+        boolean ativa
+    }
+    USUARIO {
+        uuid id PK
+        uuid id_organizacao FK
+        uuid id_cargo FK "opcional"
+        uuid id_gestor FK "opcional; sem ciclos"
+        string nome
+        string email UK "único"
+        enum perfil "RESPONSAVEL, GESTOR, COLABORADOR"
+        boolean ativo
+    }
+    CARGO {
+        uuid id PK
+        uuid id_organizacao FK
+        string nome
+        boolean ativo
+    }
+    AUTONOMIA_GESTOR {
+        uuid id_gestor PK,FK
+        boolean cria_sem_aprovacao
+        uuid definida_por FK
+        datetime definida_em
+    }
+    SOLICITACAO_APROVACAO {
+        uuid id PK
+        uuid id_gestor FK
+        uuid id_destinatario FK
+        enum modalidade "INFORMAL, FORMAL"
+        enum situacao "PENDENTE, APROVADA, RECUSADA"
+        uuid id_decisor FK "opcional"
+        datetime decidida_em
+        datetime criada_em
+    }
+    PERGUNTA_PADRAO {
+        uuid id PK
+        uuid id_cargo FK
+        string texto
+        boolean ativa
+    }
+    EVENTO_AUDITORIA {
+        uuid id PK
+        uuid id_organizacao FK
+        uuid id_ator FK "opcional em operação automática"
+        string operacao
+        string entidade
+        uuid id_entidade
+        datetime ocorrido_em
+    }

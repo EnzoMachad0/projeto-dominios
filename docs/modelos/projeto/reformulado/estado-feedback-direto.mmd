@@ -1,0 +1,15 @@
+%% Feedback direto (informal e formal) — RF-FB02 a RF-FB04, RF-FB16 · RN-FB03, RN-FB10, RN-FB19, RN-FB20 (CU-FB01, CU-FB02, CU-FB10)
+stateDiagram-v2
+    [*] --> EM_PREPARACAO : iniciar preparação formal [autonomia ou solicitação aprovada] / copiar perguntas do cargo (RN-FB12)
+    [*] --> REGISTRADO : registrar informal [autonomia, solicitação aprovada ou responsável] (RF-FB02)
+    EM_PREPARACAO --> EM_PREPARACAO : agendar, reagendar, acrescentar pergunta, fato ou autoavaliação
+    EM_PREPARACAO --> REGISTRADO : registrar conversa [campos da RN-FB02 e plano com ao menos uma ação] (RN-FB03)
+    REGISTRADO --> REGISTRADO : acrescentar correção, complemento ou evidência / original preservado (RN-FB10)
+
+    note right of EM_PREPARACAO
+        Cancelar o agendamento não apaga a preparação.
+        O agendamento cancelado fica registrado (RN-FB20).
+    end note
+    note right of REGISTRADO
+        Estado final. Nenhum registro é apagado.
+    end note

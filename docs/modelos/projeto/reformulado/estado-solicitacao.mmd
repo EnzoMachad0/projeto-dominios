@@ -1,0 +1,12 @@
+%% Solicitação de aprovação do gestor — RF-FB17 · RN-FB19, RN-FB20 (CU-FB09)
+stateDiagram-v2
+    [*] --> PENDENTE : gestor sem autonomia solicita [destinatário é liderado imediato] (RN-FB18)
+    PENDENTE --> APROVADA : responsável aprova / registrar decisor e data
+    PENDENTE --> RECUSADA : responsável recusa / registrar decisor e data
+    APROVADA --> [*] : feedback e agendamento criados (RN-FB20)
+    RECUSADA --> [*]
+
+    note right of APROVADA
+        Autoriza um único feedback direto
+        da mesma dupla e modalidade.
+    end note

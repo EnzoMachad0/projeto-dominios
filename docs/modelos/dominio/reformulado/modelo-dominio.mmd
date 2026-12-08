@@ -1,0 +1,45 @@
+classDiagram
+    direction LR
+    Organizacao "1" *-- "1..*" Usuario : reúne
+    Organizacao "1" *-- "0..*" Cargo : define
+    Cargo "1" -- "0..*" Usuario : ocupado por
+    Usuario "0..1" -- "0..*" Usuario : gestor de
+    Usuario "1" -- "0..1" AutonomiaGestor : tem
+    Usuario "1" -- "0..*" SolicitacaoAprovacao : solicita
+    Cargo "1" -- "0..*" PerguntaPadrao : orienta
+
+    FeedbackDireto --|> Feedback
+    DevolutivaCiclo --|> Feedback
+    Usuario "1" -- "0..*" Feedback : recebe
+    Usuario "1" -- "0..*" FeedbackDireto : dá
+    Usuario "1" -- "0..*" Feedback : registra
+    SolicitacaoAprovacao "0..1" -- "0..1" FeedbackDireto : autoriza
+    FeedbackDireto "1" *-- "0..1" PreparacaoFormal : preparado por
+    FeedbackDireto "1" *-- "0..*" Agendamento : agenda
+    PreparacaoFormal "1" *-- "0..*" PerguntaDaConversa : usa
+    PerguntaPadrao "1" -- "0..*" PerguntaDaConversa : origina cópia
+    PreparacaoFormal "1" *-- "0..*" ContribuicaoParticipante : recebe
+    Feedback "1" *-- "0..*" Complemento : corrigido por
+    Feedback "1" -- "0..*" Evidencia : apoia
+
+    Feedback "1" -- "0..1" PlanoAcao : motiva
+    PlanoAcao "1" *-- "1..*" Acao : contém
+    Usuario "1" -- "0..*" Acao : executa
+    Usuario "1" -- "0..*" Acao : verifica
+    Acao "1" *-- "0..*" RegistroAcompanhamento : registra
+    RegistroAcompanhamento "1" -- "0..*" Evidencia : anexa
+
+    ModeloQuestionario "1" *-- "1..*" Competencia : organiza
+    Competencia "1" *-- "1..*" PerguntaModelo : agrupa
+    Usuario "1" -- "0..*" Ciclo360 : avaliado em
+    Usuario "1" -- "0..*" Ciclo360 : administra
+    Ciclo360 "1" *-- "1..*" PerguntaDoCiclo : fixa
+    PerguntaModelo "1" -- "0..*" PerguntaDoCiclo : origina cópia
+    Ciclo360 "1" *-- "2..*" ParticipanteCiclo : convida
+    Usuario "1" -- "0..*" ParticipanteCiclo : participa como
+    ParticipanteCiclo "1" -- "0..1" Resposta360 : envia
+    Resposta360 "1" *-- "1..*" ItemResposta : contém
+    PerguntaDoCiclo "1" -- "0..*" ItemResposta : respondida em
+    Ciclo360 "1" *-- "0..*" Sintese : resume em versões
+    Sintese "1" *-- "0..*" ResultadoAgregado : apresenta
+    Ciclo360 "1" -- "0..1" DevolutivaCiclo : conclui com
