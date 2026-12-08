@@ -2,7 +2,7 @@
 
 Autoria: Luiz Augusto Vaz. Versão 0.2 — 8 de dezembro de 2026. Situação: **proposta para validação com a equipe e o stakeholder**.
 
-Este documento mostra como a aplicação web de feedback se organiza em alto nível e liga cada parte aos requisitos que a motivam. A versão 0.2 segue os [requisitos reformulados](../../reformulacao/lista-geral-reformulada.md), a [especificação reformulada](../../reformulacao/especificacao-requisitos-reformulada.md) e o [processo de feedback da #61](../processo/definicao-processo-feedback.md). A versão 0.1 seguia os requisitos da primeira etapa e está no histórico do repositório.
+Este documento mostra como a aplicação web de feedback se organiza em alto nível e liga cada parte aos requisitos que a motivam. A versão 0.2 segue os [requisitos reformulados](../../requisitos/lista-geral.md), a [especificação reformulada](../../requisitos/especificacao-requisitos.md) e o [processo de feedback da #61](../processo/definicao-processo-feedback.md). A versão 0.1 seguia os requisitos da primeira etapa e está no histórico do repositório.
 
 Os requisitos não definem linguagem, framework nem hospedagem. Por isso, os diagramas mostram **responsabilidades e limites**, não produtos.
 

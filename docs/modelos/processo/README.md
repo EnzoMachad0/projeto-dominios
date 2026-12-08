@@ -1,57 +1,76 @@
-# Processo de negócio (BPMN)
+# Processo de feedback (BPMN)
 
-**Processo vigente.** A [definição da #61](definicao-processo-feedback.md) descreve os fluxos usados pela [visão](../../reformulacao/visao-reformulada.md) e pelos [requisitos vigentes](../../reformulacao/lista-geral-reformulada.md). Os diagramas BPMN do processo reformulado estão em [reformulado/](reformulado/README.md). Os diagramas e as tabelas abaixo registram a primeira etapa.
+O processo de feedback está definido em [definicao-processo-feedback.md](definicao-processo-feedback.md), com o resumo dos conceitos em [conceitos-feedback.md](conceitos-feedback.md). Este documento apresenta os modelos BPMN desse processo e liga cada etapa aos requisitos.
 
-Atende ao item "Entendimento do processo de negócio de avaliação (principais dores) — na notação de BPMN" do enunciado e à issue #10. Autoria: Luiz Augusto Vaz. Situação: **proposta para validação com o stakeholder (#25)**.
+Os modelos mostram o processo como será com o sistema. Eles são derivados da [definição do processo de feedback (#61)](definicao-processo-feedback.md) e dos requisitos reformulados ([lista geral](../../requisitos/lista-geral.md) e [especificação](../../requisitos/especificacao-requisitos.md)). Situação: **proposta para validação com o stakeholder**.
 
-Os diagramas seguem a notação BPMN 2.0 (OMG). Os arquivos `.bpmn` abrem e podem ser editados em [bpmn.io](https://demo.bpmn.io) ou no Camunda Modeler; os `.svg` são a visualização dos mesmos modelos.
+Os diagramas seguem a notação BPMN 2.0. Os arquivos `.bpmn` abrem em [bpmn.io](https://demo.bpmn.io) ou no Camunda Modeler. Os `.svg` e `.png` mostram os mesmos modelos.
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| [processo-atual.bpmn](processo-atual.bpmn) · [svg](processo-atual.svg) | Como a avaliação acontece sem o sistema (como é), com as dores marcadas |
-| [processo-proposto.bpmn](processo-proposto.bpmn) · [svg](processo-proposto.svg) | Como a avaliação acontece com o sistema (como será), com os casos de uso e requisitos de cada etapa |
+| Diagrama | Processo #61 | Arquivos |
+| --- | --- | --- |
+| Feedback direto informal | Seção 4 | [bpmn](feedback-direto-informal.bpmn) · [svg](feedback-direto-informal.svg) · [png](feedback-direto-informal.png) |
+| Feedback direto formal | Seção 5 | [bpmn](feedback-direto-formal.bpmn) · [svg](feedback-direto-formal.svg) · [png](feedback-direto-formal.png) |
+| Feedback 360° | Seção 6 | [bpmn](feedback-360.bpmn) · [svg](feedback-360.svg) · [png](feedback-360.png) |
+| Registro e acompanhamento do plano de ação | Seção 7 | [bpmn](plano-de-acao.bpmn) · [svg](plano-de-acao.svg) · [png](plano-de-acao.png) |
 
-## Limites deste modelo
+**Convenções.** As tarefas manuais (ícone de mão) são conversas entre as pessoas, fora do sistema. As tarefas de usuário são feitas na aplicação. As tarefas de serviço são executadas pelo sistema. A atividade de chamada "Acompanhar plano de ação" (borda grossa e marcador +) remete ao diagrama do plano de ação.
 
-As entrevistas foram orais, sem gravação, e estão registradas como resumo anotado das respostas; a síntese descreve o processo desejado, não o processo atual de uma organização específica. Por isso, o processo atual foi modelado em nível geral, a partir do problema registrado no [documento de visão](../../visao.md) (seção 2.1) e dos problemas organizacionais levantados na [análise do Culture Amp](../../levantamento/sistemas-analogos/culture-amp/analise.md) (seção 2.3). Cada etapa e cada dor deve ser confirmada ou corrigida na validação com o stakeholder; nada aqui é relato de uma situação real observada.
+## Feedback direto informal
 
-## Processo atual (como é)
+![Feedback direto informal](feedback-direto-informal.svg)
 
-![Processo atual](processo-atual.svg)
+| Etapa | Responsável | Requisitos |
+| --- | --- | --- |
+| Conversar perto da ocorrência | Participantes | P §4 |
+| Registrar em nome dos envolvidos (entre colegas ou ascendente) | Responsável pela organização | RF-FB02 · RN-FB19 |
+| Verificar autonomia, solicitar e decidir a aprovação | Gestor e responsável | RF-FB17 · RN-FB19 |
+| Registrar o feedback dado ao liderado imediato | Gestor autorizado | RF-FB02 · RN-FB18, RN-FB19 |
+| Gravar o registro e disponibilizá-lo aos participantes | Sistema | RN-FB01, RN-FB02, RN-FB10 |
+| Vincular o plano quando houver ação posterior | Responsável ou gestor autorizado | RF-FB02 · RN-FB03 |
 
-| Dor | Descrição | Onde aparece | Fonte |
-| --- | --- | --- | --- |
-| D1 | Critérios de avaliação não padronizados; cada gestor avalia do seu jeito | Distribuir planilha; avaliar com critérios próprios | Visão, 2.1; SA, 2.3 ("avaliações subjetivas") |
-| D2 | Feedback restrito aos ciclos formais, sem registro contínuo entre eles | Conversa de resultado | SA, 2.3 ("falta de comunicação") e 3.3 |
-| D3 | Histórico perdido ou disperso; resultados difíceis de comparar entre ciclos | Guardar planilhas | Visão, 2.1; SA, 2.3 ("falta de histórico") |
-| D4 | Ações de melhoria combinadas sem registro nem acompanhamento | Combinar ações verbalmente | Visão, 3.3; SA, 2.3 ("ausência de acompanhamento") |
-| D5 | Dados pessoais guardados sem controle de acesso | Guardar planilhas | Visão, 2.1 ("risco de exposição indevida") |
-| D6 | Visão limitada do desempenho: só o gestor avalia | Avaliar com critérios próprios | SA, 2.3 ("visão limitada do desempenho") |
+## Feedback direto formal
 
-## Processo proposto (como será)
+![Feedback direto formal](feedback-direto-formal.svg)
 
-![Processo proposto](processo-proposto.svg)
+| Etapa | Responsável | Requisitos |
+| --- | --- | --- |
+| Verificar autonomia, solicitar e decidir a aprovação | Gestor e responsável | RF-FB17 · RN-FB19 |
+| Agendar a conversa e definir objetivo, período e critérios | Responsável ou gestor autorizado | RF-FB03, RF-FB16 · RN-FB20 |
+| Sugerir as perguntas padrão do cargo | Sistema | RF-FB12 · RN-FB12 |
+| Acrescentar fatos, evidências e autoavaliação | Participantes | RF-FB03 |
+| Conversar e decidir o que manter ou mudar | Participantes | P §5 |
+| Registrar o feedback e ao menos uma ação | Responsável ou gestor autorizado | RF-FB04 · RN-FB03 |
 
-| Etapa | Responsável | Caso de uso e requisitos | Dor tratada |
-| --- | --- | --- | --- |
-| Configurar coleta: modalidade, questionário e participantes | RH ou gestor | CU-01, CU-09; RF08, RF17, RN14 | D1, D6 |
-| Publicar questionário e gerar avaliações | Sistema | RF09, RF10, RF17; RN05 | D1 |
-| Responder e enviar avaliações, inclusive autoavaliação | Avaliadores | CU-02; RF11, RF12, RF22 | D6 |
-| Acompanhar e encerrar a coleta | RH ou gestor | CU-03; RF13 | — |
-| Liberar resultados e calcular indicadores | Sistema (no diagrama); gestor ou RH liberam os resultados (RN09) | CU-04; RF15; RN09, RN10, RN15 | D3 |
-| Consultar resultados e histórico | Colaborador avaliado | CU-04; RF14, RF15 | D3 |
-| Criar plano de ação com o colaborador | RH ou gestor | CU-11; RF18; RN13 | D4 |
-| Executar ações e registrar progresso | Colaborador avaliado | CU-11; RF18 | D4 |
-| Registrar verificações e novo feedback | RH ou gestor | CU-11; RN13 | D4 |
-| Registrar feedback informal com fato e impacto | Qualquer participante | CU-10; RF19 a RF21; RN16 | D2 |
+## Feedback 360°
 
-Na validação dos requisitos (E01, E02), a liberação dos resultados passou a ser feita pelo gestor ou pelo RH (RN09). O diagrama ainda mostra essa etapa na raia do sistema e deve ser ajustado na validação do BPMN (#10).
+![Feedback 360°](feedback-360.svg)
 
-O controle de acesso por perfil e escopo (RF01, RN14, RNF01, RNF07) e a auditoria (RF16) atravessam todas as etapas e tratam a dor D5.
+| Etapa | Responsável | Requisitos |
+| --- | --- | --- |
+| Preparar o ciclo e o questionário | Responsável que administra o ciclo | RF-FB05, RF-FB13, RF-FB14 · RN-FB13, RN-FB14 |
+| Indicar observadores e confirmar participantes | Pessoa avaliada e responsável | RF-FB05 · RN-FB04 |
+| Abrir a coleta e fixar as regras | Sistema | RF-FB06 · RN-FB05 |
+| Responder e acompanhar pendências | Participantes e responsável | RF-FB06 · RN-FB05, RN-FB14 |
+| Encerrar a coleta e gerar a síntese | Sistema | RF-FB07, RF-FB15 · RN-FB06, RN-FB07, RN-FB15 a RN-FB17 |
+| Revisar e compartilhar a síntese, ou bloquear o compartilhamento | Responsável e sistema | RF-FB07 · RN-FB08 · RNF-FB09 |
+| Consultar a síntese e conversar sobre prioridades | Pessoa avaliada | P §6 |
+| Registrar a devolutiva e vincular o plano | Responsável | RF-FB08 · RN-FB03 |
+
+## Plano de ação
+
+![Plano de ação](plano-de-acao.svg)
+
+| Etapa | Responsável | Requisitos |
+| --- | --- | --- |
+| Registrar as ações do plano | Quem registrou o feedback | RF-FB10 |
+| Mostrar pendências e vencimentos | Sistema | RF-FB11 |
+| Executar e registrar progresso e evidências | Executor | RF-FB11 · RN-FB09 |
+| Verificar e concluir, ajustar ou encerrar com motivo | Verificador | RF-FB11 · RN-FB11 |
+
+O controle de acesso por organização, perfil, vínculo de gestão e participação (RN-FB01, RN-FB09, RNF-FB06) se aplica a todas as etapas.
 
 ## Pontos para a validação
 
-- O processo atual descrito corresponde ao que acontece na organização? Quais etapas faltam?
-- As dores D1 a D6 são as principais? Há outras?
-- Quem abre o ciclo de avaliação: só o RH, ou também o gestor?
-- Quando há plano de ação, quem registra as verificações e com que frequência?
+- O gestor também precisa de autonomia ou aprovação para registrar um feedback informal dado ao liderado?
+- O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início?
+- No 360°, a conversa de devolutiva deve ter uma etapa própria do condutor, além do registro?

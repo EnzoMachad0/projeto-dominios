@@ -21,10 +21,10 @@ Projeto acadêmico desenvolvido para a disciplina de Domínios de Software, com 
 
 | Documento | Conteúdo |
 | --- | --- |
-| [Visão](docs/reformulacao/visao-reformulada.md) | Problema, escopo e perfis da aplicação web. |
+| [Visão](docs/visao.md) | Problema, escopo e perfis da aplicação web. |
 | [Processo de feedback](docs/modelos/processo/definicao-processo-feedback.md) e [glossário](docs/modelos/processo/conceitos-feedback.md) | Conceitos e fluxos aprovados na #61. |
-| [Lista geral](docs/reformulacao/lista-geral-reformulada.md) | Requisitos funcionais, não funcionais e regras de negócio. |
-| [Especificação](docs/reformulacao/especificacao-requisitos-reformulada.md) e [suplementar](docs/reformulacao/especificacao-suplementar-reformulada.md) | Fluxos do sistema, critérios de aceitação e verificação de qualidade. |
+| [Lista geral](docs/requisitos/lista-geral.md) | Requisitos funcionais, não funcionais e regras de negócio. |
+| [Especificação](docs/requisitos/especificacao-requisitos.md) e [suplementar](docs/requisitos/especificacao-suplementar.md) | Fluxos do sistema, critérios de aceitação e verificação de qualidade. |
 
 O levantamento da #58 reúne [entrevistas](docs/levantamento/entrevista-feedback/sintese.md), [questionário](docs/levantamento/questionario-feedback/sintese.md), [literatura](docs/levantamento/pesquisa-literatura/sintese.md) e a [análise do Spidergap](docs/levantamento/sistemas-analogos/spidergap/analise.md).
 
