@@ -1,55 +1,75 @@
 # Processo de feedback nas empresas
 
-## O que é feedback
+## 1. O que é feedback
 
-Feedback é a devolutiva que uma pessoa recebe sobre seu trabalho para entender o efeito de uma ação, de um comportamento ou de um resultado e decidir o que manter ou mudar. A conversa parte de situações observáveis, relaciona a atuação ao que era esperado e dá espaço para a pessoa explicar seu contexto. Quando a devolutiva leva a um compromisso, a verificação posterior permite observar o que a pessoa conseguiu aplicar e que efeito isso teve no trabalho. [Entrevista com a professora](../../levantamento/entrevista-feedback/E01/respostas.md#conceito-e-modalidades) · [Síntese da literatura](../../levantamento/pesquisa-literatura/sintese.md)
+**Feedback** é uma devolutiva sobre fatos observáveis do trabalho. Relaciona a atuação de uma pessoa ao que se esperava dela, explica o impacto e orienta o que manter ou mudar.
 
-| Forma | Quando ocorre | Quem participa |
-| --- | --- | --- |
-| **Direto informal** | Surge a partir de um fato do dia a dia, como uma entrega bem feita ou um comportamento que pede atenção imediata. | Quem observou a situação conversa com quem atuou nela. A iniciativa também pode partir de quem quer ouvir uma devolutiva sobre seu trabalho. |
-| **Direto formal** | Ocorre em uma conversa planejada para discutir um período, uma responsabilidade ou um objetivo de desenvolvimento. | Gestor e liderado são uma dupla comum. Qualquer um pode propor a conversa, apresentar observações e receber uma devolutiva. |
-| **360°** | Ocorre em um ciclo planejado para compreender como diferentes pessoas percebem a atuação de alguém no trabalho. | Participam a pessoa avaliada, observadores de diferentes relações de trabalho e quem coordena a coleta e conduz a devolutiva. |
+## 2. Modalidades de feedback
 
-O feedback direto pode ocorrer entre colegas e nos dois sentidos da hierarquia. Uma pessoa pode, por exemplo, conversar com seu gestor sobre o impacto de uma decisão na equipe. O 360° reúne essa perspectiva ascendente com outras perspectivas pertinentes. A autoavaliação ajuda a pessoa a examinar a própria atuação e pode servir de ponto de partida tanto para uma conversa formal quanto para a comparação de perspectivas no 360°. [Questionário, P07–P09](../../levantamento/questionario-feedback/respostas.md#respostas-às-perguntas-fechadas) · [Entrevista com a gestora, E64-P08](../../levantamento/entrevista-feedback/E02/respostas.md#e64-p08--feedback-da-equipe-para-a-liderança) · [Literatura sobre o 360°](../../levantamento/pesquisa-literatura/artigos/05-bracken-rose-church-2016.md)
+- **Feedback direto** é uma conversa entre duas pessoas. Pode ocorrer entre colegas ou entre gestor e liderado, nos dois sentidos. É **informal** quando responde a uma situação pontual e **formal** quando é planejado com objetivo, período e critérios definidos. Assuntos de desempenho individual são tratados em particular.
+- **Feedback 360°** é um ciclo de coleta e devolutiva que reúne diferentes perspectivas sobre o trabalho da pessoa avaliada, como as do gestor, dos pares e dos liderados.
 
-## Como acontece a devolutiva direta
+[Entrevistas](../../levantamento/entrevista-feedback/sintese.md) · [Síntese da literatura](../../levantamento/pesquisa-literatura/sintese.md)
 
-### Informal
+## 3. Estrutura do feedback
 
-1. **Partir do fato.** Quem oferece a devolutiva descreve o que observou e seu impacto. Quem pede feedback indica a situação e procura alguém que teve condições de observá-la.
-2. **Conversar próximo à ocorrência.** Em um retorno positivo, explicitar o que funcionou, a quem beneficiou e o que vale repetir. Em um retorno construtivo, apresentar o fato, a expectativa e o impacto, ouvir a perspectiva da pessoa e discutir o que ela pode ajustar em uma próxima oportunidade.
-3. **Combinar o próximo passo, quando necessário.** Um reconhecimento pontual pode se completar na própria conversa. Se houver uma mudança ou prática a retomar depois, as pessoas registram o combinado.
+1. **Data.** Indicar quando o feedback foi dado.
+2. **Origem.** Identificar quem deu o feedback direto. No 360°, indicar de quais grupos vieram as observações conforme as regras de confidencialidade.
+3. **Destinatário.** Identificar a pessoa cujo trabalho é objeto da devolutiva.
+4. **Fato e contexto.** Descrever o comportamento, a entrega ou o resultado observado e em que situação ou período ocorreu.
+5. **Impacto.** Explicar o efeito da atuação no trabalho, na equipe ou no resultado.
+6. **Mensagem.** Explicitar o que vale manter ou mudar e a expectativa correspondente. No registro, indicar se a mensagem inclui pontos positivos, construtivos ou ambos.
 
-No direto, quem recebe sabe com quem está conversando. As duas pessoas tratam em particular um retorno que envolva desempenho individual ou assunto sensível. [Entrevista com a gestora, E64-P02](../../levantamento/entrevista-feedback/E02/respostas.md#e64-p02--feedback-formal-e-informal) · [Estrutura da devolutiva na entrevista com a professora](../../levantamento/entrevista-feedback/E01/respostas.md#estrutura-da-devolutiva) · [Literatura sobre feedback de desempenho](../../levantamento/pesquisa-literatura/artigos/03-aguinis-gottfredson-joo-2012.md)
+Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modalidade. [Registro e estrutura da devolutiva na entrevista com a professora](../../levantamento/entrevista-feedback/E01/respostas.md#registro-do-feedback)
 
-### Formal
+### 3.1 Ponto positivo
 
-1. **Preparar a conversa.** Definir o objetivo, o período e as expectativas de trabalho que orientam a análise. Reunir fatos, entregas, resultados e combinados anteriores pertinentes. A pessoa que recebe a devolutiva pode trazer informações de que a outra parte dispõe apenas parcialmente. Critérios comuns ajudam a discutir trabalhos comparáveis e podem ser complementados por questões ligadas às responsabilidades ou aos objetivos profissionais da pessoa.
-2. **Discutir a atuação.** As duas pessoas examinam o que aconteceu, o impacto gerado e o que os fatos mostram diante das expectativas. Quem recebe pode explicar seu contexto, esclarecer divergências e refletir sobre o que pretende manter ou mudar. A preparação pode incluir sugestões. Os compromissos são definidos em conjunto a partir da conversa.
-3. **Registrar o essencial.** A dupla registra o que tratou, as evidências relevantes e os encaminhamentos que acordou. Quando há um compromisso posterior, define como e quando vai retomá-lo. O trimestre mencionado no levantamento descreve a rotina da gestora entrevistada. Em cada empresa, a cadência depende do trabalho observado e das oportunidades de acompanhar a evolução.
+1. **Reconhecer o fato.** Dizer o que a pessoa fez bem e em que situação.
+2. **Explicar o benefício.** Mostrar como a atuação ajudou o trabalho, a equipe ou a organização.
+3. **Indicar o que repetir.** Nomear a prática útil e em quais situações vale mantê-la.
 
-Uma conversa pode reconhecer entregas bem-sucedidas e tratar de pontos a desenvolver. É possível concluir a devolutiva após esclarecer esses pontos e os próximos passos, mesmo quando a verificação de um combinado só puder ocorrer mais tarde. [Questionário, P01–P06 e P11–P13](../../levantamento/questionario-feedback/respostas.md) · [Entrevista com a gestora, E64-P02 a E64-P07](../../levantamento/entrevista-feedback/E02/respostas.md) · [Planejamento e verificação na entrevista com a professora](../../levantamento/entrevista-feedback/E01/respostas.md#planejamento-e-verificação) · [Literatura sobre objetivo, progresso e próximo passo](../../levantamento/pesquisa-literatura/artigos/01-hattie-timperley-2007.md#processo-do-feedback)
+### 3.2 Ponto construtivo
 
-## Como acontece o feedback 360°
+1. **Descrever o fato.** Dizer o que ocorreu e reconhecer o que funcionou, quando pertinente.
+2. **Explicar a diferença e o impacto.** Comparar o fato com a expectativa e mostrar o efeito dessa diferença.
+3. **Ouvir e refletir.** Entender o contexto da pessoa e discutir o que pode mudar na próxima oportunidade.
+4. **Definir o próximo passo.** Acordar uma ação e incluí-la em um plano quando exigir execução ou verificação posterior.
 
-1. **Definir o propósito e as perspectivas.** A empresa indica quem coordena o ciclo e quem conduz a conversa de devolutiva. O gestor pode assumir essa responsabilidade, com apoio do RH ou de outro facilitador, conforme a organização. Quem coordena define o foco de desenvolvimento, os comportamentos observáveis e o período. Seleciona pessoas que tiveram oportunidade de observar o trabalho, como gestor, pares e liderados. A pessoa avaliada pode sugerir observadores e contribuir com sua autoavaliação. Quando houver indicação de nomes, quem coordena confere se a lista cobre as perspectivas necessárias antes de convidar as pessoas.
-2. **Combinar as regras antes de ouvir as pessoas.** Quem coordena explica o propósito, a data para contribuir, quem terá acesso às contribuições individuais e quem receberá a síntese. A identificação da autoavaliação ou da perspectiva do gestor, quando adotada, é comunicada desde o início. A forma de tratar as demais autorias considera a possibilidade de reconhecer alguém em um grupo pequeno ou por meio de um exemplo muito específico.
-3. **Ouvir e reunir as perspectivas.** Cada observador contribui com base no que pôde acompanhar. Critérios comuns permitem comparar pontos semelhantes. A coordenação acompanha as contribuições pendentes e encerra a coleta no prazo acordado ou quando todos tiverem contribuído. Em seguida, reúne as observações e identifica convergências, divergências e pontos com pouca evidência. A síntese mantém distintas as perspectivas relevantes. Diferenças entre grupos podem refletir situações de trabalho diferentes e merecem ser discutidas.
-4. **Preparar e conduzir a devolutiva.** Quem foi designado para conduzi-la verifica se a síntese tem base suficiente e está de acordo com a confidencialidade combinada. Se uma perspectiva tiver pouca evidência ou puder expor uma autoria protegida, a pessoa responsável pode buscar mais observações ou omitir o detalhe que identifique a fonte. Se as contribuições forem insuficientes para comparar perspectivas, comunica a limitação à pessoa avaliada. Na conversa, os dois interpretam os resultados, identificam o que vale manter ou desenvolver e definem os próximos passos.
-5. **Retomar os encaminhamentos.** A pessoa avaliada aplica o que foi combinado com o apoio de quem pode criar oportunidades de prática ou remover obstáculos. Ela e a pessoa responsável pela verificação voltam a conversar sobre o trabalho posterior, na data acordada.
+[Entrevista com a gestora, conversa formal](../../levantamento/entrevista-feedback/E02/respostas.md#e64-p04--processo-atual-de-feedback-formal) · [Literatura sobre feedback de desempenho](../../levantamento/pesquisa-literatura/artigos/03-aguinis-gottfredson-joo-2012.md)
 
-O papel do gestor na abertura e a participação da equipe aparecem na entrevista com a professora. A seleção por oportunidade de observação, a comparação de perspectivas e o apoio à mudança se apoiam na literatura. A resposta da gestora ao questionário sobre anonimato expressa a perspectiva dela. O levantamento não ouviu as pessoas que dariam feedback à sua liderança. A análise do Spidergap ajuda a distinguir a seleção de avaliadores, o encerramento da coleta e a preparação da devolutiva. Também mostra como um exemplo ou um grupo pequeno pode revelar a autoria. [Entrevista com a professora](../../levantamento/entrevista-feedback/E01/respostas.md#conceito-e-modalidades) · [Questionário, P09](../../levantamento/questionario-feedback/respostas.md#respostas-às-perguntas-fechadas) · [Literatura sobre 360° e confidencialidade](../../levantamento/pesquisa-literatura/artigos/05-bracken-rose-church-2016.md#processo-do-feedback) · [Coleta e fechamento no Spidergap](../../levantamento/sistemas-analogos/spidergap/analise.md#4-coleta-acompanhamento-e-fechamento) · [Confidencialidade no Spidergap](../../levantamento/sistemas-analogos/spidergap/analise.md#6-confidencialidade-segurança-e-limites)
+## 4. Processo do feedback direto informal
 
-## Registro e acompanhamento
+1. **Identificar o fato.** Quem observou uma situação oferece a devolutiva. Quem quer recebê-la pode procurar alguém que tenha observado seu trabalho.
+2. **Conversar perto da ocorrência.** Relatar o fato e o impacto, ouvir a outra pessoa e indicar o que manter ou ajustar.
+3. **Registrar e decidir se há retomada.** Priorizar um registro breve da devolutiva, mesmo quando a conversa for suficiente. Se houver uma ação posterior, definir o que será feito e como e quando o resultado será verificado.
 
-| O que acompanhar | Como fazer |
-| --- | --- |
-| **Devolutiva** | Registrar a data, o contexto, os fatos, os impactos e os pontos tratados quando precisarem ser retomados. Identificar as pessoas envolvidas conforme a modalidade e a confidencialidade combinada. O histórico ajuda a recuperar o que aconteceu e a preparar a próxima conversa. |
-| **Combinado** | Registrar toda ação acordada que dependa de execução ou verificação posterior. Indicar o resultado esperado, a ação, quem a executa, quem acompanha, o prazo e uma evidência observável. A pessoa que deu o feedback também pode assumir uma ação, como oferecer orientação ou criar uma oportunidade de prática. |
-| **Verificação** | Na data combinada, examinar uma atuação posterior comparável. Registrar se a evidência indica que a prática foi mantida ou que o resultado esperado foi atingido. Se faltar evidência ou o resultado ainda não aparecer, discutir o que dificultou a ação e decidir se ela precisa ser ajustada, retomada em outra data ou encerrada com o motivo correspondente. |
+[Entrevista com a gestora, feedback formal e informal](../../levantamento/entrevista-feedback/E02/respostas.md#e64-p02--feedback-formal-e-informal)
 
-O fim da conversa e a conclusão de um combinado podem ocorrer em datas diferentes. O prazo marca a retomada. A evidência do trabalho posterior permite verificar o resultado. [Registro e verificação na entrevista com a professora](../../levantamento/entrevista-feedback/E01/respostas.md#registro-do-feedback) · [Questionário, P04–P06 e P13](../../levantamento/questionario-feedback/respostas.md) · [Literatura sobre uso do feedback e observação dos efeitos](../../levantamento/pesquisa-literatura/artigos/04-boud-molloy-2013.md#processo-do-feedback) · [Literatura sobre participação de quem recebe](../../levantamento/pesquisa-literatura/artigos/06-carless-boud-2018.md#processo-do-feedback)
+## 5. Processo do feedback direto formal
 
-## Base do levantamento
+1. **Preparar.** Gestor ou liderado pode propor a conversa. A dupla define objetivo, período e critérios (comportamentos ou resultados esperados). Aos critérios comuns, acrescenta perguntas ligadas às responsabilidades e aos objetivos profissionais da pessoa. Consulta o histórico e reúne evidências do período, como entregas e resultados. Quem recebe pode trazer uma autoavaliação sobre a própria atuação.
+2. **Conversar.** A dupla compara a atuação com os critérios, ouve as duas perspectivas e decide o que manter, desenvolver ou mudar.
+3. **Registrar e firmar o plano de ação.** Registrar a devolutiva e acordar pelo menos uma ação, mesmo quando o objetivo for manter uma prática. Definir responsáveis, prazo, evidência e data de verificação conforme a seção 7.
+4. **Acompanhar.** Na data acordada, a dupla examina evidências do trabalho posterior. Conclui as ações verificadas ou ajusta o plano e marca nova verificação.
 
-O questionário e a entrevista com a gerente de operações descrevem uma mesma experiência organizacional. A entrevista com a professora acrescenta critérios para estruturar a devolutiva e o acompanhamento. Os seis artigos fundamentam a discussão sobre evidências, participação, múltiplas perspectivas e uso do feedback. A análise do Spidergap, sistema análogo do levantamento, complementa a descrição do ciclo 360°, da seleção de avaliadores ao uso da devolutiva no desenvolvimento. As etapas acima organizam essas contribuições em uma descrição geral da prática nas empresas. [Questionário](../../levantamento/questionario-feedback/sintese.md) · [Entrevistas](../../levantamento/entrevista-feedback/sintese.md) · [Pesquisa bibliográfica](../../levantamento/pesquisa-literatura/README.md) · [Análise do Spidergap](../../levantamento/sistemas-analogos/spidergap/analise.md)
+[Questionário, preparação e acompanhamento](../../levantamento/questionario-feedback/sintese.md) · [Entrevista com a professora, planejamento e verificação](../../levantamento/entrevista-feedback/E01/respostas.md#planejamento-e-verificação)
+
+## 6. Processo do feedback 360°
+
+1. **Definir o ciclo.** A organização indica quem coordena a coleta e quem conduz a devolutiva. O gestor pode assumir essas funções com apoio do RH ou de um facilitador. A coordenação define o objetivo, os comportamentos a observar, o período e o prazo.
+2. **Selecionar e orientar quem contribui.** Convidar pessoas que tenham observado a atuação sob diferentes perspectivas. A pessoa avaliada pode indicar nomes e fazer uma autoavaliação. Antes da coleta, informar quem pode consultar contribuições individuais, quem recebe a síntese e quais autorias serão apresentadas ou protegidas.
+3. **Coletar e encerrar.** Cada pessoa avalia os comportamentos com critérios e escala comuns e pode acrescentar exemplos para contextualizar a avaliação. Quando faltar base para avaliar um comportamento, registra que teve pouca ou nenhuma oportunidade de observá-lo e deixa o item sem nota. A coordenação acompanha pendências e encerra a coleta no prazo ou quando todas as contribuições chegarem.
+4. **Revisar e compartilhar a síntese.** Quem conduz a devolutiva compara as perspectivas e indica quais comparações ficaram sem evidência suficiente. Antes de compartilhar com a pessoa avaliada, verifica se o tamanho de um grupo ou o teor de um comentário permite identificar uma autoria protegida. Conforme o risco, agrupa respostas de perspectivas comparáveis ou omite o grupo ou comentário.
+5. **Conversar e escolher prioridades.** Discutir os pontos fortes, as diferenças de percepção e o que manter ou desenvolver. Quando houver ações a executar, firmar o plano e verificar seu efeito no trabalho conforme a seção 7.
+
+[Literatura sobre feedback 360°](../../levantamento/pesquisa-literatura/artigos/05-bracken-rose-church-2016.md) · [Análise do Spidergap](../../levantamento/sistemas-analogos/spidergap/analise.md)
+
+## 7. Processo de registro e acompanhamento
+
+1. **Registrar a devolutiva.** Usar os elementos da seção 3 e guardar as evidências relevantes. O histórico reúne devolutivas e ações para preparar novas conversas e acompanhar a evolução. Preservar o registro original e acrescentar correções ou complementos com data e autoria. A consulta respeita a confidencialidade acordada.
+2. **Definir o plano de ação.** Para cada ação, registrar o que será feito, o resultado esperado, quem executa, quem verifica, o prazo de execução, a data de verificação e a evidência esperada.
+3. **Verificar o resultado.** Na data acordada, comparar a evidência do trabalho posterior com o resultado esperado. Registrar a conclusão quando o resultado for verificado. Se faltar evidência ou resultado, verificar se a pessoa teve oportunidade e apoio para executar a ação. Ajustar a ação, o apoio ou o prazo e marcar outra verificação. Se a ação perder a pertinência, registrar o motivo do encerramento.
+
+[Questionário, critérios e evolução](../../levantamento/questionario-feedback/respostas.md) · [Literatura sobre uso do feedback e verificação dos efeitos](../../levantamento/pesquisa-literatura/artigos/04-boud-molloy-2013.md#processo-do-feedback)
+
+[Resumo dos conceitos](conceitos-feedback.md)
