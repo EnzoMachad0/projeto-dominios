@@ -17,7 +17,7 @@ Objetivo do usuário: o condutor prepara uma conversa formal e, depois dela, reg
 
 ## Ator principal
 
-**Condutor**: o responsável pela organização ou um gestor autorizado (RN19).
+**Condutor**: quem dá o feedback. É o gestor imediato de quem recebe ou o responsável pela organização (RN19).
 
 ## Atores de suporte
 
@@ -35,7 +35,7 @@ Objetivo do usuário: o condutor prepara uma conversa formal e, depois dela, reg
 ## Pré-condições
 
 1. O condutor está autenticado (CU-13).
-2. Se o condutor for gestor, quem recebe é seu liderado imediato, e o gestor tem autonomia ou uma autorização aprovada para um feedback formal a essa pessoa (CU-03).
+2. Quem recebe é liderado direto do condutor ou, se o condutor é responsável, uma pessoa da sua organização.
 
 ## Garantias de sucesso (pós-condições)
 
@@ -43,7 +43,6 @@ Objetivo do usuário: o condutor prepara uma conversa formal e, depois dela, reg
 2. As perguntas padrão sugeridas foram copiadas para a preparação. Mudanças posteriores no catálogo não as alteram (RN12).
 3. Existe um plano vinculado com **ao menos uma ação**, inclusive quando o objetivo é manter uma prática (RN03).
 4. As ações aparecem nas pendências do executor e do verificador (RF11).
-5. Se o registro usou uma autorização aprovada, a solicitação passa a **UTILIZADA**.
 
 ## Garantias mínimas
 
@@ -51,14 +50,14 @@ O sistema não finaliza o registro formal sem plano. Contribuições dos partici
 
 ## Gatilho
 
-Gestor ou liderado propõe uma conversa formal, por exemplo a conversa trimestral relatada na [entrevista com a gestora](../levantamento/entrevistas/sintese.md).
+O gestor propõe uma conversa formal a um liderado direto, ou o responsável a propõe a uma pessoa da organização, por exemplo a conversa trimestral relatada na [entrevista com a gestora](../levantamento/entrevistas/sintese.md).
 
 ## Fluxo principal de sucesso
 
 **Preparação**
 
-1. O condutor solicita iniciar a preparação de um feedback formal e indica quem dá e quem recebe.
-2. O sistema verifica a permissão do condutor para essa dupla (RN19).
+1. O condutor solicita iniciar a preparação de um feedback formal e indica quem recebe. O sistema registra o condutor como quem dá o feedback (RN19.5).
+2. O sistema confirma que o condutor é o gestor imediato de quem recebe ou o responsável (RF03.3).
 3. O condutor informa o objetivo, o período observado e os critérios (comportamentos ou resultados esperados).
 4. O sistema sugere as perguntas padrão vinculadas ao cargo de quem recebe (RF12, RN12).
 5. O condutor mantém, exclui ou reordena as sugestões e acrescenta perguntas específicas para a conversa.
@@ -82,8 +81,7 @@ Gestor ou liderado propõe uma conversa formal, por exemplo a conversa trimestra
 
 ## Extensões (fluxos alternativos)
 
-- **2a. O gestor não tem autonomia nem autorização aprovada para essa dupla.** O sistema oferece abrir a solicitação (CU-03) e não cria a preparação.
-- **2b. A autorização foi dada para outro destinatário ou para a modalidade informal.** O sistema exige nova aprovação (RN19).
+- **2a. Quem recebe não é liderado direto do condutor, que não é responsável.** O sistema recusa e explica que o feedback direto só vai de cima para baixo na hierarquia (RF03.3, RN19.3).
 - **4a. O cargo de quem recebe não tem perguntas padrão ativas.** O sistema informa isso, e o condutor monta o roteiro só com perguntas específicas.
 - **6a. A conversa é reagendada ou cancelada.** Tratado no CU-11. Se for cancelada, a preparação fica em situação **CANCELADO**, com autoria e data, e as contribuições são preservadas (RN20).
 - **8a. Um participante tenta editar a contribuição de outra pessoa.** O sistema recusa. Cada contribuição pertence ao seu autor.
@@ -106,7 +104,7 @@ Periódica por liderado. A gestora entrevistada relata conversas trimestrais.
 
 ## Questões em aberto
 
-- O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início do BPMN? Pelos requisitos, sim, pois a RN19 só exige aprovação do gestor. Ponto PV-02 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
+- O modelo de permissões pela hierarquia aguarda validação no ponto PV-12 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
 
 ## Rastreabilidade
 

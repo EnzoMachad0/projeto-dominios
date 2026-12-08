@@ -145,15 +145,15 @@ Os identificadores usam o sufixo **DOC** para indicar origem documental e evitar
 
 | ID | Requisito candidato | Origem | Natureza | Requisito |
 | --- | --- | --- | --- | --- |
-| RF-DOC-01 | O sistema deve apresentar, antes do primeiro uso e sempre disponível depois, aviso com finalidades, forma e duração do tratamento, controlador e contato, compartilhamentos e direitos do titular. | F01, arts. 6º, VI, e 9º | Legal | Não incorporado (PV-08) |
+| RF-DOC-01 | O sistema deve apresentar, antes do primeiro uso e sempre disponível depois, aviso com finalidades, forma e duração do tratamento, controlador e contato, compartilhamentos e direitos do titular. | F01, arts. 6º, VI, e 9º | Legal | Incorporado (RF19.1, RF19.2) |
 | RF-DOC-02 | O sistema deve exibir o contato do encarregado ou o canal de comunicação com o titular em local de destaque e de fácil acesso. | F01, art. 41, §1º; F05, art. 9º; F03, art. 11, §1º | Legal | Não incorporado (PV-08) |
-| RF-DOC-03 | O titular deve poder consultar, em formato simplificado e de imediato, os dados pessoais que o sistema mantém sobre ele, respeitadas as regras de confidencialidade do avaliador. | F01, arts. 18, I e II, e 19, I | Legal | Parcial: RF09 (consulta do próprio histórico) |
+| RF-DOC-03 | O titular deve poder consultar, em formato simplificado e de imediato, os dados pessoais que o sistema mantém sobre ele, respeitadas as regras de confidencialidade do avaliador. | F01, arts. 18, I e II, e 19, I | Legal | Incorporado (RF19.3 · RN21.1) |
 | RF-DOC-04 | O sistema deve registrar requisições de titulares com tipo, data, responsável, resposta e situação, e alertar antes do vencimento do prazo de 15 dias para declaração completa. | F01, arts. 18, §§3º e 5º, e 19, II | Legal | Não incorporado (PV-08) |
 | RF-DOC-05 | O sistema deve permitir corrigir dados cadastrais incompletos, inexatos ou desatualizados. | F01, art. 18, III | Legal | RF01 |
-| RF-DOC-06 | O sistema deve permitir que o titular registre contestação sobre feedback recebido, mantendo o conteúdo original e a contestação associados. | F01, arts. 6º, V, e 18, III | Interpretação | Parcial: RF09, RN10 (complemento vinculado ao original) |
-| RF-DOC-07 | O sistema deve permitir anonimizar, bloquear ou eliminar dados pessoais, registrando a medida e o motivo de eventual retenção por exceção legal. | F01, arts. 16 e 18, IV e VI | Legal | Não incorporado (PV-08) |
-| RF-DOC-08 | O sistema deve permitir configurar o prazo de retenção por tipo de dado e sinalizar os registros vencidos para eliminação ou anonimização. | F01, arts. 15 e 16 | Legal | Não incorporado (PV-08) |
-| RF-DOC-09 | O sistema deve exportar os dados do titular em formato estruturado e de uso comum. | F01, arts. 18, V, e 19, §3º | Legal | Não incorporado (PV-08) |
+| RF-DOC-06 | O sistema deve permitir que o titular registre contestação sobre feedback recebido, mantendo o conteúdo original e a contestação associados. | F01, arts. 6º, V, e 18, III | Interpretação | Incorporado (RF19.5 · RN10) |
+| RF-DOC-07 | O sistema deve permitir anonimizar, bloquear ou eliminar dados pessoais, registrando a medida e o motivo de eventual retenção por exceção legal. | F01, arts. 16 e 18, IV e VI | Legal | Parcial: anonimização (RF19.7 · RN21.3) |
+| RF-DOC-08 | O sistema deve permitir configurar o prazo de retenção por tipo de dado e sinalizar os registros vencidos para eliminação ou anonimização. | F01, arts. 15 e 16 | Legal | Parcial: prazo único por organização (RF19.6, RF19.7 · RN21.2) |
+| RF-DOC-09 | O sistema deve exportar os dados do titular em formato estruturado e de uso comum. | F01, arts. 18, V, e 19, §3º | Legal | Incorporado (RF19.4 · RN21.1) |
 | RF-DOC-10 | Quando o consentimento for a base legal adotada, o sistema deve registrar titular, finalidade, versão do texto e data, e permitir a revogação de forma gratuita. | F01, arts. 8º e 18, IX | Legal | Não incorporado (PV-08) |
 | RF-DOC-11 | O sistema deve informar ao titular com quais terceiros seus dados foram compartilhados e comunicar a eles correções, eliminações, anonimizações ou bloqueios. | F01, art. 18, VII e §6º | Legal | Não incorporado (PV-08) |
 | RF-DOC-12 | O sistema deve gerar relatório das operações de tratamento, com categorias de dados, finalidades, perfis com acesso e prazos de retenção. | F01, art. 37; F03, art. 9º | Legal | Não incorporado (PV-08) |

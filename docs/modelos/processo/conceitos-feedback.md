@@ -4,7 +4,7 @@
 
 ## Modalidades
 
-- **Feedback direto** = devolutiva entre duas pessoas. Pode ocorrer entre colegas ou entre gestor e liderado, nos dois sentidos.
+- **Feedback direto** = devolutiva entre duas pessoas, sempre de cima para baixo na hierarquia: do gestor para um liderado direto, ou do responsável pela organização para outra pessoa. O feedback de liderados e de colegas é coletado pelo 360°.
   - **Informal** = conversa pontual, geralmente próxima ao fato observado.
   - **Formal** = conversa planejada, com objetivo, período e critérios definidos.
 - **Feedback 360°** = ciclo planejado que reúne observações de diferentes perspectivas de trabalho, como as de gestores, pares e liderados.

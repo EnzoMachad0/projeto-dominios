@@ -89,7 +89,7 @@ Por pessoa avaliada, em ciclos definidos pela organização.
 
 ## Questões em aberto
 
-- Os convidados recebem convite por e-mail? Os requisitos só pedem que a resposta pendente apareça na aplicação. Ponto PV-05 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
+- A equipe propôs que os convites apareçam só na aplicação, sem e-mail (RN22.1). Falta confirmar no ponto PV-05 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
 
 ## Rastreabilidade
 

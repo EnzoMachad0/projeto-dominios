@@ -6,20 +6,14 @@ classDiagram
         +id
         +perfil: Perfil
         +ativa: bool
-        +autonomiaFeedbackDireto: bool
         +ehResponsavel() bool
         +desativar(agora)
     }
     class Hierarquia {
         +gestorImediatoDe(conta) Conta
         +ehLideradoImediato(liderado, gestor) bool
+        +lideradosDiretosDe(gestor) Conta[*]
         +vincular(liderado, gestor, inicio)
-    }
-    class SolicitacaoAutorizacao {
-        +situacao: SituacaoSolicitacao
-        +decidir(aprovada, responsavel, agora)
-        +utilizar()
-        +cobre(destinatario, modalidade) bool
     }
     class FeedbackDireto {
         <<raiz de agregado>>
@@ -31,6 +25,7 @@ classDiagram
         +registrarConversa(dados, plano)
         +cancelar(autor, agora)
         +complementar(autor, tipo, texto)
+        +anonimizar(agora)
     }
     class Agendamento {
         +dataHora
@@ -44,8 +39,10 @@ classDiagram
         +modo: ModoAvaliacao
         +abrir(agora)
         +aceitarResposta(participante, itens, agora)
+        +prorrogar(novoEncerramento, agora)
         +encerrar(agora)
         +cancelar(motivo)
+        +anonimizar(agora)
         +marcarCompartilhado()
     }
     class Participante360 {
@@ -100,7 +97,6 @@ classDiagram
     class AtualDesejado
 
     FeedbackDireto "1" *-- "*" Agendamento
-    FeedbackDireto "0..1" --> "0..1" SolicitacaoAutorizacao : usa
     FeedbackDireto "1" --> "0..1" PlanoDeAcao : motiva
     Ciclo360 "1" *-- "*" PerguntaCiclo
     Ciclo360 "1" *-- "*" Participante360

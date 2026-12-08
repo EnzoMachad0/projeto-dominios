@@ -9,12 +9,10 @@ Detalha como o sistema cumpre os requisitos por dentro, abaixo do nível 3 da [v
 | Artefato | Fonte | Casos de uso |
 | --- | --- | --- |
 | Estado do feedback direto | [estado-feedback-direto.mmd](estado-feedback-direto.mmd) | CU-01, CU-02, CU-11 |
-| Estado da solicitação de autorização | [estado-solicitacao.mmd](estado-solicitacao.mmd) | CU-03 |
 | Estado do ciclo 360° | [estado-ciclo-360.mmd](estado-ciclo-360.mmd) | CU-04, CU-05, CU-12 |
 | Estado da síntese 360° | [estado-sintese.mmd](estado-sintese.mmd) | CU-06 |
 | Estado da ação do plano | [estado-acao.mmd](estado-acao.mmd) | CU-07 |
 | Sequência: registrar feedback informal | [sequencia-registrar-feedback-informal.mmd](sequencia-registrar-feedback-informal.mmd) | CU-01 |
-| Sequência: decidir solicitação | [sequencia-decidir-solicitacao.mmd](sequencia-decidir-solicitacao.mmd) | CU-03 |
 | Sequência: enviar resposta ao 360° | [sequencia-enviar-resposta-360.mmd](sequencia-enviar-resposta-360.mmd) | CU-05 |
 | Sequência: encerrar ciclo e gerar síntese | [sequencia-encerrar-ciclo-gerar-sintese.mmd](sequencia-encerrar-ciclo-gerar-sintese.mmd) | CU-12, CU-06 |
 | Sequência: compartilhar síntese | [sequencia-compartilhar-sintese.mmd](sequencia-compartilhar-sintese.mmd) | CU-06 |
@@ -32,21 +30,17 @@ As imagens estão em [exportacoes/](exportacoes/).
 
 O informal nasce REGISTRADO. O formal passa por EM_PREPARACAO e só chega a REGISTRADO com um plano de ao menos uma ação (RN03). Um registro não volta a ser editado: correções viram complementos (RN10).
 
-### 2.2. Solicitação de autorização
-
-![Estado da solicitação](exportacoes/estado-solicitacao.png)
-
-### 2.3. Ciclo 360°
+### 2.2. Ciclo 360°
 
 ![Estado do ciclo 360°](exportacoes/estado-ciclo-360.png)
 
-O cancelamento é possível até o compartilhamento da síntese (RN06). Depois de COMPARTILHADO, o ciclo permanece encerrado e correções geram nova versão da síntese (RN08).
+O prazo pode ser prorrogado enquanto o ciclo está ABERTO, sem mudar a situação (RN06.6). O cancelamento é possível até o compartilhamento da síntese (RN06). Depois de COMPARTILHADO, o ciclo permanece encerrado e correções geram nova versão da síntese (RN08).
 
-### 2.4. Síntese 360°
+### 2.3. Síntese 360°
 
 ![Estado da síntese](exportacoes/estado-sintese.png)
 
-### 2.5. Ação do plano
+### 2.4. Ação do plano
 
 ![Estado da ação](exportacoes/estado-acao.png)
 
@@ -55,8 +49,8 @@ O cancelamento é possível até o compartilhamento da síntese (RN06). Depois d
 ### CO01 — `registrarInformal(dados)`
 
 - **Referências:** CU-01; RF02; RN02, RN19.
-- **Pré-condições:** registrador autenticado; responsável pela organização ou gestor autorizado para o destinatário e a modalidade INFORMAL.
-- **Pós-condições:** criado FEEDBACK_DIRETO com `modalidade = INFORMAL`, `situacao = REGISTRADO`, origem, destinatário e registrador; se usada, a solicitação passa a UTILIZADA.
+- **Pré-condições:** registrador autenticado; registrador é o gestor imediato do destinatário ou um responsável pela organização (RN19). Nenhuma autorização prévia é exigida.
+- **Pós-condições:** criado FEEDBACK_DIRETO com `modalidade = INFORMAL`, `situacao = REGISTRADO` e origem igual ao registrador (RN19.5).
 
 ### CO02 — `registrarConversa(idFeedback, dados, plano)`
 
@@ -64,11 +58,9 @@ O cancelamento é possível até o compartilhamento da síntese (RN06). Depois d
 - **Pré-condições:** feedback formal em EM_PREPARACAO; registrador com permissão; plano com ao menos uma ação completa.
 - **Pós-condições:** campos da RN02 preenchidos; `situacao = REGISTRADO`; criado PLANO_ACAO EM_ANDAMENTO com as ações ABERTAS; tudo na mesma transação.
 
-### CO03 — `decidir(idSolicitacao, decisao)`
+### CO03 — removido
 
-- **Referências:** CU-03; RF17; RN19.
-- **Pré-condições:** solicitação PENDENTE; ator responsável da mesma organização.
-- **Pós-condições:** `situacao` = APROVADA ou RECUSADA; `id_decidida_por` e `decidida_em` registrados; evento SOLICITACAO_DECIDIDA criado.
+O contrato `decidir(idSolicitacao, decisao)` foi removido com o fluxo de aprovação (PV-12). O identificador não é reutilizado.
 
 ### CO04 — `abrir(idCiclo)`
 
@@ -88,11 +80,11 @@ O cancelamento é possível até o compartilhamento da síntese (RN06). Depois d
 - **Pré-condições:** ciclo ABERTO; prazo vencido ou todos os envios recebidos.
 - **Pós-condições:** `situacao = ENCERRADO`; criada SINTESE_360 versão n em EM_REVISAO, com RESULTADO_SINTESE calculados, omitidos marcados e destaques sugeridos.
 
-### CO07 — `compartilhar(idSintese, destinatarios)`
+### CO07 — `compartilhar(idSintese)`
 
-- **Referências:** CU-06; RF07; RN08; RNF09.
+- **Referências:** CU-06; RF07; RN08, RN08.7; RNF09.
 - **Pré-condições:** síntese EM_REVISAO; ator é o administrador do ciclo.
-- **Pós-condições:** se protegida, síntese COMPARTILHADA, DESTINATARIO_SINTESE criados, versão anterior SUBSTITUIDA, ciclo COMPARTILHADO e evento SINTESE_COMPARTILHADA criado. Caso contrário, síntese BLOQUEADA com `motivo_bloqueio`.
+- **Pós-condições:** se protegida, síntese COMPARTILHADA, DESTINATARIO_SINTESE criados para a pessoa avaliada e seu gestor imediato vigente, versão anterior SUBSTITUIDA, ciclo COMPARTILHADO e evento SINTESE_COMPARTILHADA criado. Caso contrário, síntese BLOQUEADA com `motivo_bloqueio`.
 
 ### CO08 — `verificar(idAcao, desfecho, dados)`
 
@@ -100,29 +92,37 @@ O cancelamento é possível até o compartilhamento da síntese (RN06). Depois d
 - **Pré-condições:** ação ABERTA; ator verificador da ação ou responsável pela organização.
 - **Pós-condições:** criado REGISTRO_ACAO do tipo correspondente. Conclusão: ação CONCLUIDA com evidência. Ajuste: ação ABERTA com nova `data_verificacao`. Encerramento: ação ENCERRADA com motivo. Se nenhuma ação do plano estiver ABERTA, o plano passa a CONCLUIDO.
 
+### CO09 — `prorrogar(idCiclo, novoEncerramento)`
+
+- **Referências:** CU-12; RF06.9; RN05.1, RN06.6.
+- **Pré-condições:** ciclo ABERTO; ator é o administrador do ciclo; `novoEncerramento` posterior ao `encerra_em` atual.
+- **Pós-condições:** `encerra_em` = `novoEncerramento`; evento PRAZO_PRORROGADO criado com o prazo anterior; respostas e participantes inalterados.
+
+### CO10 — `anonimizarVencidos(agora)`
+
+- **Referências:** CU-14; RF19.7; RN21.2, RN21.3.
+- **Pré-condições:** organização com `prazo_retencao_meses` definido.
+- **Pós-condições:** cada feedback direto e cada ciclo 360° cujo prazo venceu, contado do registro ou do encerramento, tem as referências a contas redirecionadas para contas substitutas anônimas, os textos livres trocados pelo aviso de remoção e `anonimizado_em` preenchido; resultados agregados preservados; evento REGISTRO_ANONIMIZADO criado.
+
 ## 4. Diagramas de sequência
 
 ### 4.1. Registrar feedback informal (CU-01)
 
 ![Sequência — registrar feedback informal](exportacoes/sequencia-registrar-feedback-informal.png)
 
-### 4.2. Decidir solicitação (CU-03)
-
-![Sequência — decidir solicitação](exportacoes/sequencia-decidir-solicitacao.png)
-
-### 4.3. Enviar resposta ao 360° (CU-05)
+### 4.2. Enviar resposta ao 360° (CU-05)
 
 ![Sequência — enviar resposta ao 360°](exportacoes/sequencia-enviar-resposta-360.png)
 
-### 4.4. Encerrar ciclo e gerar síntese (CU-12, CU-06)
+### 4.3. Encerrar ciclo e gerar síntese (CU-12, CU-06)
 
 ![Sequência — encerrar ciclo e gerar síntese](exportacoes/sequencia-encerrar-ciclo-gerar-sintese.png)
 
-### 4.5. Compartilhar síntese (CU-06)
+### 4.4. Compartilhar síntese (CU-06)
 
 ![Sequência — compartilhar síntese](exportacoes/sequencia-compartilhar-sintese.png)
 
-### 4.6. Verificar ação (CU-07)
+### 4.5. Verificar ação (CU-07)
 
 ![Sequência — verificar ação](exportacoes/sequencia-verificar-acao.png)
 
@@ -141,20 +141,20 @@ As raízes de agregado (FeedbackDireto, Ciclo360, Sintese360, PlanoDeAcao) são 
 | Controlador | Componente C4 | Casos de uso | Operações |
 | --- | --- | --- | --- |
 | ControladorFeedbackDireto | Feedback direto | CU-01, CU-02, CU-11 | CO01, CO02 |
-| ControladorAprovacoes | Autonomia e aprovações | CU-03, CU-09 | CO03 |
-| ControladorCiclos360 | Ciclos 360° | CU-04, CU-12 | CO04, CO06 |
+| ControladorCiclos360 | Ciclos 360° | CU-04, CU-12 | CO04, CO06, CO09 |
 | ControladorRespostas360 | Respostas 360° | CU-05 | CO05 |
 | ControladorSintese | Síntese e devolutiva | CU-06 | CO07 |
 | ControladorPlanos | Planos de ação | CU-07 | CO08 |
 | ControladorHistorico | Histórico | CU-08 | — |
+| ControladorPrivacidade | Privacidade | CU-14 | CO10 |
 
 Os componentes Organização (CU-09), Roteiros e questionários (CU-10) e Autenticação (CU-13) seguem o mesmo formato, com um controlador, um repositório e as regras no domínio. Não foram detalhados porque são cadastros sem interação relevante entre objetos.
 
 ## 6. Limites
 
-- O encerramento por prazo depende de um agendador de tarefas, cuja tecnologia não foi escolhida.
+- O encerramento por prazo e a anonimização rodam no processo de tarefas agendadas (AD09), cuja tecnologia não foi escolhida. Se a tarefa atrasar, o envio de resposta continua recusado depois de `encerra_em` (CO05).
 - A forma de guardar o vínculo entre resposta e autor (lacuna A04 da arquitetura) está representada por `RepositorioRespostas`, que é o único a lê-lo.
-- Convites e lembretes por e-mail não estão modelados (PV-05 da [pauta de validação](../../validacao/pauta-validacao-stakeholder.md)).
+- Avisos de pendência ficam só na aplicação, e o e-mail só serve para recuperar o acesso (RN22.1, PV-05 da [pauta de validação](../../validacao/pauta-validacao-stakeholder.md)).
 
 ## 7. Exportar imagens
 

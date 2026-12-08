@@ -35,8 +35,8 @@ Objetivo do usuário: o condutor da devolutiva libera uma síntese segura à pes
 ## Garantias de sucesso (pós-condições)
 
 1. Existe uma síntese **COMPARTILHADA** com médias por pergunta e competência, separadas por perspectiva, calculadas pelo modo do ciclo (RF07, RF15).
-2. Nenhum resultado com menos de três notas válidas ou com risco de identificação foi exibido (RN07).
-3. Os destinatários autorizados consultam apenas a versão liberada, sem respostas individuais nem nomes (RN08).
+2. Nenhum resultado de par, liderado ou outra perspectiva com menos de três notas válidas ou com risco de identificação foi exibido. Grupos abaixo do mínimo foram reunidos em "outros", e as notas do gestor aparecem identificadas (RN07).
+3. A pessoa avaliada e seu gestor imediato consultam apenas a versão liberada, sem respostas individuais nem nomes de pares e liderados (RN08).
 4. O ciclo fica **COMPARTILHADO**. Não recebe novas respostas.
 5. Existe a devolutiva registrada com pontos fortes e prioridades e, se houver ações, um plano vinculado (RF08).
 
@@ -54,22 +54,22 @@ O ciclo é encerrado.
    1. calcula a média das notas válidas por pergunta e perspectiva, sem contar "não tive oportunidade de observar" (RN07);
    2. calcula a nota de cada competência pela média simples das médias publicáveis de suas perguntas (RN16);
    3. calcula a diferença em relação ao esperado conforme o modo do ciclo (RN15);
-   4. omite o resultado que não tem ao menos três notas válidas e registra o motivo (RN07);
+   4. reúne no grupo "outros" as notas de par, liderado ou outra perspectiva que não alcançam três notas válidas na pergunta, omite o grupo "outros" que também fica abaixo do mínimo, registra o motivo e mostra as notas do gestor identificadas, sem mínimo (RN07.3 a RN07.5, RN07.7);
    5. sugere pontos fortes e prioridades (RN17).
 2. O condutor abre a síntese para revisão.
 3. O sistema apresenta os resultados, os itens omitidos com o motivo e os destaques sugeridos. Não apresenta respostas individuais.
 4. O condutor indica os limites da comparação, quando as perspectivas não tiverem base comum (RN16).
 5. O condutor redige ou omite comentários da síntese e ajusta a seleção e a ordem dos destaques, sem alterar as notas calculadas (RN17).
-6. O condutor solicita o compartilhamento e indica os destinatários autorizados.
+6. O condutor solicita o compartilhamento. O sistema define como destinatários a pessoa avaliada e seu gestor imediato vigente (RN08.7).
 7. O sistema verifica que houve revisão e que nenhuma regra de proteção foi violada (RNF09). Registra a versão compartilhada, muda a síntese para **COMPARTILHADA** e o ciclo para **COMPARTILHADO** e grava o evento de auditoria.
-8. A pessoa avaliada consulta a síntese liberada e, separadamente, sua autoavaliação (RN07).
+8. A pessoa avaliada consulta a síntese liberada e, separadamente, sua autoavaliação (RN07). O gestor imediato consulta a síntese liberada, sem a autoavaliação.
 9. Depois da conversa (fora do sistema), o condutor registra a devolutiva: data, pontos fortes, prioridades discutidas e mensagem (RF08, RN02).
 10. O condutor informa que há ações a executar e vincula um plano com cada ação (RF10).
 11. O sistema grava a devolutiva e o plano e mostra as ações nas pendências dos responsáveis.
 
 ## Extensões (fluxos alternativos)
 
-- **1a. Uma perspectiva tem menos de três notas válidas em um critério.** O resultado é omitido. Na revisão, o condutor pode reunir perspectivas comparáveis se o agrupamento proteger a autoria e as mesmas notas não aparecerem em outro grupo (RN07).
+- **1a. Uma perspectiva de par, liderado ou outra tem menos de três notas válidas em uma pergunta.** Suas notas vão para o grupo "outros". Se o grupo também ficar abaixo de três notas válidas, o resultado é omitido, e a síntese indica a omissão por falta de base (RN07.4, RN07.5).
 - **5a. Um comentário pode identificar quem respondeu.** O condutor o omite ou o redige de outra forma (processo, seção 6).
 - **7a. A proteção da autoria não pode ser aplicada, por exemplo por um agrupamento que expõe notas.** O sistema muda a síntese para **BLOQUEADA**, mantém o conteúdo restrito e informa a causa. O condutor volta ao passo 4 (RNF09).
 - **7b. Um gestor ou colaborador tenta liberar a síntese.** O sistema recusa (CA08).

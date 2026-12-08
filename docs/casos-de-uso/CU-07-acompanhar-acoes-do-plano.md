@@ -82,7 +82,7 @@ Contínua: a cada progresso e em cada data de verificação.
 
 ## Questões em aberto
 
-- O sistema avisa por e-mail sobre ações vencidas? Os requisitos só pedem mostrar as pendências na aplicação. Ponto PV-05 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
+- A equipe propôs que as ações vencidas sejam avisadas só na aplicação, sem e-mail (RN22.1). Falta confirmar no ponto PV-05 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
 
 ## Rastreabilidade
 

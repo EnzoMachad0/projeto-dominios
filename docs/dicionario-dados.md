@@ -1,6 +1,6 @@
 # Dicionário de dados e glossário
 
-Versão 0.1 — 8 de dezembro de 2026. Situação: **proposta para validação com a equipe**.
+Versão 0.2 — 8 de dezembro de 2026. Situação: **proposta para validação com a equipe**.
 
 Este documento tem duas partes: o **dicionário de dados**, que define os atributos do [modelo entidade-relacionamento](modelos/dominio/modelo-entidade-relacionamento.md), e o **glossário** (seção final), que padroniza os termos usados na aplicação. Os termos do processo de feedback estão nos [conceitos de feedback](modelos/processo/conceitos-feedback.md). Tipos e tamanhos são propostas da equipe.
 
@@ -10,6 +10,8 @@ Este documento tem duas partes: o **dicionário de dados**, que define os atribu
 
 Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma consulta cruza organizações (RN01).
 
+**Anonimização.** Quando o prazo de retenção da organização vence para um feedback direto ou um ciclo 360°, as referências a contas desse registro e de seus filhos passam para **contas substitutas anônimas**, uma por pessoa e por registro, cujo nome é um código gerado. Os textos livres são trocados por um aviso de remoção, e `anonimizado_em` é preenchido. Os resultados agregados são preservados, e os eventos de auditoria mantêm só metadados (RF19.7, RN21.2 a RN21.4, AD10 da [arquitetura](modelos/arquitetura/README.md)).
+
 ## ORGANIZACAO
 
 | Atributo | Tipo | Obr. | Regra |
@@ -17,6 +19,7 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | id | UUID | Sim | Chave primária. |
 | nome | VARCHAR(150) | Sim | Nome exibido. |
 | ativa | BOOLEAN | Sim | Organização inativa não permite operações. |
+| prazo_retencao_meses | INTEGER | Não | Definido pelo responsável (RF19.6). Maior que zero. Enquanto for nulo, nenhum registro é anonimizado. |
 
 ## CONTA
 
@@ -25,12 +28,33 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | id | UUID | Sim | Chave primária. |
 | id_organizacao | UUID | Sim | FK ORGANIZACAO. |
 | id_cargo | UUID | Não | FK CARGO da mesma organização. |
-| nome | VARCHAR(150) | Sim | Nome da pessoa. |
-| email | VARCHAR(254) | Sim | Único. Identificador de acesso. |
-| perfil | ENUM | Sim | RESPONSAVEL, GESTOR, COLABORADOR (RF01). |
+| nome | VARCHAR(150) | Sim | Nome da pessoa. Na conta anônima, código gerado sem relação com a pessoa. |
+| email | VARCHAR(254) | Cond. | Único. Identificador de acesso. Nulo apenas na conta anônima. |
+| perfil | ENUM | Sim | RESPONSAVEL, COLABORADOR (RN01.7). O papel de gestor vem de VINCULO_GESTAO, não do perfil (RN18). |
 | ativa | BOOLEAN | Sim | Só contas ativas entram e operam. |
-| autonomia_feedback_direto | BOOLEAN | Sim | Padrão falso. Só tem efeito para GESTOR (RF17). |
+| anonima | BOOLEAN | Sim | Verdadeiro na conta substituta criada pela anonimização. Nunca entra, não aparece em listas de seleção e não recebe perfil de responsável (AD10). |
+| aviso_privacidade_visto_em | TIMESTAMPTZ | Cond. | Preenchido quando o aviso de privacidade é apresentado no primeiro uso (RF19.1). |
 | desativada_em | TIMESTAMPTZ | Cond. | Preenchido na desativação. A conta continua identificada no histórico (RN10). |
+
+## CREDENCIAL
+
+Proposta da AD11 da arquitetura: autenticação própria.
+
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id_conta | UUID | Sim | PK e FK CONTA não anônima. |
+| hash_senha | VARCHAR(255) | Sim | Só o *hash* com sal; a senha nunca é gravada (RNF06). |
+| atualizada_em | TIMESTAMPTZ | Sim | Instante da última troca de senha. |
+
+## RECUPERACAO_ACESSO
+
+| Atributo | Tipo | Obr. | Regra |
+| --- | --- | --- | --- |
+| id | UUID | Sim | Chave primária. |
+| id_conta | UUID | Sim | FK CONTA ativa. |
+| hash_token | VARCHAR(255) | Sim | *Hash* do *token* enviado por e-mail; o *token* não é gravado. |
+| expira_em | TIMESTAMPTZ | Sim | Prazo de validade do *token*. |
+| usado_em | TIMESTAMPTZ | Cond. | Preenchido no uso. Um *token* usado ou vencido não vale mais (RF01). |
 
 ## CARGO
 
@@ -50,20 +74,6 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | id_gestor | UUID | Sim | FK CONTA da mesma organização, diferente do liderado. |
 | inicio | DATE | Sim | Início do vínculo. |
 | fim | DATE | Não | Nulo no vínculo vigente. Um vínculo vigente por liderado; sem ciclos (RN18). |
-
-## SOLICITACAO_AUTORIZACAO
-
-| Atributo | Tipo | Obr. | Regra |
-| --- | --- | --- | --- |
-| id | UUID | Sim | Chave primária. |
-| id_gestor | UUID | Sim | FK CONTA com perfil GESTOR, sem autonomia. |
-| id_destinatario | UUID | Sim | FK CONTA; liderado imediato do gestor (RN19). |
-| modalidade | ENUM | Sim | INFORMAL, FORMAL. |
-| justificativa | TEXT | Não | Texto do gestor. |
-| situacao | ENUM | Sim | PENDENTE, APROVADA, RECUSADA, UTILIZADA. |
-| id_decidida_por | UUID | Cond. | FK CONTA com perfil RESPONSAVEL. Obrigatório após a decisão. |
-| decidida_em | TIMESTAMPTZ | Cond. | Obrigatório após a decisão. Imutável. |
-| criada_em | TIMESTAMPTZ | Sim | Instante da solicitação. |
 
 ## PERGUNTA_PADRAO
 
@@ -103,8 +113,7 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | situacao | ENUM | Sim | EM_PREPARACAO, REGISTRADO, CANCELADO. |
 | id_origem | UUID | Sim | FK CONTA: quem deu o feedback. |
 | id_destinatario | UUID | Sim | FK CONTA: quem recebeu. Diferente da origem. |
-| id_registrador | UUID | Sim | FK CONTA: responsável ou gestor autorizado (RN19). |
-| id_solicitacao | UUID | Cond. | FK SOLICITACAO_AUTORIZACAO aprovada, única. Obrigatória para gestor sem autonomia. |
+| id_registrador | UUID | Sim | FK CONTA: igual a `id_origem`, pois quem cria o feedback é quem o dá (RN19.5). Deve ser o gestor imediato de `id_destinatario` ou um responsável (RN19). |
 | objetivo | TEXT | Cond. | Obrigatório no FORMAL. |
 | periodo_inicio, periodo_fim | DATE | Cond. | Obrigatórios no FORMAL; início ≤ fim. |
 | criterios | TEXT | Cond. | Comportamentos ou resultados esperados. Obrigatório no FORMAL. |
@@ -116,6 +125,7 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | manter_mudar | TEXT | Cond. | O que vale manter ou mudar. Obrigatório em REGISTRADO. |
 | registrado_em | TIMESTAMPTZ | Cond. | Instante da passagem a REGISTRADO. |
 | cancelado_em | TIMESTAMPTZ | Cond. | Instante do cancelamento. |
+| anonimizado_em | TIMESTAMPTZ | Cond. | Preenchido na anonimização (RN21.3). |
 
 ## AGENDAMENTO
 
@@ -171,7 +181,7 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | id_feedback_direto | UUID | Cond. | Exatamente um entre este e `id_devolutiva_360`. |
 | id_devolutiva_360 | UUID | Cond. | Idem. |
 | id_autor | UUID | Sim | FK CONTA participante do registro ou responsável. |
-| tipo | ENUM | Sim | CORRECAO, COMPLEMENTO. |
+| tipo | ENUM | Sim | CORRECAO, COMPLEMENTO, CONTESTACAO. CONTESTACAO só no feedback direto e só por quem o recebeu (RF19.5). |
 | texto | TEXT | Sim | Não altera o registro original (RN10). |
 | criado_em | TIMESTAMPTZ | Sim | Instante da gravação. |
 
@@ -186,14 +196,15 @@ Todo registro pertence, direta ou indiretamente, a uma organização. Nenhuma co
 | id_modelo_origem | UUID | Não | Modelo copiado, se houver. |
 | objetivo | TEXT | Sim | Objetivo do ciclo. |
 | periodo_inicio, periodo_fim | DATE | Sim | Período observado; início ≤ fim. |
-| encerra_em | TIMESTAMPTZ | Sim | Data e hora de encerramento, no futuro na abertura. |
+| encerra_em | TIMESTAMPTZ | Sim | Data e hora de encerramento, no futuro na abertura. Pode ser prorrogada enquanto o ciclo está ABERTO, sempre para data posterior. Cada prorrogação gera o evento PRAZO_PRORROGADO com o prazo anterior (RN06.6). |
 | modo_avaliacao | ENUM | Sim | APENAS_ATUAL, REFERENCIA_UNICA, ATUAL_DESEJADO (RF14). |
 | escala_min, escala_max | INTEGER | Sim | Padrão 1 e 5 (RN14). |
 | autoavaliacao_prevista | BOOLEAN | Sim | Indica se a pessoa avaliada participa como AUTOAVALIACAO. |
-| regras_acesso | TEXT | Sim | Quem recebe a síntese e quem conduz a devolutiva, apresentado aos convidados. |
+| regras_acesso | TEXT | Sim | Quem recebe a síntese (a pessoa avaliada e o gestor imediato, RN08.7) e quem conduz a devolutiva, apresentado aos convidados. |
 | situacao | ENUM | Sim | EM_PREPARACAO, ABERTO, ENCERRADO, COMPARTILHADO, CANCELADO. |
 | aberto_em, encerrado_em | TIMESTAMPTZ | Cond. | Preenchidos nas transições. |
 | motivo_cancelamento | VARCHAR(500) | Cond. | Obrigatório no cancelamento (RN06). |
+| anonimizado_em | TIMESTAMPTZ | Cond. | Preenchido na anonimização (RN21.3). |
 
 ## PERGUNTA_CICLO e PERGUNTA_CICLO_PERSPECTIVA
 
@@ -251,17 +262,17 @@ Dados de acesso restrito: visíveis apenas ao autor (RN05).
 | RESULTADO_SINTESE.nivel | ENUM | Sim | PERGUNTA, COMPETENCIA. |
 | RESULTADO_SINTESE.id_pergunta_ciclo | UUID | Cond. | Obrigatório no nível PERGUNTA. |
 | RESULTADO_SINTESE.competencia | VARCHAR(100) | Sim | Competência do resultado. |
-| RESULTADO_SINTESE.perspectiva | VARCHAR(100) | Sim | Perspectiva ou agrupamento de perspectivas comparáveis (RN07). |
+| RESULTADO_SINTESE.perspectiva | VARCHAR(100) | Sim | Perspectiva ou o grupo OUTROS, que reúne as perspectivas de par, liderado e outra abaixo do mínimo naquela pergunta (RN07.4). |
 | RESULTADO_SINTESE.media_atual | DECIMAL(4,2) | Cond. | Média das notas válidas. Não exibida se omitido. |
 | RESULTADO_SINTESE.diferenca | DECIMAL(4,2) | Cond. | Conforme o modo (RN15). |
 | RESULTADO_SINTESE.notas_validas | INTEGER | Sim | Quantidade de notas consideradas. |
-| RESULTADO_SINTESE.omitido | BOOLEAN | Sim | Verdadeiro com menos de 3 notas válidas ou risco de identificação. |
+| RESULTADO_SINTESE.omitido | BOOLEAN | Sim | Verdadeiro quando o grupo OUTROS tem menos de 3 notas válidas (RN07.5) ou há risco de identificação. A perspectiva GESTOR não tem mínimo (RN07.7). |
 | RESULTADO_SINTESE.motivo_omissao | VARCHAR(200) | Cond. | Obrigatório quando omitido. |
 | DESTAQUE.tipo | ENUM | Sim | PONTO_FORTE, PRIORIDADE (RN17). |
 | DESTAQUE.id_resultado | UUID | Sim | FK RESULTADO_SINTESE não omitido. |
 | DESTAQUE.ordem | INTEGER | Sim | Ajustável pelo condutor. |
 | DESTAQUE.sugerido | BOOLEAN | Sim | Verdadeiro quando sugerido pelo sistema. |
-| DESTINATARIO_SINTESE.id_conta | UUID | Sim | Conta autorizada a consultar a versão compartilhada (RN08). |
+| DESTINATARIO_SINTESE.id_conta | UUID | Sim | Definido pelo sistema no compartilhamento: a pessoa avaliada e seu gestor imediato vigente (RN08.7). |
 
 ## DEVOLUTIVA_360
 
@@ -324,7 +335,7 @@ Dados de acesso restrito: visíveis apenas ao autor (RN05).
 | id | UUID | Sim | Chave primária. |
 | id_organizacao | UUID | Sim | FK ORGANIZACAO. |
 | id_autor | UUID | Sim | FK CONTA que executou a operação. |
-| tipo | VARCHAR(60) | Sim | Por exemplo: PERFIL_ALTERADO, AUTONOMIA_ALTERADA, SOLICITACAO_DECIDIDA, CICLO_ABERTO, SINTESE_COMPARTILHADA. |
+| tipo | VARCHAR(60) | Sim | Por exemplo: PERFIL_ALTERADO, VINCULO_ALTERADO, CICLO_ABERTO, PRAZO_PRORROGADO, SINTESE_COMPARTILHADA, REGISTRO_ANONIMIZADO. |
 | entidade, id_entidade | VARCHAR(60), UUID | Sim | Objeto afetado. |
 | ocorrido_em | TIMESTAMPTZ | Sim | Instante da operação. |
 | detalhes | TEXT | Não | Metadados administrativos. Nunca conteúdo de feedbacks, respostas ou exemplos (RNF06). |
@@ -333,7 +344,7 @@ Dados de acesso restrito: visíveis apenas ao autor (RN05).
 
 | Indicador | Cálculo | Regra |
 | --- | --- | --- |
-| Média por pergunta e perspectiva | Média das notas atuais válidas | Exibida com ao menos 3 notas válidas (RN07). |
+| Média por pergunta e perspectiva | Média das notas atuais válidas | Nas perspectivas de par, liderado e outra, exibida com ao menos 3 notas válidas; abaixo disso, as notas vão para o grupo OUTROS. A do gestor é exibida sem mínimo (RN07). |
 | Nota da competência | Média simples das médias publicáveis das perguntas da competência, por perspectiva | RN16. |
 | Diferença (referência única) | Nota esperada − média das notas atuais válidas | RN15. |
 | Diferença (atual × desejado) | Média de (nota desejada − nota atual) entre respostas com o par completo | RN15. |
@@ -346,20 +357,21 @@ Termos da aplicação em ordem alfabética. Termos do processo, como feedback, o
 | Termo | Definição | Representação | Termos a evitar |
 | --- | --- | --- | --- |
 | Administrador do ciclo | Responsável pela organização que prepara, abre e encerra um ciclo 360°. Não pode ser a pessoa avaliada. | `CICLO_360.id_administrador` | "Coordenação" sem indicar a pessoa. |
-| Autonomia | Permissão do gestor para criar feedback direto para liderados imediatos sem aprovação prévia. | `CONTA.autonomia_feedback_direto` | — |
+| Anonimização | Troca da identificação das pessoas de um registro vencido por códigos sem relação com elas, preservando os agregados (RN21.3). | `anonimizado_em` | "Exclusão". |
 | Autoavaliação | Reflexão da pessoa sobre a própria atuação: contribuição no formal ou perspectiva própria no 360°. | CONTRIBUICAO, PARTICIPANTE_360 | — |
 | Ciclo 360° | Coleta e devolutiva de observações de diferentes perspectivas sobre uma pessoa avaliada. | CICLO_360 | "Coleta" sozinha, "campanha". |
 | Complemento | Correção ou acréscimo vinculado a um registro sem alterá-lo. | COMPLEMENTO | "Editar" um registro. |
 | Condutor da devolutiva | Quem revisa a síntese, a compartilha e registra a devolutiva. Pelos requisitos, é o administrador do ciclo. | `SINTESE_360.id_revisor` | — |
+| Contestação | Discordância de quem recebeu um feedback direto, vinculada ao original sem alterá-lo (RF19.5). | `COMPLEMENTO.tipo = CONTESTACAO` | — |
 | Contribuição | Fato ou autoavaliação acrescentado por um participante à preparação do formal. | CONTRIBUICAO | — |
 | Destaque | Ponto forte ou prioridade selecionado na síntese. | DESTAQUE | — |
 | Executor e verificador | Papéis de uma ação: quem executa e quem confere o resultado. | `ACAO.id_executor`, `ACAO.id_verificador` | "Responsável pela ação", ambíguo. |
-| Gestor autorizado | Gestor com autonomia, ou com solicitação aprovada para aquele destinatário e modalidade. | CONTA, SOLICITACAO_AUTORIZACAO | — |
+| Gestor | Papel, e não perfil: conta com ao menos um liderado direto vigente, inclusive o responsável (RN18). | VINCULO_GESTAO | "Perfil gestor". |
 | Liderado imediato | Pessoa cujo vínculo de gestão vigente aponta para o gestor. | VINCULO_GESTAO | "Subordinado". |
 | Modo de avaliação | Forma de comparar o desempenho no 360°: apenas atual, referência única ou atual × desejado. | `CICLO_360.modo_avaliacao` | — |
 | Observação insuficiente | Indicação de que o participante não teve oportunidade de observar o comportamento. Conta como resposta, mas não gera nota. | `ITEM_RESPOSTA.sem_observacao` | "Não se aplica". |
 | Perspectiva | Grupo de relação de trabalho de um participante do 360°: autoavaliação, gestor, par, liderado ou outra. | `PARTICIPANTE_360.perspectiva` | "Papel", que tem outro sentido. |
-| Registrador | Quem grava um feedback direto: responsável ou gestor autorizado. Pode ser diferente de quem deu o feedback. | `FEEDBACK_DIRETO.id_registrador` | "Autor", ambíguo. |
-| Responsável pela organização | Perfil que administra a organização e conduz o 360°. | `CONTA.perfil = RESPONSAVEL` | "RH" como perfil; "responsável da organização". |
+| Registrador | Quem grava um feedback direto. É sempre quem deu o feedback: o gestor imediato de quem recebe ou o responsável (RN19). | `FEEDBACK_DIRETO.id_registrador` | "Autor", ambíguo. |
+| Responsável pela organização | Perfil que administra a organização e conduz o 360°. O outro perfil é Colaborador. | `CONTA.perfil = RESPONSAVEL` | "RH" como perfil; "responsável da organização". |
 | Síntese | Resultado agregado de um ciclo 360°, revisado antes do compartilhamento. | SINTESE_360 | "Relatório individual". |
-| Solicitação de autorização | Pedido do gestor sem autonomia para criar um feedback direto específico. | SOLICITACAO_AUTORIZACAO | — |
+| Prazo de retenção | Tempo, definido pelo responsável, em que um registro fica identificado antes da anonimização. | `ORGANIZACAO.prazo_retencao_meses` | "Prazo de exclusão". |

@@ -1,13 +1,13 @@
 %% C4 — Nível 1: Diagrama de contexto do sistema
 %% Versão 0.2, alinhada aos requisitos reformulados. Ver README.md desta pasta.
 flowchart TB
-    RESP["<b>Responsável pela organização</b><br/>[Pessoa]<br/><br/>Administra contas, cargos e vínculos<br/>de gestão; define a autonomia dos<br/>gestores; conduz o 360° e libera<br/>as sínteses"]
-    GESTOR["<b>Gestor</b><br/>[Pessoa]<br/><br/>Agenda, prepara e registra feedback<br/>direto e planos de ação dos liderados<br/>diretos, com autonomia ou aprovação"]
+    RESP["<b>Responsável pela organização</b><br/>[Pessoa]<br/><br/>Administra contas, cargos e vínculos<br/>de gestão; dá feedback direto a<br/>qualquer pessoa; conduz o 360° e<br/>libera as sínteses"]
+    GESTOR["<b>Gestor</b><br/>[Pessoa, papel]<br/><br/>Agenda, prepara e registra feedback<br/>direto e planos de ação dos liderados<br/>diretos, sem aprovação"]
     COLAB["<b>Colaborador</b><br/>[Pessoa]<br/><br/>Consulta os feedbacks em que participou,<br/>acrescenta fatos e autoavaliação e<br/>informa o progresso das suas ações"]
 
     SIS["<b>Aplicação web de feedback</b><br/>[Sistema de software]<br/><br/>Registra o feedback direto informal e formal,<br/>conduz a coleta do 360° e acompanha os<br/>planos de ação, separando os dados<br/>de cada organização"]
 
-    EMAIL["<b>Serviço de e-mail</b><br/>[Sistema externo]<br/><br/>Recuperação de acesso; convites<br/>e lembretes a confirmar"]
+    EMAIL["<b>Serviço de e-mail</b><br/>[Sistema externo]<br/><br/>Recuperação de acesso"]
     IDP["<b>Provedor de identidade</b><br/>[Sistema externo — opcional]<br/><br/>Autenticação, se não for<br/>feita pelo próprio sistema"]
 
     RESP -- "Administra a organização, conduz<br/>o 360° e consulta o histórico<br/>[HTTPS]" --> SIS
@@ -15,7 +15,6 @@ flowchart TB
     COLAB -- "Consulta seus feedbacks, registra<br/>progresso; responde ao 360°<br/>[HTTPS]" --> SIS
 
     SIS -- "Envia recuperação de acesso<br/>[SMTP/API]" --> EMAIL
-    SIS -. "Envia convites e lembretes<br/>(a confirmar)" .-> EMAIL
     SIS -. "Delega autenticação<br/>[OIDC]" .-> IDP
 
     classDef person fill:#08427b,stroke:#052e56,color:#ffffff
