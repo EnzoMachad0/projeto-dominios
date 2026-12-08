@@ -1,36 +1,46 @@
 %% C4 — Nível 3: Componentes da API da aplicação
-%% Cada componente corresponde a um conjunto de casos de uso. Ver README.md desta pasta.
+%% Versão 0.2. Cada componente corresponde a um grupo de requisitos reformulados. Ver README.md desta pasta.
 flowchart TB
     WEB["<b>Aplicação web</b><br/>[Container]"]
 
     subgraph API["API da aplicação"]
         direction TB
-        AUTH["<b>Autenticação e acesso</b><br/>[Componente]<br/><br/>Login, sessão, segundo fator do RH,<br/>limite de tentativas<br/><i>CU-08 · RF01 · RNF01, RNF09, RNF11</i>"]
-        POL["<b>Política de visibilidade</b><br/>[Componente transversal]<br/><br/>Decide quem vê o quê e quando:<br/>perfil, escopo do gestor, liberação<br/><i>RN09, RN14, RN15 · RNF14</i>"]
+        AUTH["<b>Autenticação</b><br/>[Componente]<br/><br/>Entrar, sair, recuperar acesso;<br/>só contas ativas<br/><i>RF-FB01 · RNF-FB06</i>"]
+        POL["<b>Política de acesso</b><br/>[Componente transversal]<br/><br/>Organização, perfil, vínculo de gestão,<br/>participação e sigilo do 360°<br/><i>RN-FB01, RN-FB05, RN-FB09 · RNF-FB06</i>"]
 
-        ORG["<b>Organização</b><br/>[Componente]<br/><br/>Usuários, times e<br/>relações de trabalho<br/><i>CU-06, CU-07 · RF02–RF04</i>"]
-        CAT["<b>Catálogo</b><br/>[Componente]<br/><br/>Grupos e parâmetros,<br/>remanejamento<br/><i>CU-05 · RF05–RF07</i>"]
-        COL["<b>Coletas</b><br/>[Componente]<br/><br/>Configura, abre (congela questionário),<br/>gera avaliações, encerra e cancela;<br/>recíproca, 360° e autoavaliação<br/><i>CU-01, CU-03, CU-09 · RF08–RF10, RF13, RF17, RF22</i>"]
-        RESP["<b>Respostas</b><br/>[Componente]<br/><br/>Rascunho e envio imutável<br/><i>CU-02 · RF11, RF12</i>"]
-        FB["<b>Feedback e desenvolvimento</b><br/>[Componente]<br/><br/>Feedback informal com contexto,<br/>classificação e planos de ação<br/><i>CU-10, CU-11 · RF18–RF21</i>"]
-        ANA["<b>Análise e histórico</b><br/>[Componente]<br/><br/>Indicadores normalizados,<br/>séries comparáveis<br/><i>CU-04 · RF14, RF15 · RN10, RN11</i>"]
-        AUD["<b>Auditoria</b><br/>[Componente transversal]<br/><br/>Registra quem fez o quê e quando<br/><i>RF16 · RNF06</i>"]
+        subgraph NEG["Componentes de negócio"]
+        direction LR
+        ORG["<b>Organização</b><br/>[Componente]<br/><br/>Contas, perfis, cargos<br/>e hierarquia de gestão<br/><i>RF-FB01 · RN-FB18</i>"]
+        AUT["<b>Autonomia e aprovações</b><br/>[Componente]<br/><br/>Autonomia dos gestores,<br/>solicitações e decisões<br/><i>RF-FB17 · RN-FB19</i>"]
+        ROT["<b>Roteiros e questionários</b><br/>[Componente]<br/><br/>Perguntas padrão por cargo e<br/>modelos de questionário 360°<br/><i>RF-FB12, RF-FB13 · RN-FB12, RN-FB13</i>"]
+        DIR["<b>Feedback direto</b><br/>[Componente]<br/><br/>Agenda, preparação formal, registro<br/>informal e formal, correções<br/><i>RF-FB02–RF-FB04, RF-FB16 · RN-FB02, RN-FB03, RN-FB10</i>"]
+        CIC["<b>Ciclos 360°</b><br/>[Componente]<br/><br/>Prepara, abre (fixa a versão), convida,<br/>mostra pendências, encerra e cancela<br/><i>RF-FB05, RF-FB06, RF-FB14 · RN-FB04–RN-FB06</i>"]
+        RES["<b>Respostas 360°</b><br/>[Componente]<br/><br/>Envio único por participante;<br/>resposta visível só ao autor<br/><i>RF-FB06 · RN-FB05, RN-FB06, RN-FB14</i>"]
+        SIN["<b>Síntese e devolutiva</b><br/>[Componente]<br/><br/>Médias válidas, mínimo de três notas,<br/>destaques, revisão, liberação e devolutiva<br/><i>RF-FB07, RF-FB08, RF-FB15 · RN-FB07, RN-FB08, RN-FB15–RN-FB17</i>"]
+        PLA["<b>Planos de ação</b><br/>[Componente]<br/><br/>Ações, pendências, progresso,<br/>verificação e encerramento<br/><i>RF-FB10, RF-FB11 · RN-FB11</i>"]
+        HIS["<b>Histórico</b><br/>[Componente]<br/><br/>Consulta autorizada por pessoa,<br/>modalidade e período<br/><i>RF-FB09, RF-FB18</i>"]
+        end
+        AUD["<b>Auditoria</b><br/>[Componente transversal]<br/><br/>Permissões, aprovações e publicações,<br/>sem expor respostas nem autores<br/><i>RNF-FB06</i>"]
     end
 
     DB[("<b>Banco de dados</b><br/>[Container]")]
 
     WEB -- "[JSON/HTTPS]" --> AUTH
-    AUTH --> ORG & CAT & COL & RESP & FB & ANA
-    RESP & ANA & FB -- "Consulta permissões" --> POL
-    COL -- "Lê participantes" --> ORG
-    COL -- "Copia questionário" --> CAT
-    ORG & CAT & COL & RESP & FB -- "Registra eventos" --> AUD
-    ORG & CAT & COL & RESP & FB & ANA & AUD -- "[SQL]" --> DB
+    AUTH -- "Encaminha requisições<br/>de contas ativas" --> NEG
+    NEG -- "Consulta permissões<br/>em cada operação" --> POL
+    POL -. "Lê vínculos e autonomia" .-> ORG & AUT
+    DIR -- "Sugere perguntas do cargo" --> ROT
+    CIC -- "Fixa a versão do questionário" --> ROT
+    SIN -- "Lê só notas agregadas" --> RES
+    DIR & SIN -- "Vincula plano" --> PLA
+    NEG -- "Registra permissões, aprovações<br/>e publicações" --> AUD
+    API -- "[SQL]" --> DB
 
     classDef container fill:#438dd5,stroke:#2e6295,color:#ffffff
     classDef component fill:#85bbf0,stroke:#5d82a8,color:#000000
     classDef cross fill:#c5dff8,stroke:#5d82a8,color:#000000
     class WEB,DB container
-    class ORG,CAT,COL,RESP,FB,ANA,AUTH component
+    class AUTH,ORG,AUT,ROT,DIR,CIC,RES,SIN,PLA,HIS component
     class POL,AUD cross
+    style NEG fill:none,stroke:#5d82a8,stroke-dasharray:4 4,color:#2e6295
     style API fill:none,stroke:#2e6295,stroke-width:2px,stroke-dasharray:8 4,color:#2e6295
