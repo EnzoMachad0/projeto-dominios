@@ -2,7 +2,7 @@
 
 Autoria: Luiz Augusto Vaz. Versão 0.2 — 8 de dezembro de 2026. Situação: **proposta para validação com a equipe e o stakeholder**.
 
-Este documento mostra como a aplicação web de feedback se organiza em alto nível e liga cada parte aos requisitos que a motivam. A versão 0.2 segue os [requisitos atuais](../../requisitos/lista-geral.md), a [especificação](../../requisitos/especificacao-requisitos.md) e o [processo de feedback da #61](../processo/definicao-processo-feedback.md). A versão 0.1 seguia os requisitos da primeira etapa e está no [registro congelado](../../../primeira-etapa/docs/modelos/arquitetura/README.md).
+Este documento mostra como a aplicação web de feedback se organiza em alto nível e liga cada parte aos requisitos que a motivam. Ele segue a [lista geral de requisitos](../../requisitos/lista-geral.md), a [especificação](../../requisitos/especificacao-requisitos.md) e o [processo de feedback da #61](../processo/definicao-processo-feedback.md).
 
 Os requisitos não definem linguagem, framework nem hospedagem. Por isso, os diagramas mostram **responsabilidades e limites**, não produtos.
 
@@ -77,7 +77,7 @@ flowchart TB
 | Serviço de e-mail | Externo | Recuperação de acesso. Convites e lembretes ainda sem requisito. | RF01; lacuna A01 | Recuperação proposta; convites a confirmar |
 | Provedor de identidade | Externo | Alternativa à autenticação própria. | Lacuna A02 | Opcional |
 
-A integração com sistemas de RH, presente na versão 0.1, saiu do diagrama porque não consta nos requisitos reformulados (lacuna A03).
+A integração com sistemas de RH não aparece no diagrama porque nenhum requisito a pede (lacuna A03).
 
 ## 4. Nível 2 — Containers
 
@@ -216,11 +216,10 @@ Registradas no formato curto de *Architecture Decision Record*. Todas estão **p
 | ID | Ponto | Encaminhamento |
 | --- | --- | --- |
 | A01 | O RF01 pede recuperação de acesso, o que exige um canal como o e-mail. Nenhum requisito pede convite ou lembrete por e-mail para o 360° ou para ações vencidas; o RF11 só pede mostrar as pendências na aplicação. | Confirmar com o stakeholder. Se confirmado, criar o requisito e marcar a relação como proposta. |
-| A02 | Autenticação própria ou provedor de identidade externo. O segundo fator, exigido na primeira etapa, não consta nos requisitos reformulados. | Decidir junto com a tecnologia. |
-| A03 | Integração com sistemas de RH. | Fora dos requisitos reformulados; removida dos diagramas. |
+| A02 | Autenticação própria ou provedor de identidade externo. Nenhum requisito pede segundo fator de autenticação (PV-07). | Decidir junto com a tecnologia. |
+| A03 | Integração com sistemas de RH. | Nenhum requisito a pede; fora dos diagramas. |
 | A04 | Como guardar o vínculo entre a resposta do 360° e seu autor. Ele é necessário para impedir um segundo envio e para o autor consultar a própria resposta, mas não pode ser exposto a outros perfis. | Detalhar no modelo de dados (AD06). |
-| A05 | O RNF05 pede restauração demonstrada, sem meta de perda máxima nem de tempo de restauração. As metas de 24 h e 4 h da primeira etapa deixaram de constar. | Confirmar se as metas continuam. |
-| A06 | O MER, o modelo de projeto, os casos de uso e a [matriz de rastreabilidade](../../rastreabilidade/matriz-rastreabilidade.md) seguiam a primeira etapa. | Resolvida: os artefatos foram refeitos a partir dos requisitos atuais. A versão anterior está em [primeira-etapa/](../../../primeira-etapa/docs/modelos/arquitetura/README.md). |
+| A05 | O RNF05 pede restauração demonstrada, sem meta de perda máxima nem de tempo de restauração. | Confirmar com o stakeholder se há metas, por exemplo 24 h de perda máxima e 4 h de restauração. |
 | A07 | A RN01 diz que a organização indica um responsável inicial, mas nenhum requisito descreve quem cadastra a organização no sistema. | Confirmar se o cadastro é feito fora da aplicação ou por um perfil administrativo. |
 
 ## 8. Arquivos

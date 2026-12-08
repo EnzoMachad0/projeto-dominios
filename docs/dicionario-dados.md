@@ -350,7 +350,7 @@ Termos da aplicação em ordem alfabética. Termos do processo, como feedback, o
 | Autoavaliação | Reflexão da pessoa sobre a própria atuação: contribuição no formal ou perspectiva própria no 360°. | CONTRIBUICAO, PARTICIPANTE_360 | — |
 | Ciclo 360° | Coleta e devolutiva de observações de diferentes perspectivas sobre uma pessoa avaliada. | CICLO_360 | "Coleta" sozinha, "campanha". |
 | Complemento | Correção ou acréscimo vinculado a um registro sem alterá-lo. | COMPLEMENTO | "Editar" um registro. |
-| Condutor da devolutiva | Quem revisa a síntese, a compartilha e registra a devolutiva. Nos requisitos atuais, é o administrador do ciclo. | `SINTESE_360.id_revisor` | — |
+| Condutor da devolutiva | Quem revisa a síntese, a compartilha e registra a devolutiva. Pelos requisitos, é o administrador do ciclo. | `SINTESE_360.id_revisor` | — |
 | Contribuição | Fato ou autoavaliação acrescentado por um participante à preparação do formal. | CONTRIBUICAO | — |
 | Destaque | Ponto forte ou prioridade selecionado na síntese. | DESTAQUE | — |
 | Executor e verificador | Papéis de uma ação: quem executa e quem confere o resultado. | `ACAO.id_executor`, `ACAO.id_verificador` | "Responsável pela ação", ambíguo. |

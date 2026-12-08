@@ -106,7 +106,7 @@ Periódica por liderado. A gestora entrevistada relata conversas trimestrais.
 
 ## Questões em aberto
 
-- O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início do BPMN? Pelos requisitos atuais, sim, pois a RN19 só exige aprovação do gestor. Ponto PV-02 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
+- O responsável pode iniciar o formal sem passar pelo fluxo de aprovação, como mostra o segundo evento de início do BPMN? Pelos requisitos, sim, pois a RN19 só exige aprovação do gestor. Ponto PV-02 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
 
 ## Rastreabilidade
 

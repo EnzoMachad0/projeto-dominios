@@ -20,7 +20,7 @@ A matriz liga cada requisito às suas fontes (rastreabilidade horizontal, para t
 | S | [Análise do Spidergap](../levantamento/sistemas-analogos/spidergap/analise.md) |
 | D | Decisão de produto registrada na lista geral |
 
-A [síntese dos sistemas análogos](../levantamento/sistemas-analogos/sintese.md) e a [pesquisa documental](../levantamento/pesquisa-documental.md) também alimentaram as decisões. A pesquisa documental relaciona seus candidatos aos requisitos atuais.
+A [síntese dos sistemas análogos](../levantamento/sistemas-analogos/sintese.md) e a [pesquisa documental](../levantamento/pesquisa-documental.md) também alimentaram as decisões. A pesquisa documental relaciona seus candidatos aos requisitos.
 
 ## 2. Requisitos funcionais × fontes
 

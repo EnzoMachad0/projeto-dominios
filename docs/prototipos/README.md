@@ -2,15 +2,15 @@
 
 Versão 0.1 — 8 de dezembro de 2026. Situação: **telas a produzir**.
 
-O [protótipo no Figma](https://www.figma.com/design/pD7rcKYlK7cQ0M5KidV1kL/PulsarRH?node-id=1-3&t=DMEMqjiEkqlY5LWK-1) e suas capturas foram feitos na primeira etapa, para coletas recíprocas e os perfis RH, Gestor e Profissional. Eles estão registrados em [primeira-etapa/docs/prototipos](../../primeira-etapa/docs/prototipos/README.md) e não correspondem aos requisitos atuais.
+O [protótipo no Figma](https://www.figma.com/design/pD7rcKYlK7cQ0M5KidV1kL/PulsarRH?node-id=1-3&t=DMEMqjiEkqlY5LWK-1) e suas capturas foram feitos para um escopo anterior, com coletas recíprocas e os perfis RH, Gestor e Profissional. Eles estão registrados em [primeira-etapa/docs/prototipos](../../primeira-etapa/docs/prototipos/README.md) e não correspondem aos requisitos desta documentação.
 
-Este documento lista as telas que os [casos de uso](../casos-de-uso/README.md) atuais exigem. Ele serve de roteiro para refazer o protótipo. A coluna "Primeira etapa" indica telas antigas que podem ser aproveitadas com ajustes.
+Este documento lista as telas que os [casos de uso](../casos-de-uso/README.md) exigem. Ele serve de roteiro para refazer o protótipo. A coluna "Tela existente" indica telas do Figma que podem ser aproveitadas com ajustes.
 
 ## 1. Inventário de telas
 
 Perfis: Responsável pela organização (Resp.), Gestor e Colaborador (Colab.). "Todos" inclui os três.
 
-| ID | Tela | Perfil | Caso de uso | Requisitos | Primeira etapa |
+| ID | Tela | Perfil | Caso de uso | Requisitos | Tela existente |
 | --- | --- | --- | --- | --- | --- |
 | TF01 | Entrar e recuperar acesso | Todos | CU-13 | RF01 | T01, com recuperação de acesso |
 | TF02 | Início com pendências: ações a executar, verificações, respostas 360° e solicitações | Todos | CU-07, CU-05, CU-03 | RF06, RF11, RF17 | T03a, T03b, como referência de layout |

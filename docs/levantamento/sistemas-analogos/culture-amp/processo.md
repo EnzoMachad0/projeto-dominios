@@ -103,21 +103,21 @@ Cada contribuição é uma possibilidade para a definição do processo na [#61]
 | Observado no Culture Amp | Necessidade do projeto | Fonte da necessidade |
 | --- | --- | --- |
 | Feedback informal entregue direto, com visibilidade escolhida por quem envia | Decidir se o informal passa por gestor ou RH antes de chegar (contradição aberta na #61) | #61; [questionário](../../questionario/sintese.md), P02 |
-| Gestor vê feedback recebido, autoavaliação e metas na mesma tela ao avaliar | Lembrar fatos do período na preparação da devolutiva | [Questionário](../../questionario/sintese.md), P03, P12; dor D3 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
+| Gestor vê feedback recebido, autoavaliação e metas na mesma tela ao avaliar | Lembrar fatos do período na preparação da devolutiva | [Questionário](../../questionario/sintese.md), P03, P12; dor "histórico perdido ou disperso" ([registro da primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md)) |
 | Autoavaliação antes da avaliação do gestor | Colaborador trazer contexto e entregas que o gestor desconhece | [Questionário](../../questionario/sintese.md), P12 |
-| Compartilhamento manual, por pergunta, e confirmação de que houve conversa | Definir quem libera o resultado e como registrar que a devolutiva aconteceu | RN09 da [primeira etapa](../../../../primeira-etapa/docs/requisitos/lista-geral.md) |
-| Itens de ação nas conversas, que passam para a reunião seguinte | Retomar combinados e registrar progresso | [Questionário](../../questionario/sintese.md), P05, P06; dor D4 da [primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md) |
+| Compartilhamento manual, por pergunta, e confirmação de que houve conversa | Definir quem libera o resultado e como registrar que a devolutiva aconteceu | Regra de liberação de resultados por gestor ou RH ([registro da primeira etapa](../../../../primeira-etapa/docs/requisitos/lista-geral.md)) |
+| Itens de ação nas conversas, que passam para a reunião seguinte | Retomar combinados e registrar progresso | [Questionário](../../questionario/sintese.md), P05, P06; dor "ações combinadas sem registro nem acompanhamento" ([registro da primeira etapa](../../../../primeira-etapa/docs/modelos/processo/README.md)) |
 | Plano criado pelo colaborador a partir do objetivo de carreira e ativado pelo gestor | Relacionar objetivo profissional aos pontos a desenvolver | [Questionário](../../questionario/sintese.md), P11 |
 | Fluxos sem término definido (informal, metas, plano) | Definir quando um ciclo de feedback termina; a literatura também não oferece critério comum | [Síntese da literatura](../../pesquisa-literatura/sintese.md), seção 4 |
 
 ## 9. Dúvidas para a definição do processo (#61)
 
 - O feedback informal deve chegar direto, como no Culture Amp, ou passar por gestor ou RH?
-- O gestor vê a autoavaliação antes de escrever a própria avaliação, ao contrário da RN09 da [primeira etapa](../../../../primeira-etapa/docs/requisitos/lista-geral.md) (cada avaliação respondida sem acesso às demais). A regra se mantém?
+- O gestor vê a autoavaliação antes de escrever a própria avaliação, ao contrário da regra de independência das avaliações ([registro da primeira etapa](../../../../primeira-etapa/docs/requisitos/lista-geral.md)), segundo a qual cada avaliação é respondida sem acesso às demais. A regra se mantém?
 - Quem libera o resultado da avaliação formal, e liberar deve exigir uma conversa registrada?
 - O plano de ação nasce da avaliação (como no BPMN proposto) ou é um fluxo independente, iniciado pelo colaborador?
 - Quando um plano ou combinado termina: no prazo, quando o gestor verifica ou quando o colaborador conclui as ações?
-- A regra de anonimato da primeira etapa (RN-DOC-02 e RN-DOC-03 da [pesquisa documental](../../pesquisa-documental.md)) é mais rígida que a deste produto; isso se mantém?
+- A regra de anonimato da pesquisa documental (RN-DOC-02 e RN-DOC-03 da [pesquisa documental](../../pesquisa-documental.md)) é mais rígida que a deste produto; isso se mantém?
 
 ## Não confirmado
 

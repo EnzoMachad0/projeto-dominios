@@ -6,7 +6,7 @@
 | Normas pesquisadas | LGPD (Lei nº 13.709/2018) e ISO/IEC 25010 |
 | Edição da ISO/IEC 25010 utilizada | **ISO/IEC 25010:2023, segunda edição (2023-11)** |
 | Data de consulta das fontes | 08/11/2026 |
-| Situação | Pesquisa realizada na primeira etapa e mantida como fonte. A seção 5 relaciona cada candidato aos requisitos atuais da [lista geral](../requisitos/lista-geral.md). |
+| Situação | Fonte dos requisitos legais e normativos. A seção 5 relaciona cada candidato aos requisitos da [lista geral](../requisitos/lista-geral.md). |
 
 ## 1. Síntese
 
@@ -37,7 +37,7 @@ A pesquisa priorizou fontes primárias: texto legal compilado, resoluções e gu
 | F13 | ISO 25000 PORTAL. **ISO/IEC 25010**. Disponível em: <https://iso25000.com/en/iso-25000-standards/iso-25010>. Acesso em: 8 nov. 2026. | Secundária: descrição de parte das características |
 | F14 | MATTOS FILHO. **ANPD não aprova Guia Orientativo sobre tratamento de dados pessoais de alto risco**. Disponível em: <https://www.mattosfilho.com.br/unico/anpd-guia-dados-risco/>. Acesso em: 8 nov. 2026. | Secundária: trecho obtido em busca |
 
-Na primeira etapa, a equipe delimitou o escopo com o README, o processo de requisitos e um roteiro de entrevista. O escopo vigente está na [visão](../visao.md) e no [processo de feedback](../modelos/processo/definicao-processo-feedback.md).
+O escopo está na [visão](../visao.md) e no [processo de feedback](../modelos/processo/definicao-processo-feedback.md).
 
 ## 3. LGPD
 
@@ -139,11 +139,11 @@ Os identificadores usam o sufixo **DOC** para indicar origem documental e evitar
 - **Qualidade:** derivado do modelo da ISO/IEC 25010, que não estabelece obrigação.
 - **Interpretação:** proposta da equipe a partir da fonte indicada.
 
-**Requisito atual:** a coluna indica onde cada candidato está atendido na [lista geral](../requisitos/lista-geral.md). Os candidatos marcados como não incorporados foram consolidados na primeira etapa ([registro congelado](../../primeira-etapa/docs/requisitos/lista-geral.md)), mas não constam nos requisitos atuais. A decisão sobre eles está no ponto PV-08 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
+**Requisito:** a coluna indica onde cada candidato está atendido na [lista geral](../requisitos/lista-geral.md). Os candidatos marcados como não incorporados não constam na lista geral. A decisão sobre eles está no ponto PV-08 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
 
 ### 5.1. Requisitos funcionais
 
-| ID | Requisito candidato | Origem | Natureza | Requisito atual |
+| ID | Requisito candidato | Origem | Natureza | Requisito |
 | --- | --- | --- | --- | --- |
 | RF-DOC-01 | O sistema deve apresentar, antes do primeiro uso e sempre disponível depois, aviso com finalidades, forma e duração do tratamento, controlador e contato, compartilhamentos e direitos do titular. | F01, arts. 6º, VI, e 9º | Legal | Não incorporado (PV-08) |
 | RF-DOC-02 | O sistema deve exibir o contato do encarregado ou o canal de comunicação com o titular em local de destaque e de fácil acesso. | F01, art. 41, §1º; F05, art. 9º; F03, art. 11, §1º | Legal | Não incorporado (PV-08) |
@@ -162,7 +162,7 @@ Os identificadores usam o sufixo **DOC** para indicar origem documental e evitar
 
 ### 5.2. Regras de negócio
 
-| ID | Regra candidata | Origem | Natureza | Requisito atual |
+| ID | Regra candidata | Origem | Natureza | Requisito |
 | --- | --- | --- | --- | --- |
 | RN-DOC-01 | Cada dado solicitado em cadastros e questionários deve estar associado a uma finalidade definida; dados sem finalidade não devem ser coletados. | F01, art. 6º, I a III | Legal | Não incorporado (PV-08) |
 | RN-DOC-02 | Cada modalidade de avaliação deve definir previamente um regime de identificação do avaliador: identificado, confidencial ou anônimo, informado antes do início da resposta. | F01, arts. 5º, III, 6º, VI, e 12; README | Interpretação | RF06, RN05 |
@@ -173,7 +173,7 @@ Os identificadores usam o sufixo **DOC** para indicar origem documental e evitar
 
 ### 5.3. Requisitos não funcionais
 
-| ID | Característica ISO/IEC 25010:2023 | Requisito candidato | Origem | Natureza | Requisito atual |
+| ID | Característica ISO/IEC 25010:2023 | Requisito candidato | Origem | Natureza | Requisito |
 | --- | --- | --- | --- | --- | --- |
 | RNF-DOC-01 | *Security* / *confidentiality* | Todo acesso a feedbacks e resultados deve ser autorizado no servidor conforme o perfil e o vínculo do usuário com o avaliado, negando o acesso por padrão. | F01, arts. 6º, III e VII, e 46; F07, §§34–35; F09 | Legal | RN01, RNF06 |
 | RNF-DOC-02 | *Security* / *confidentiality* | Em avaliações anônimas, nenhuma tela, relatório, exportação ou registro de auditoria disponível aos perfis do sistema deve revelar o autor da resposta. | F01, arts. 12 e 46; README | Interpretação | RN05, RN08, RNF06 |

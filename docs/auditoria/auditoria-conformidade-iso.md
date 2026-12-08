@@ -6,7 +6,7 @@ Versão 0.1 — 8 de dezembro de 2026. Situação: **proposta para revisão da e
 
 Esta é uma **auditoria interna de documentação**, feita pela própria equipe em contexto acadêmico. Ela não é certificação, não substitui auditoria por organismo acreditado e não declara conformidade formal com nenhuma norma.
 
-- **Objeto:** a documentação atual em `docs/`: visão, requisitos, processo BPMN, casos de uso, modelos de domínio e de projeto, arquitetura C4, rastreabilidade e pauta de validação.
+- **Objeto:** a documentação em `docs/`: visão, requisitos, processo BPMN, casos de uso, modelos de domínio e de projeto, arquitetura C4, rastreabilidade e pauta de validação.
 - **Critério:** a estrutura pública e os requisitos gerais de cada norma listada na seção 2. O texto das normas não é reproduzido aqui. Para a versão final, confira os itens nas normas oficiais (ISO ou ABNT).
 - **Limite de fase:** o sistema não foi construído. Normas sobre operação ou produto em execução são avaliadas apenas quanto ao que os requisitos já preveem.
 - A auditoria da primeira etapa está no [registro congelado](../../primeira-etapa/docs/auditoria/auditoria-conformidade-iso.md). Seus achados se referiam a artefatos que foram substituídos.
@@ -44,7 +44,7 @@ Esta é uma **auditoria interna de documentação**, feita pela própria equipe 
 
 **Pontos atendidos.** Os requisitos têm identificador único, redação verificável e base de origem. A especificação traz critérios de aceitação por cenário (CA01 a CA09). A [matriz de rastreabilidade](../rastreabilidade/matriz-rastreabilidade.md) cobre as direções para trás e para a frente. Os casos de uso derivam dos requisitos e citam as regras que aplicam.
 
-- **AA01 (Maior).** Os requisitos atuais não foram validados com o stakeholder. **Recomendação:** realizar a reunião da [pauta de validação](../validacao/pauta-validacao-stakeholder.md) e registrar versão, evidência e decisão, como pede a seção 4 da especificação.
+- **AA01 (Maior).** Os requisitos não foram validados com o stakeholder. **Recomendação:** realizar a reunião da [pauta de validação](../validacao/pauta-validacao-stakeholder.md) e registrar versão, evidência e decisão, como pede a seção 4 da especificação.
 - **AA02 (Menor).** A [lista geral](../requisitos/lista-geral.md) não indica prioridade nem situação por requisito, atributos que a norma recomenda e que a etapa 3.3 do [processo](../PROCESSO_REQUISITOS.md) prevê. **Recomendação:** acrescentar as colunas depois da validação.
 - **AA03 (Menor).** Os documentos de requisitos não têm cabeçalho com versão, data e situação. **Recomendação:** acrescentar o controle de versão, como nos demais artefatos.
 
@@ -53,16 +53,16 @@ Esta é uma **auditoria interna de documentação**, feita pela própria equipe 
 **Pontos atendidos.** Controle de acesso no servidor por organização, perfil, vínculo e participação (RNF06, AD02); separação entre organizações (AD07); auditoria somente de inclusão (AD03); logs sem conteúdo de feedbacks (AD04); sigilo da resposta individual (AD06).
 
 - **AA05 (Menor).** O RNF05 pede restauração demonstrada, sem metas de perda máxima e tempo de restauração (lacuna A05). **Recomendação:** decidir no PV-07.
-- **AA06 (Observação).** A autenticação multifator para perfis administrativos não consta nos requisitos atuais (lacuna A02). **Recomendação:** decidir no PV-07.
+- **AA06 (Observação).** A autenticação multifator para perfis administrativos não consta nos requisitos (lacuna A02). **Recomendação:** decidir no PV-07.
 
 ## 5. ISO/IEC 29100 e 27701 — privacidade
 
-- **AA04 (Maior).** Os requisitos de privacidade da primeira etapa não constam na lista atual: aviso de privacidade, canal do encarregado, requisições de titulares, retenção e anonimização, exportação de dados. A [pesquisa documental](../levantamento/pesquisa-documental.md#5-requisitos-candidatos) indica quais candidatos ficaram de fora. **Recomendação:** decidir no PV-08 quais voltam à lista e registrar a justificativa dos que não voltarem.
+- **AA04 (Maior).** Requisitos de privacidade levantados na pesquisa documental não constam na lista geral: aviso de privacidade, canal do encarregado, requisições de titulares, retenção e anonimização, exportação de dados. A [pesquisa documental](../levantamento/pesquisa-documental.md#5-requisitos-candidatos) indica quais candidatos ficaram de fora. **Recomendação:** decidir no PV-08 quais voltam à lista e registrar a justificativa dos que não voltarem.
 
 ## 6. ISO 9241-210 e ISO/IEC 40500 — interação e acessibilidade
 
 - **AA07 (Menor).** O RNF04 pede operação por teclado, foco visível e rótulos, mas não fixa um nível de acessibilidade (por exemplo, WCAG 2.0 nível AA, equivalente à ISO/IEC 40500). **Recomendação:** indicar o nível na especificação suplementar.
-- **AA08 (Menor).** As telas do protótipo seguem a primeira etapa e não foram refeitas para os requisitos atuais. **Recomendação:** produzir as telas listadas no [inventário de protótipos](../prototipos/README.md) e avaliá-las com usuários.
+- **AA08 (Menor).** O protótipo no Figma foi feito para um escopo anterior e não cobre as telas que os casos de uso exigem. **Recomendação:** produzir as telas listadas no [inventário de protótipos](../prototipos/README.md) e avaliá-las com usuários.
 
 ## 7. ISO/IEC/IEEE 42010:2022 — descrição de arquitetura
 

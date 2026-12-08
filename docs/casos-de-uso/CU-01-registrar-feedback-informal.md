@@ -91,7 +91,7 @@ Algumas vezes por mês por gestor, segundo a [entrevista com a gestora](../levan
 
 ## Questões em aberto
 
-- O colaborador pode registrar sozinho um feedback informal que recebeu ou deu? Pelos requisitos atuais, não: o registro depende do responsável ou do gestor autorizado. Ponto PV-03 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
+- O colaborador pode registrar sozinho um feedback informal que recebeu ou deu? Pelos requisitos, não: o registro depende do responsável ou do gestor autorizado. Ponto PV-03 da [pauta de validação](../validacao/pauta-validacao-stakeholder.md).
 
 ## Rastreabilidade
 

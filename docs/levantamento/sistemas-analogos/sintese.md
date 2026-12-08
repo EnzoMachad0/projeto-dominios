@@ -36,7 +36,7 @@ Essas evidências descrevem funcionalidades, configurações e o comportamento o
 ## Decisões para a definição do processo
 
 - Quem inicia e participa de cada modalidade, quem seleciona os avaliadores do 360° e em quais casos há autoavaliação.
-- Em que momento o gestor pode ver a autoavaliação. Os fluxos formais analisados no Culture Amp e no OrangeHRM exibem essa informação antes de o gestor concluir a avaliação, ponto a confrontar com a independência prevista na RN09 da primeira etapa.
+- Em que momento o gestor pode ver a autoavaliação. Os fluxos formais analisados no Culture Amp e no OrangeHRM exibem essa informação antes de o gestor concluir a avaliação, ponto a confrontar com a regra de independência das avaliações, segundo a qual cada avaliação é respondida sem acesso às demais.
 - Se o feedback direto chega no envio, quem pode consultá-lo e em quais casos, se houver, é necessária liberação por gestor ou RH.
 - O que acontece no vencimento do prazo, quem pode encerrar, reabrir ou corrigir uma avaliação, quem libera os resultados e se o avaliado pode responder, contestar ou confirmar a devolutiva.
 - Quais regras de anonimato e tamanho mínimo de grupo se aplicam a notas, comentários, relatórios e exportações.
@@ -44,9 +44,9 @@ Essas evidências descrevem funcionalidades, configurações e o comportamento o
 
 [Issue #61 — definição dos conceitos e do processo de feedback](https://github.com/EnzoMachad0/projeto-dominios/issues/61)
 
-## Como os requisitos atuais respondem
+## Como os requisitos respondem
 
-As decisões acima foram tomadas na [definição do processo (#61)](../../modelos/processo/definicao-processo-feedback.md) e estão nos [requisitos atuais](../../requisitos/lista-geral.md). As dúvidas registradas nas análises de cada sistema seguem a mesma resposta.
+As decisões acima foram tomadas na [definição do processo (#61)](../../modelos/processo/definicao-processo-feedback.md) e estão na [lista geral de requisitos](../../requisitos/lista-geral.md). As dúvidas registradas nas análises de cada sistema seguem a mesma resposta.
 
 | Decisão | Resposta | Requisitos |
 | --- | --- | --- |

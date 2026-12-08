@@ -24,8 +24,8 @@ Confirmar com o stakeholder o processo de feedback da [definição da #61](../mo
 | PV-04 | No 360°, a conversa de devolutiva deve ter uma etapa própria do condutor, além do registro? | [BPMN](../modelos/processo/README.md#pontos-para-a-validação) | RF08 |
 | PV-05 | Convidados do 360° e responsáveis por ações recebem convites e lembretes por e-mail, ou basta mostrar as pendências na aplicação? | Lacuna A01 da [arquitetura](../modelos/arquitetura/README.md#7-lacunas-e-pontos-a-confirmar) | RF06, RF11 |
 | PV-06 | Quem cadastra a organização e seu responsável inicial? | Lacuna A07 da arquitetura | RF01 · RN01 |
-| PV-07 | Autenticação multifator para responsáveis e metas de recuperação (perda máxima e tempo de restauração) continuam exigidas? | Lacunas A02 e A05 da arquitetura | RF01 · RNF05, RNF06 |
-| PV-08 | Os requisitos de LGPD consolidados na primeira etapa e ausentes da lista atual devem voltar? Por exemplo: aviso de privacidade, canal do encarregado, requisições de titulares, retenção e anonimização, exportação de dados e uso em celular. | [Pesquisa documental](../levantamento/pesquisa-documental.md#5-requisitos-candidatos) | Candidatos marcados como "não incorporado" |
+| PV-07 | Autenticação multifator para responsáveis e metas de recuperação (perda máxima e tempo de restauração) são exigidas? | Lacunas A02 e A05 da arquitetura | RF01 · RNF05, RNF06 |
+| PV-08 | Os requisitos de LGPD levantados na pesquisa documental e ausentes da lista geral devem entrar? Por exemplo: aviso de privacidade, canal do encarregado, requisições de titulares, retenção e anonimização, exportação de dados e uso em celular. | [Pesquisa documental](../levantamento/pesquisa-documental.md#5-requisitos-candidatos) | Candidatos marcados como "não incorporado" |
 | PV-09 | A resposta ao 360° pode ser salva como rascunho antes do envio final? | [CU-05](../casos-de-uso/CU-05-responder-ao-360.md) | RF06 · RN06 |
 
 ## Roteiro
@@ -37,7 +37,7 @@ Confirmar com o stakeholder o processo de feedback da [definição da #61](../mo
 | 3 | Quem registra o feedback direto | 8 min | Autonomia do gestor, aprovação e registro pelo colaborador | PV-01, PV-02, PV-03 |
 | 4 | 360° | 10 min | Escala, modos de comparação, mínimo de três notas válidas, revisão e compartilhamento da síntese; rascunho da resposta | PV-09 |
 | 5 | Notificações e implantação | 6 min | E-mail, cadastro da organização, segurança e recuperação | PV-05, PV-06, PV-07 |
-| 6 | Privacidade | 8 min | Requisitos de LGPD da primeira etapa | PV-08 |
+| 6 | Privacidade | 8 min | Requisitos de LGPD da pesquisa documental | PV-08 |
 | 7 | Encerramento | 5 min | Ler o que foi decidido e confirmar | — |
 
 ## Registro das respostas

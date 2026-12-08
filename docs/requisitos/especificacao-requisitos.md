@@ -62,7 +62,7 @@ Aplicam-se os critérios RNF01 a RNF09 da [lista geral](lista-geral.md#2-requisi
 
 ## 4. Validação
 
-As decisões de produto estão registradas na lista geral. A validação da reformulação deve registrar a versão do requisito avaliado, a evidência e a decisão do stakeholder.
+As decisões de produto estão registradas na lista geral. A validação deve registrar a versão do requisito avaliado, a evidência e a decisão do stakeholder.
 
 ## 5. Artefatos derivados
 
