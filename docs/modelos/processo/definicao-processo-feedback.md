@@ -11,6 +11,13 @@
 
 [Entrevistas](../../levantamento/entrevista-feedback/sintese.md) · [Síntese da literatura](../../levantamento/pesquisa-literatura/sintese.md)
 
+### 2.1 Relação com avaliação de desempenho e questionário
+
+- **Avaliação de desempenho** é a análise da atuação de uma pessoa em determinado período diante de critérios de trabalho. Seus resultados podem embasar uma devolutiva formal. O feedback comunica o que foi observado, seu impacto e o que manter ou mudar.
+- **Questionário** é um conjunto de perguntas usado para coletar informações sobre um tema. No 360°, organiza a coleta de observações sobre os mesmos comportamentos em diferentes grupos. As respostas subsidiam a síntese discutida na devolutiva.
+
+[Literatura sobre feedback de desempenho](../../levantamento/pesquisa-literatura/artigos/03-aguinis-gottfredson-joo-2012.md) · [Análise do questionário no Spidergap](../../levantamento/sistemas-analogos/spidergap/analise.md#3-configuração-do-ciclo-e-do-questionário)
+
 ## 3. Estrutura do feedback
 
 1. **Data.** Indicar quando o feedback foi dado.
@@ -71,5 +78,22 @@ Uma mesma mensagem pode reunir pontos positivos e construtivos em qualquer modal
 3. **Verificar o resultado.** Na data acordada, comparar a evidência do trabalho posterior com o resultado esperado. Registrar a conclusão quando o resultado for verificado. Se faltar evidência ou resultado, verificar se a pessoa teve oportunidade e apoio para executar a ação. Ajustar a ação, o apoio ou o prazo e marcar outra verificação. Se a ação perder a pertinência, registrar o motivo do encerramento.
 
 [Questionário, critérios e evolução](../../levantamento/questionario-feedback/respostas.md) · [Literatura sobre uso do feedback e verificação dos efeitos](../../levantamento/pesquisa-literatura/artigos/04-boud-molloy-2013.md#processo-do-feedback)
+
+## 8. Exemplos de feedback direto
+
+Os dois casos são ilustrativos.
+
+### 8.1 Informal
+
+1. **Motivo.** Em 3 de março, Júlia viu seu colega André conferir os códigos de um pedido antes do envio e identificar uma troca de produtos.
+2. **Devolutiva.** No mesmo dia, Júlia explicou a André que a conferência evitou um envio incorreto. André contou que usou a lista do pedido para verificar os códigos. Júlia sugeriu que ele repetisse a conferência nos próximos envios.
+3. **Desfecho.** Júlia fez um registro breve do fato, do impacto e da prática a manter. A conversa foi suficiente e o caso se encerrou naquele dia.
+
+### 8.2 Formal
+
+1. **Preparação.** Luana marcou uma conversa com Rafael, seu liderado, para 4 de março. Os dois analisaram os quatro repasses de pedidos do mês anterior. O critério era enviar cada repasse completo até quinta-feira. Os registros mostraram que dois repasses chegaram na sexta.
+2. **Devolutiva.** Luana mostrou que os atrasos deixaram dois pedidos fora da programação da equipe seguinte. Rafael explicou que aguardava confirmações de outra área até o fim do prazo. Os dois decidiram antecipar a solicitação dessas confirmações.
+3. **Plano de ação.** Registraram a devolutiva e acordaram que Rafael pediria as confirmações às terças-feiras nos próximos quatro repasses. A meta era entregar os quatro completos até quinta-feira. Luana verificaria os horários de entrega e a presença das informações obrigatórias na conversa de 1º de abril.
+4. **Acompanhamento.** Em 1º de abril, os dois consultaram os registros e verificaram que os quatro repasses chegaram completos dentro do prazo. Luana registrou a conclusão do plano e Rafael manteve a prática.
 
 [Resumo dos conceitos](conceitos-feedback.md)
