@@ -1,0 +1,36 @@
+%% Sequência — Compartilhar síntese (CU-FB06) — RF-FB07; RN-FB08; RNF-FB06, RNF-FB09
+sequenceDiagram
+    autonumber
+    actor Cd as Condutor da devolutiva
+    participant Web as Aplicação web
+    participant Ctl as ControladorSintese
+    participant Pol as PoliticaDeAcesso
+    participant UoW as UnidadeDeTrabalho
+    participant S as Sintese360
+    participant Prot as VerificadorDeProtecao
+    participant Ci as Ciclo360
+    participant Aud as Auditoria
+
+    Cd->>Web: solicita compartilhar com os destinatários
+    Web->>Ctl: compartilhar(idSintese, destinatários)
+    Ctl->>Pol: é o responsável que administra o ciclo?
+    alt não
+        Pol-->>Ctl: não
+        Ctl-->>Web: recusa (CA-FB08)
+    else sim
+        Ctl->>UoW: executarEmTransacao
+        activate UoW
+        UoW->>Prot: verificar(síntese)
+        Prot->>Prot: revisada? resultados omitidos ocultos? agrupamentos sem notas repetidas? versões anteriores sem diferença reveladora?
+        alt proteção não aplicável
+            Prot-->>UoW: motivo
+            UoW->>S: bloquear(motivo)
+            Ctl-->>Web: síntese restrita, informa a causa (RNF-FB09)
+        else protegida
+            UoW->>S: compartilhar(destinatários, revisor, agora)
+            UoW->>Ci: marcarCompartilhado()
+            UoW->>Aud: registrar(SINTESE_COMPARTILHADA)
+            Ctl-->>Web: síntese liberada
+        end
+        deactivate UoW
+    end

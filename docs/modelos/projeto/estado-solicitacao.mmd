@@ -1,0 +1,12 @@
+%% Estado — Solicitação de autorização (SOLICITACAO_AUTORIZACAO.situacao) — RF-FB17, RN-FB19
+stateDiagram-v2
+    [*] --> PENDENTE : gestor sem autonomia solicita [destinatário é liderado imediato]
+    PENDENTE --> APROVADA : responsável aprova (registra quem e quando)
+    PENDENTE --> RECUSADA : responsável recusa (registra quem e quando)
+    APROVADA --> UTILIZADA : feedback criado [mesmo destinatário e modalidade]
+    RECUSADA --> [*]
+    UTILIZADA --> [*]
+    note right of APROVADA
+        Vale para um único feedback e seu agendamento.
+        Outro destinatário ou modalidade exige nova solicitação.
+    end note

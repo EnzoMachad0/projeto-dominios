@@ -1,0 +1,31 @@
+%% Sequência — Verificar ação do plano (CU-FB07) — RF-FB11; RN-FB09, RN-FB11
+sequenceDiagram
+    autonumber
+    actor V as Verificador
+    participant Web as Aplicação web
+    participant Ctl as ControladorPlanos
+    participant Pol as PoliticaDeAcesso
+    participant UoW as UnidadeDeTrabalho
+    participant P as PlanoDeAcao
+    participant A as Acao
+
+    V->>Web: registra a verificação
+    Web->>Ctl: verificar(idAcao, desfecho, dados)
+    Ctl->>Pol: é o verificador da ação ou responsável da organização?
+    Pol-->>Ctl: sim
+    Ctl->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>P: plano da ação, com bloqueio
+    alt desfecho = concluir
+        P->>A: concluir(evidência, verificador)
+        A->>A: exige evidência (RN-FB11), situação = CONCLUIDA
+    else desfecho = ajustar
+        P->>A: ajustar(oportunidadeEApoio, novaData)
+        A->>A: continua ABERTA, registra o ajuste
+    else desfecho = encerrar
+        P->>A: encerrar(motivo)
+        A->>A: situação = ENCERRADA
+    end
+    P->>P: nenhuma ação ABERTA? então CONCLUIDO
+    deactivate UoW
+    Ctl-->>Web: verificação registrada

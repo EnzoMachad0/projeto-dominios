@@ -1,0 +1,30 @@
+%% Sequência — Encerrar ciclo e gerar síntese (CU-FB12, CU-FB06 passo 1) — RN-FB06, RN-FB07, RN-FB15 a RN-FB17
+sequenceDiagram
+    autonumber
+    participant Ag as Agendador de prazos
+    participant Enc as ServicoDeEncerramento
+    participant UoW as UnidadeDeTrabalho
+    participant Ci as Ciclo360
+    participant RepR as RepositorioRespostas
+    participant Calc as CalculadoraDeSintese
+    participant Mod as EstrategiaDeComparacao
+    participant RepS as RepositorioSinteses
+
+    Ag->>Enc: prazo vencido(idCiclo)
+    Enc->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>Ci: encerrar(agora)
+    Ci->>Ci: situação = ENCERRADO, bloqueia novos envios
+    UoW->>RepR: notasAgregaveis(idCiclo)
+    Note right of RepR: devolve notas por pergunta e perspectiva,<br/>sem identificar autores (AD06)
+    RepR-->>UoW: notas
+    UoW->>Calc: gerar(ciclo, notas)
+    Calc->>Calc: média das notas válidas por pergunta e perspectiva
+    Calc->>Calc: omitir resultados com menos de 3 notas válidas (RN-FB07)
+    Calc->>Calc: nota da competência = média das médias publicáveis (RN-FB16)
+    Calc->>Mod: diferenca(resultado) conforme o modo do ciclo (RN-FB15)
+    Mod-->>Calc: diferença ou nada (APENAS_ATUAL)
+    Calc->>Calc: sugerir pontos fortes e prioridades (RN-FB17)
+    Calc-->>UoW: síntese versão n, EM_REVISAO
+    UoW->>RepS: salvar(síntese)
+    deactivate UoW

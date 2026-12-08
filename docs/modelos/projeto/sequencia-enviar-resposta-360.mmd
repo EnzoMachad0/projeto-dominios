@@ -1,0 +1,41 @@
+%% Sequência — Enviar resposta ao 360° (CU-FB05) — RF-FB06; RN-FB05, RN-FB06, RN-FB14; RNF-FB05
+sequenceDiagram
+    autonumber
+    actor C as Convidado
+    participant Web as Aplicação web
+    participant Ctl as ControladorRespostas360
+    participant UoW as UnidadeDeTrabalho
+    participant RepC as RepositorioCiclos
+    participant Ci as Ciclo360
+    participant RepR as RepositorioRespostas
+    participant Enc as ServicoDeEncerramento
+
+    C->>Web: confirma o envio
+    Web->>Ctl: enviar(idCiclo, itens, chaveDeEnvio)
+    Ctl->>UoW: executarEmTransacao
+    activate UoW
+    UoW->>RepC: porId(idCiclo) com bloqueio
+    RepC-->>UoW: ciclo
+    UoW->>Ci: participanteConfirmado(conta)?
+    Ci-->>UoW: participante e perspectiva
+    UoW->>RepR: existeEnvio(participante)?
+    alt já enviado (inclusive repetição por falha)
+        RepR-->>UoW: sim
+        UoW-->>Ctl: envio já registrado, sem duplicata (RNF-FB05)
+    else ainda não enviado
+        UoW->>Ci: aceitarResposta(participante, itens, agora)
+        Ci->>Ci: ABERTO e antes do prazo? (RN-FB06)
+        Ci->>Ci: cada pergunta aplicável respondida, nota na escala ou sem observação (RN-FB14)
+        alt inválida
+            Ci-->>UoW: erro
+            UoW-->>Ctl: desfaz
+        else válida
+            UoW->>RepR: salvar(resposta) — acesso restrito ao autor (RN-FB05)
+            UoW->>Enc: todosEnviaram(ciclo)?
+            opt último participante previsto
+                Enc->>Ci: encerrar(agora)
+            end
+        end
+    end
+    deactivate UoW
+    Ctl-->>Web: resultado do envio

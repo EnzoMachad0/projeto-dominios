@@ -1,0 +1,10 @@
+%% Estado — Síntese 360° (SINTESE_360.situacao) — RF-FB07, RF-FB15, RN-FB07, RN-FB08, RN-FB17, RNF-FB09
+stateDiagram-v2
+    [*] --> EM_REVISAO : ciclo encerrado / calcular médias, omitir resultados sem base, sugerir destaques
+    EM_REVISAO --> EM_REVISAO : agrupar perspectivas, redigir comentários, ajustar destaques
+    EM_REVISAO --> BLOQUEADA : solicitar compartilhamento [sem revisão ou proteção não aplicável] / informar a causa
+    BLOQUEADA --> EM_REVISAO : corrigir a revisão
+    EM_REVISAO --> COMPARTILHADA : solicitar compartilhamento [revisada e protegida] / liberar aos destinatários
+    COMPARTILHADA --> SUBSTITUIDA : nova versão compartilhada
+    COMPARTILHADA --> [*]
+    SUBSTITUIDA --> [*]

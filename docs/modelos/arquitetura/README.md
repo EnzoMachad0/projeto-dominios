@@ -2,7 +2,7 @@
 
 Autoria: Luiz Augusto Vaz. Versão 0.2 — 8 de dezembro de 2026. Situação: **proposta para validação com a equipe e o stakeholder**.
 
-Este documento mostra como a aplicação web de feedback se organiza em alto nível e liga cada parte aos requisitos que a motivam. A versão 0.2 segue os [requisitos reformulados](../../requisitos/lista-geral.md), a [especificação reformulada](../../requisitos/especificacao-requisitos.md) e o [processo de feedback da #61](../processo/definicao-processo-feedback.md). A versão 0.1 seguia os requisitos da primeira etapa e está no histórico do repositório.
+Este documento mostra como a aplicação web de feedback se organiza em alto nível e liga cada parte aos requisitos que a motivam. A versão 0.2 segue os [requisitos reformulados](../../requisitos/lista-geral.md), a [especificação reformulada](../../requisitos/especificacao-requisitos.md) e o [processo de feedback da #61](../processo/definicao-processo-feedback.md). A versão 0.1 seguia os requisitos da primeira etapa e está no [registro congelado](../../../primeira-etapa/docs/modelos/arquitetura/README.md).
 
 Os requisitos não definem linguagem, framework nem hospedagem. Por isso, os diagramas mostram **responsabilidades e limites**, não produtos.
 
@@ -15,7 +15,7 @@ O [modelo C4](https://c4model.com) descreve a arquitetura em quatro níveis de z
 | 1 | [Contexto](#3-nível-1--contexto-do-sistema) | Quem usa o sistema e com quais sistemas externos ele conversa? | Stakeholder, professor, equipe |
 | 2 | [Containers](#4-nível-2--containers) | Em quais partes executáveis e de armazenamento o sistema se divide? | Equipe |
 | 3 | [Componentes da API](#5-nível-3--componentes-da-api) | Como a lógica do servidor se divide e qual parte atende cada requisito? | Equipe |
-| 4 | Código | — | Não há código. O [modelo de projeto](../projeto/README.md) ainda segue a primeira etapa (lacuna A06). |
+| 4 | Código | — | Não há código. O [modelo de projeto](../projeto/README.md) detalha classes, estados e sequências abaixo deste nível. |
 
 Legenda das cores, seguindo a convenção do C4: azul escuro para pessoas, azul para o sistema e seus containers, azul claro para componentes, cinza para sistemas externos. **Borda ou linha tracejada** indica elemento ou relação **ainda não confirmada** (opcional ou a confirmar).
 
@@ -179,7 +179,7 @@ flowchart TB
     style API fill:none,stroke:#2e6295,stroke-width:2px,stroke-dasharray:8 4,color:#2e6295
 ```
 
-Cada componente de negócio agrupa os requisitos que mexem nos mesmos dados. Assim, cada conjunto de dados tem um único dono que o altera. Os nomes dos dados são conceituais, porque o MER ainda segue a primeira etapa (lacuna A06).
+Cada componente de negócio agrupa os requisitos que mexem nos mesmos dados. Assim, cada conjunto de dados tem um único dono que o altera. As entidades correspondentes estão no [MER](../dominio/modelo-entidade-relacionamento.md#5-entidades-e-responsabilidades).
 
 | Componente | Requisitos | Dados que altera |
 | --- | --- | --- |
@@ -220,7 +220,7 @@ Registradas no formato curto de *Architecture Decision Record*. Todas estão **p
 | A03 | Integração com sistemas de RH. | Fora dos requisitos reformulados; removida dos diagramas. |
 | A04 | Como guardar o vínculo entre a resposta do 360° e seu autor. Ele é necessário para impedir um segundo envio e para o autor consultar a própria resposta, mas não pode ser exposto a outros perfis. | Detalhar no modelo de dados (AD06). |
 | A05 | O RNF-FB05 pede restauração demonstrada, sem meta de perda máxima nem de tempo de restauração. As metas de 24 h e 4 h da primeira etapa deixaram de constar. | Confirmar se as metas continuam. |
-| A06 | O MER, o modelo de projeto, os casos de uso e a [matriz de rastreabilidade](../../rastreabilidade/matriz-rastreabilidade.md) ainda seguem a primeira etapa e citam a versão 0.1 desta arquitetura. | Alinhar esses artefatos aos requisitos reformulados; até lá, os dados desta versão são conceituais. |
+| A06 | O MER, o modelo de projeto, os casos de uso e a [matriz de rastreabilidade](../../rastreabilidade/matriz-rastreabilidade.md) seguiam a primeira etapa. | Resolvida: os artefatos foram refeitos a partir dos requisitos atuais. A versão anterior está em [primeira-etapa/](../../../primeira-etapa/docs/modelos/arquitetura/README.md). |
 | A07 | A RN-FB01 diz que a organização indica um responsável inicial, mas nenhum requisito descreve quem cadastra a organização no sistema. | Confirmar se o cadastro é feito fora da aplicação ou por um perfil administrativo. |
 
 ## 8. Arquivos

@@ -1,0 +1,43 @@
+%% Sequência — Registrar feedback direto informal (CU-FB01) — RF-FB02; RN-FB02, RN-FB19; RNF-FB05, RNF-FB06
+sequenceDiagram
+    autonumber
+    actor R as Registrador
+    participant Web as Aplicação web
+    participant Ctl as ControladorFeedbackDireto
+    participant Pol as PoliticaDeAcesso
+    participant UoW as UnidadeDeTrabalho
+    participant RepS as RepositorioSolicitacoes
+    participant F as FeedbackDireto
+    participant RepF as RepositorioFeedbacks
+
+    R->>Web: preenche origem, destinatário, fato, impacto e mensagem
+    Web->>Ctl: registrarInformal(dados)
+    Ctl->>Pol: podeCriarDireto(registrador, origem, destinatário, INFORMAL)?
+    alt responsável da organização
+        Pol-->>Ctl: sim
+    else gestor
+        Pol->>Pol: origem = registrador e destinatário é liderado imediato? (RN-FB18)
+        Pol->>RepS: autonomia ou solicitação APROVADA para o par e modalidade?
+        RepS-->>Pol: resultado
+        Pol-->>Ctl: sim, com idSolicitacao opcional / não
+    end
+    alt sem permissão
+        Ctl-->>Web: recusa e oferece solicitar autorização (CU-FB03)
+    else com permissão
+        Ctl->>UoW: executarEmTransacao
+        activate UoW
+        UoW->>F: FeedbackDireto.registrarInformal(dados, registrador)
+        F->>F: valida campos da RN-FB02 e origem ≠ destinatário
+        alt dados inválidos
+            F-->>UoW: erro de validação
+            UoW-->>Ctl: desfaz
+            Ctl-->>Web: indica os campos a corrigir (RNF-FB04)
+        else válido
+            UoW->>RepF: salvar(feedback)
+            opt usou solicitação aprovada
+                UoW->>RepS: marcarUtilizada(idSolicitacao)
+            end
+            Ctl-->>Web: registrado, oferece vincular plano
+        end
+        deactivate UoW
+    end
